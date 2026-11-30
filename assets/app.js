@@ -337,3 +337,159 @@ document.addEventListener('click', (e) => {
 window.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => { renderQuizzes(); renderReveals(); }, 100);
 });
+
+
+// ============ FÓRMULAS EN LaTeX (13/11/2026) ============
+// <span class=tex> (en el renglón) y <div class=tex> (aparte) traen código LaTeX; las escribe build.py
+// (matematica.py). KaTeX, guardado en assets/katex, se carga sólo si la página tiene alguna, y cada fórmula se
+// dibuja cuando se acerca a la pantalla (las de las secciones cerradas, al abrirlas).
+(function () {
+  const MACROS = {
+    '\\sen': '\\operatorname{sen}', '\\tg': '\\operatorname{tg}', '\\arctg': '\\operatorname{arctg}',
+    '\\senh': '\\operatorname{senh}', '\\rot': '\\operatorname{rot}', '\\divg': '\\operatorname{div}',
+    '\\lim': '\\operatorname*{l\\acute{\\imath}m}', '\\R': '\\mathbb{R}',
+  };
+  let carga = null, cssKatex = null, intentos = 0;
+  function cargarKatex() {
+    if (carga) return carga;
+    if (intentos >= 3) return Promise.reject(new Error('katex'));
+    // carpeta de KaTeX: junto a assets/ (M_ASSETS si la página la define; si no, se deduce del ícono)
+    const icono = document.querySelector('link[rel="icon"]');
+    const dir = new URL('katex/', window.M_ASSETS ? new URL(window.M_ASSETS, location.href) : (icono ? icono.href : location.href)).href;
+    if (!cssKatex) {
+      cssKatex = document.createElement('link');
+      cssKatex.rel = 'stylesheet';
+      cssKatex.href = dir + 'katex.min.css?v=1';
+      document.head.appendChild(cssKatex);
+    }
+    carga = new Promise((ok, mal) => {
+      const s = document.createElement('script');
+      s.src = dir + 'katex.min.js?v=1';
+      s.onload = ok;
+      s.onerror = () => { s.remove(); mal(new Error('katex')); };
+      document.head.appendChild(s);
+    });
+    return carga;
+  }
+
+  // una fórmula aparte que no entra por poco (en el celular) se achica hasta entrar, hasta un 78 %;
+  // si le falta más, queda en su tamaño y se desliza de costado dentro del recuadro
+  function ajustar(el) {
+    if (!el.clientWidth) return;
+    el.style.fontSize = '';
+    if (el.scrollWidth <= el.clientWidth + 1) return;
+    const r = el.clientWidth / el.scrollWidth;
+    if (r >= 0.78) el.style.fontSize = Math.floor(r * 98) + '%';
+  }
+  // En tres pasadas (limpiar, medir, escribir) para que no haya un reflow por cada fórmula
+  function ajustarLista(lista) {
+    const visibles = lista.filter((el) => el.clientWidth);
+    visibles.forEach((el) => { el.style.fontSize = ''; });
+    const medidas = visibles.map((el) => [el.clientWidth, el.scrollWidth]);
+    visibles.forEach((el, i) => {
+      const [ancho, total] = medidas[i];
+      if (total <= ancho + 1) return;
+      const r = ancho / total;
+      if (r >= 0.78) el.style.fontSize = Math.floor(r * 98) + '%';
+    });
+  }
+  const ajustarTodas = () => ajustarLista(Array.from(document.querySelectorAll('div.tex.tex-ok')));
+  let espera = null, anchoVentana = window.innerWidth;
+  // en el celular el resize también salta cuando la barra de direcciones aparece o se esconde (cambia el alto, no el ancho)
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === anchoVentana) return;
+    anchoVentana = window.innerWidth;
+    clearTimeout(espera); espera = setTimeout(ajustarTodas, 200);
+  });
+  if (document.fonts) document.fonts.addEventListener('loadingdone', ajustarTodas);
+
+  // KaTeX deja cortar el renglón después de cada operador; después de · o × queda feo (el factor siguiente baja
+  // solo), así que ese tramo se pega con el que sigue: corta sólo después de =, +, − y las flechas
+  function pegarProductos(el) {
+    const raiz = el.querySelector('.katex-html');
+    if (!raiz) return;
+    let base = raiz.firstElementChild;
+    while (base) {
+      const sig = base.nextElementSibling;
+      if (!sig || !base.classList.contains('base') || !sig.classList.contains('base')) { base = sig; continue; }
+      let ult = base.lastElementChild, permitido = false;   // un \allowbreak escrito a mano se respeta
+      while (ult && ult.classList.contains('mspace')) {
+        permitido = permitido || ult.classList.contains('allowbreak');
+        ult = ult.previousElementSibling;
+      }
+      if (!permitido && ult && ult.classList.contains('mbin') && /[⋅·×]/.test(ult.textContent)) {
+        while (sig.firstChild) base.appendChild(sig.firstChild);
+        sig.remove();
+      } else base = sig;
+    }
+  }
+
+  const pendientes = new Set();
+  function dibujarYa() {
+    document.documentElement.classList.remove('sin-katex');
+    const hechas = [];
+    pendientes.forEach((el) => {
+      if (el.classList.contains('tex-ok')) return;
+      if (el.tagName === 'DIV') hechas.push(el);
+      const fuente = el.textContent;
+      // las de aparte (div) van en tamaño grande pero como renglón: si no entran en el celular, siguen abajo
+      // después de un = o un + en vez de obligar a deslizar de costado
+      const aparte = el.tagName === 'DIV';
+      try {
+        window.katex.render((aparte ? '\\displaystyle ' : '') + fuente, el, { displayMode: false, throwOnError: false,
+          strict: 'ignore', macros: Object.assign({}, MACROS) });
+        pegarProductos(el);
+        el.dataset.fuente = fuente;
+        el.classList.add('tex-ok');
+      } catch (e) { el.textContent = fuente; }
+    });
+    pendientes.clear();
+    // medir recién con la página dibujada y las letras de KaTeX cargadas
+    if (hechas.length) requestAnimationFrame(() => {
+      const listo = document.fonts ? document.fonts.ready : Promise.resolve();
+      listo.then(() => ajustarLista(hechas));
+    });
+  }
+  function dibujar() {
+    if (window.katex) dibujarYa();
+    else cargarKatex().then(dibujarYa, () => {
+      // no cargó (sin conexión, un bloqueador): se permite reintentar (hasta 3 veces, cada vez que algo pida dibujar)
+      // y, mientras tanto, el código se ve normal en vez de apagado (html.sin-katex, ver template.html)
+      carga = null;
+      intentos++;
+      document.documentElement.classList.add('sin-katex');
+    });
+  }
+
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (e.isIntersecting) { io.unobserve(e.target); pendientes.add(e.target); }
+    });
+    if (pendientes.size) dibujar();
+  }, { rootMargin: '600px 0px' }) : null;
+
+  function vigilar(raiz) {
+    const els = raiz.querySelectorAll('.tex:not(.tex-ok)');
+    if (!els.length) return;
+    cargarKatex().catch(() => {});
+    els.forEach((el) => { if (io) io.observe(el); else pendientes.add(el); });
+    if (!io) dibujar();
+  }
+
+  vigilar(document.body);
+  // las preguntas, sus explicaciones y el banco se arman después: se vigila lo que se va agregando
+  new MutationObserver((cambios) => {
+    cambios.forEach((c) => c.addedNodes.forEach((n) => {
+      if (n.nodeType !== 1 || (n.parentElement && n.parentElement.closest('.tex'))) return;
+      if (n.matches('.tex:not(.tex-ok)')) { cargarKatex().catch(() => {}); if (io) io.observe(n); else { pendientes.add(n); dibujar(); } }
+      else vigilar(n);
+    }));
+  }).observe(document.body, { childList: true, subtree: true });
+
+  // al imprimir, todas dibujadas (también las que nunca se acercaron a la pantalla)
+  window.addEventListener('beforeprint', () => {
+    if (!window.katex) return;
+    document.querySelectorAll('.tex:not(.tex-ok)').forEach((el) => pendientes.add(el));
+    dibujarYa();
+  });
+})();
