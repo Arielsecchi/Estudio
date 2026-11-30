@@ -1,585 +1,474 @@
 <header>
-    <h1>Álgebra · Guía Segundo Parcial</h1>
-    <div class="sub">UBA XXI · Cátedra Escayola · Guía intensiva basada en parciales reales · 2° Parcial (10/06)</div>
+    <h1>Álgebra · Segundo parcial</h1>
+    <div class="sub">UBA XXI · Cátedra Escayola · 2do parcial con exámenes reales resueltos 2024-2025</div>
   </header>
 <nav class="toc" id="toc-algebra-segundo-parcial">
   <h2>Índice</h2>
   <ol>
-    <li><a href="#alp2-s1">Estrategia general y fórmulas clave</a></li>
-    <li><a href="#alp2-s2">TIPO 1 · Sistemas, matrices y determinantes</a></li>
-    <li><a href="#alp2-s3">TIPO 2 · Transformaciones lineales</a></li>
-    <li><a href="#alp2-s4">TIPO 3 · Números complejos</a></li>
-    <li><a href="#alp2-s5">TIPO 4 · Polinomios</a></li>
-    <li><a href="#alp2-s6">Mix integrador · Ejercicios de repaso</a></li>
+    <li><a href="#algebra-segundo-parcial-s1">Cómo es el 2do parcial</a></li>
+    <li class="partial-sep">Sistemas, matrices y determinantes</li>
+    <li><a href="#algebra-segundo-parcial-s2">Sistemas de ecuaciones</a></li>
+    <li><a href="#algebra-segundo-parcial-s3">Matrices y determinantes</a></li>
+    <li class="partial-sep">Transformaciones lineales</li>
+    <li><a href="#algebra-segundo-parcial-s4">Transformaciones lineales: matriz, fórmula, núcleo e imagen</a></li>
+    <li><a href="#algebra-segundo-parcial-s5">Transformaciones lineales: composición, volumen y transformaciones geométricas</a></li>
+    <li class="partial-sep">Complejos y polinomios</li>
+    <li><a href="#algebra-segundo-parcial-s6">Complejos: módulo, argumento y ecuaciones</a></li>
+    <li><a href="#algebra-segundo-parcial-s7">Complejos: raíces y ecuaciones con potencias</a></li>
+    <li><a href="#algebra-segundo-parcial-s8">Polinomios: resto, divisibilidad y división</a></li>
+    <li><a href="#algebra-segundo-parcial-s9">Polinomios: raíces, factorización y grado mínimo</a></li>
+    <li class="partial-sep">Simulacro</li>
+    <li><a href="#algebra-segundo-parcial-s10">Simulacro del 2do parcial</a></li>
   </ol>
   <div class="score" id="global-score-algebra-segundo-parcial">Puntaje: 0 / 0 correctas</div>
 </nav>
 
-<!-- ============ UNIDAD 1 · ESTRATEGIA GENERAL ============ -->
-<details id="alp2-s1">
-<summary><span class="num">1</span> Estrategia general y fórmulas clave <span class="sec-score" id="ss-algebra-segundo-parcial-1"></span></summary>
+<details id="algebra-segundo-parcial-s1">
+<summary><span class="num">1</span> Cómo es el 2do parcial <span class="sec-score" id="ss-algebra-segundo-parcial-1"></span></summary>
 <div class="content">
 
-<h3>La estructura del 2° parcial Escayola</h3>
-<p>El segundo parcial mantiene el mismo formato del primero: <b>8 ejercicios</b> de opción múltiple, cada uno vale <b>1,25 puntos</b> (total 10 puntos), todos de respuesta única. Lo que cambia es el temario: ahora entran las <b>unidades 5 a 8</b> del programa.</p>
-<p>Los 8 ejercicios cubren <b>4 grandes bloques</b>: sistemas/matrices/determinantes (unidad 5), transformaciones lineales (unidad 6), números complejos (unidad 7) y polinomios (unidad 8). Lo típico es 2 ejercicios por bloque, pero el peso puede variar levemente.</p>
+<p>Esta guía está armada sobre los exámenes reales del 2do parcial de Álgebra A (62) de UBA XXI: 21 temas de cuatro fechas distintas, con la respuesta oficial de la cátedra. Primero te cuento cómo es el examen y qué cae; después vas bloque por bloque, con la teoría mínima y los ejercicios reales agrupados por tipo. Esta parte cubre sistemas, matrices, determinantes y transformaciones lineales; complejos, polinomios y el simulacro vienen después.</p>
 
-<div class="key"><div class="ky-t">El hilo conductor del 2° parcial</div>
-Casi todo el parcial gira alrededor de <b>una sola herramienta: resolver sistemas homogéneos por Gauss y calcular determinantes</b>. El núcleo de una TL, la inversibilidad de una matriz, la clasificación de un sistema y hasta la diagonalización se reducen a "escalonar y mirar el rango / el determinante". Si dominás Gauss y determinantes, dominás 5 de los 8 ejercicios.
-</div>
+<div class="key"><div class="ky-t">Cómo es el examen</div>
+<ul>
+<li><b>8 ejercicios de opción múltiple</b>, cada uno con cuatro opciones y una sola correcta.</li>
+<li>Cada ejercicio vale <b>1,25 puntos</b> (8 por 1,25 son los 10 puntos del examen).</li>
+<li>Casi todos dicen "Elegí la única afirmación verdadera" o "Elegí la única opción que…": hay que decidir cuál es la correcta, y eso también te deja <b>descartar</b> las otras tres.</li>
+</ul></div>
 
-<h3>Las 4 preguntas que te tenés que hacer al leer cada ejercicio</h3>
-
-<h4>Pregunta 1: ¿Qué tema es?</h4>
+<h3>Fechas y temas que se tomaron</h3>
 <table class="tbl">
-  <tr><th>Si ves...</th><th>Es...</th></tr>
-  <tr><td>Sistema, Gauss, rango, SCD/SCI/SI, det, matriz inversa, A·x = b</td><td><b>TIPO 1</b>: Sistemas/matrices/det</td></tr>
-  <tr><td>T(x,y,z) = ..., núcleo, imagen, inyectiva, matriz canónica, T lineal</td><td><b>TIPO 2</b>: Transformaciones lineales</td></tr>
-  <tr><td>i, a + bi, módulo, argumento, conjugado, zⁿ, raíces, forma polar</td><td><b>TIPO 3</b>: Números complejos</td></tr>
-  <tr><td>P(x), grado, raíz, multiplicidad, resto, factorizar, ℚ[x] / ℝ[x]</td><td><b>TIPO 4</b>: Polinomios</td></tr>
+<tr><th>Fecha</th><th>Temas del examen</th></tr>
+<tr><td>12/06/2024</td><td>temas 1 a 9, 11 y 12</td></tr>
+<tr><td>06/11/2024</td><td>temas 1, 3 y 5</td></tr>
+<tr><td>05/11/2025</td><td>temas 1, 2 y 4</td></tr>
+<tr><td>12/11/2025 (recuperatorio)</td><td>temas 1 a 4</td></tr>
+</table>
+<p>Son 21 temas en total. Dentro de una misma fecha hay ejercicios idénticos que aparecen en distinto orden o con las opciones cambiadas de lugar. Por eso, cuando un tipo de ejercicio figura en la guía, te aclaro en cuántos de los 21 temas apareció: es la mejor señal de cuánto vale la pena practicarlo.</p>
+
+<h3>Qué cae y cuánto</h3>
+<p>Los 8 ejercicios se reparten casi siempre <b>de a dos por bloque</b>: dos de transformaciones lineales, dos de números complejos, dos de polinomios y dos del grupo "sistemas, matrices y determinantes". Esto se cumple en 20 de los 21 temas (la excepción es el tema 4 del 12/06/2024, que no trae nada de sistemas, matrices ni determinantes). El orden en que vienen los bloques cambia de un tema a otro.</p>
+<table class="tbl">
+<tr><th>Bloque</th><th>Temas (de 21) en que aparece</th><th>Ejercicios en total</th></tr>
+<tr><td>Transformaciones lineales</td><td>21</td><td>42</td></tr>
+<tr><td>Números complejos</td><td>21</td><td>44</td></tr>
+<tr><td>Polinomios</td><td>21</td><td>43</td></tr>
+<tr><td>Sistemas de ecuaciones</td><td>16</td><td>16</td></tr>
+<tr><td>Matrices</td><td>14</td><td>14</td></tr>
+<tr><td>Determinantes</td><td>10</td><td>10</td></tr>
+</table>
+<p>Fijate en las últimas tres filas: del grupo "sistemas, matrices y determinantes" caen casi siempre <b>dos</b> de los tres. En 10 temas cayeron sistemas y matrices, en 6 sistemas y determinantes y en 4 matrices y determinantes. Es decir que ninguno de los tres es seguro, pero <b>sistemas</b> es el más probable (16 de 21) y los tres se resuelven con las mismas herramientas (Gauss, rango y determinante), así que conviene estudiarlos juntos.</p>
+
+<h3>Los tipos de ejercicio que se repiten</h3>
+<p>Los ejercicios no son todos distintos: se repiten los <b>tipos</b>, con otros números. Esta es la lista de los que aparecieron en esta parte de la guía, con la cantidad de temas (de 21) en que figuran.</p>
+<table class="tbl">
+<tr><th>Bloque y tipo de ejercicio</th><th>Apareció en</th></tr>
+<tr><td>Sistemas: clasificar un sistema 3×3 con parámetro <span class="tex">k</span></td><td>4 de 21 temas</td></tr>
+<tr><td>Sistemas: condición de compatibilidad con <span class="tex">a</span>, <span class="tex">b</span>, <span class="tex">c</span></td><td>3 de 21 temas</td></tr>
+<tr><td>Sistemas: agregar una ecuación con parámetros <span class="tex">a</span> y <span class="tex">b</span></td><td>3 de 21 temas</td></tr>
+<tr><td>Sistemas: hallar parámetros a partir de la solución</td><td>4 de 21 temas</td></tr>
+<tr><td>Sistemas: conjunto solución con una variable libre</td><td>2 de 21 temas</td></tr>
+<tr><td>Matrices: invertibilidad de tres matrices</td><td>4 de 21 temas</td></tr>
+<tr><td>Matrices: rango de tres matrices</td><td>3 de 21 temas</td></tr>
+<tr><td>Matrices: operaciones con inversa y traspuesta</td><td>3 de 21 temas</td></tr>
+<tr><td>Matrices: ecuación matricial con parámetros</td><td>4 de 21 temas</td></tr>
+<tr><td>Determinantes: propiedades al operar con filas</td><td>3 de 21 temas</td></tr>
+<tr><td>Determinantes: inversible según un parámetro</td><td>5 de 21 temas</td></tr>
+<tr><td>Determinantes: determinante de un producto</td><td>2 de 21 temas</td></tr>
+<tr><td>Transformaciones: valor de <span class="tex">k</span> con la matriz asociada</td><td>4 de 21 temas</td></tr>
+<tr><td>Transformaciones: fórmula a partir de la base de la imagen</td><td>4 de 21 temas</td></tr>
+<tr><td>Transformaciones: fórmula a partir de núcleo e imagen</td><td>2 de 21 temas</td></tr>
+<tr><td>Transformaciones: matriz, inversa, imagen y núcleo en <span class="tex">\mathbb{R}^2</span></td><td>3 de 21 temas</td></tr>
+<tr><td>Transformaciones: matriz de la inversa en <span class="tex">\mathbb{R}^3</span></td><td>3 de 21 temas</td></tr>
+<tr><td>Transformaciones: base del núcleo</td><td>5 de 21 temas</td></tr>
+<tr><td>Transformaciones: dimensión del núcleo</td><td>2 de 21 temas</td></tr>
+<tr><td>Transformaciones: parámetro para un núcleo dado</td><td>1 de 21 temas</td></tr>
+<tr><td>Transformaciones: base de la imagen desde la matriz</td><td>2 de 21 temas</td></tr>
+<tr><td>Transformaciones: volumen de la imagen del cubo unitario</td><td>6 de 21 temas</td></tr>
+<tr><td>Transformaciones: composición de dos transformaciones de <span class="tex">\mathbb{R}^2</span></td><td>4 de 21 temas</td></tr>
+<tr><td>Transformaciones: simetría y rotación en <span class="tex">\mathbb{R}^3</span></td><td>3 de 21 temas</td></tr>
+<tr><td>Transformaciones: dilatación, homotecia y traslación del plano</td><td>3 de 21 temas</td></tr>
 </table>
 
-<h4>Pregunta 2: ¿Qué fórmula/herramienta dispara?</h4>
+<div class="key"><div class="ky-t">Lo que más se repite</div>
 <ul>
-  <li><b>Clasificar sistema</b>: escalonar (A|b) y comparar <span class="m">rg(A)</span> con <span class="m">rg(A|b)</span> y con el número de incógnitas <span class="m">n</span>.</li>
-  <li><b>¿Inversible? ¿Base? ¿SCD?</b>: calcular el <span class="m">determinante</span>. Si <span class="m">det ≠ 0</span> → inversible / única solución / L.I.</li>
-  <li><b>Núcleo de T</b>: resolver el sistema homogéneo <span class="m">A·x = 0</span>.</li>
-  <li><b>Dimensión de la imagen</b>: teorema <span class="m">dim Nu + dim Im = n</span> (n = dim del dominio).</li>
-  <li><b>Potencias y raíces de complejos</b>: pasar a <span class="m">forma polar</span> (módulo y argumento) y aplicar De Moivre.</li>
-  <li><b>Grado mínimo de un polinomio</b>: contar las raíces obligatorias (conjugadas/radicales) con su multiplicidad.</li>
+<li><b>Volumen de la imagen del cubo unitario</b>: 6 de los 21 temas. Es un solo determinante: una cuenta directa.</li>
+<li><b>Inversible según un parámetro</b> (determinante con <span class="tex">k</span> o <span class="tex">r</span>): 5 de 21.</li>
+<li><b>Base del núcleo</b> de una transformación de <span class="tex">\mathbb{R}^4</span> en <span class="tex">\mathbb{R}^3</span>: 5 de 21, y si sumás la dimensión del núcleo y el parámetro para un núcleo dado, el núcleo aparece en 8 ejercicios.</li>
+<li>Con 4 apariciones cada uno: clasificar un sistema con parámetro <span class="tex">k</span>, hallar parámetros a partir de la solución, invertibilidad de tres matrices, ecuación matricial con parámetros, <span class="tex">T(\vec v)</span> con <span class="tex">k</span>, fórmula de <span class="tex">T</span> a partir de la base de la imagen y composición de dos transformaciones de <span class="tex">\mathbb{R}^2</span>.</li>
+</ul></div>
+
+<h3>Cómo encararlo</h3>
+<ul>
+<li><b>Todos valen lo mismo.</b> Empezá por los que resolvés en pocos minutos (volumen del cubo, producto de matrices, determinante con parámetro) y dejá para el final los que piden armar una triangulación larga.</li>
+<li><b>Usá las opciones.</b> Como es opción múltiple, muchas veces conviene probar las opciones (reemplazar el valor en el sistema, multiplicar la matriz) en lugar de resolver en general. En cada ejercicio de la guía te muestro el camino directo y también por qué falla cada opción incorrecta.</li>
+<li><b>Las opciones incorrectas son errores típicos.</b> Un signo cambiado, la matriz sin trasponer, olvidarse de multiplicar por el determinante, o confundir "compatible indeterminado" con "incompatible". Si tu resultado coincide con una opción, igual comprobalo: puede ser la opción trampa.</li>
+<li><b>Dos preguntas que ordenan todo:</b> ¿qué rango tiene la matriz?, ¿el determinante da cero o no? Con eso se deciden la clasificación de sistemas, la inversibilidad, el núcleo, la imagen y el volumen.</li>
+<li><b>Practicá con los ejercicios reales de abajo.</b> Cada uno está agrupado por tipo, con una pequeña receta antes de cada grupo y la explicación de las cuatro opciones después de responder.</li>
 </ul>
+<div class="trap"><div class="tr-t">Antes de empezar</div>
+<p>Algunos enunciados originales tienen pequeños errores de tipeo (una coma de menos entre dos vectores, una variable de más en una fórmula). Cuando pasa en un ejercicio de esta guía, lo aclaramos en la explicación. La respuesta oficial es siempre la que figura como correcta.</p></div>
 
-<h4>Pregunta 3: ¿Tengo todos los datos?</h4>
-<p>En sistemas: identificá la matriz de coeficientes y el término independiente. En TL: ¿te dan la fórmula o la matriz? En complejos: ¿en qué forma viene (binómica o polar)? En polinomios: ¿el cuerpo es ℚ[x] o ℝ[x]? (esto cambia qué raíces son obligatorias).</p>
-
-<h4>Pregunta 4: ¿Puedo descartar opciones rápido?</h4>
-<p>Trucos de descarte que valen oro: en complejos, el <b>módulo</b> de la respuesta suele decidir entre 2 opciones en 10 segundos. En polinomios, contá el <b>grado</b>: si pide grado mínimo en ℚ[x] con una raíz √5 e i doble, el grado es 6. Descartás todo lo que no sea grado 6. En TL, chequeá <span class="m">T(0) = 0</span>: si no se cumple, no es lineal.</p>
-
-<h3>Fórmulas imprescindibles · Sistemas y matrices</h3>
-
-<div class="formula">
-  Clasificación de A·x = b (n incógnitas):<br>
-  <b>SCD</b> (solución única): rg(A) = rg(A|b) = n<br>
-  <b>SCI</b> (infinitas soluciones): rg(A) = rg(A|b) &lt; n<br>
-  <b>SI</b> (sin solución): rg(A) &lt; rg(A|b)
-</div>
-
-<div class="formula">
-  Determinante 2×2: det <span class="mat"><span class="br"><table><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table></span></span> = ad − bc<br><br>
-  Inversa 2×2 (si det ≠ 0): A⁻¹ = <span class="frac"><span>1</span><span>ad − bc</span></span> · <span class="mat"><span class="br"><table><tr><td>d</td><td>−b</td></tr><tr><td>−c</td><td>a</td></tr></table></span></span>
-</div>
-
-<div class="formula">
-  Propiedades del determinante (n×n):<br>
-  det(A·B) = det(A)·det(B) &nbsp;&nbsp; det(Aᵀ) = det(A)<br>
-  det(k·A) = kⁿ·det(A) &nbsp;&nbsp; det(A⁻¹) = 1/det(A)<br>
-  A inversible ⟺ det(A) ≠ 0 ⟺ A·x = 0 solo tiene la solución trivial
-</div>
-
-<h3>Fórmulas imprescindibles · Transformaciones lineales</h3>
-
-<div class="formula">
-  T es lineal ⟺ T(u + v) = T(u) + T(v) y T(k·u) = k·T(u)<br>
-  Consecuencia obligatoria: T(0) = 0<br><br>
-  Matriz canónica: A = [ T(e₁) | T(e₂) | … | T(eₙ) ] (columnas = imágenes de los canónicos)<br>
-  Teorema de las dimensiones: dim Nu(T) + dim Im(T) = n (n = dim del dominio)
-</div>
-
-<div class="key"><div class="ky-t">Inyectiva / sobreyectiva / biyectiva</div>
-• <b>Inyectiva</b> ⟺ Nu(T) = {0} ⟺ dim Nu = 0.<br>
-• <b>Sobreyectiva</b> ⟺ Im(T) = ℝᵐ (codominio) ⟺ dim Im = m.<br>
-• <b>Biyectiva</b> ⟺ inyectiva y sobreyectiva ⟺ la matriz es inversible.<br>
-Si <b>dim dominio = dim codominio</b>, las tres son equivalentes: chequeás una y tenés las otras.
-</div>
-
-<h3>Fórmulas imprescindibles · Complejos</h3>
-
-<div class="formula">
-  z = a + bi (binómica) = r(cos θ + i sen θ) (polar) = r·e<sup>iθ</sup> (exponencial)<br>
-  Módulo: r = |z| = √(a² + b²) &nbsp;&nbsp; Conjugado: z̄ = a − bi &nbsp;&nbsp; z·z̄ = |z|²<br><br>
-  Producto: módulos se multiplican, argumentos se suman<br>
-  De Moivre: zⁿ = rⁿ·e<sup>inθ</sup> = rⁿ(cos nθ + i sen nθ)<br>
-  Raíces n-ésimas de w: z<sub>k</sub> = |w|<sup>1/n</sup>·e<sup>i(θ + 2kπ)/n</sup>, k = 0, …, n−1
-</div>
-
-<h3>Fórmulas imprescindibles · Polinomios</h3>
-
-<div class="formula">
-  Teorema del resto: el resto de dividir P(x) entre (x − a) es P(a)<br>
-  a es raíz ⟺ (x − a) divide a P ⟺ P(a) = 0<br><br>
-  En ℝ[x]: si z = a + bi es raíz ⟹ z̄ = a − bi también (misma multiplicidad)<br>
-  En ℚ[x]: si a + b√n es raíz (√n irracional) ⟹ a − b√n también<br>
-  Teorema fundamental: P de grado n tiene exactamente n raíces en ℂ (con multiplicidad)
-</div>
-
-<div class="key"><div class="ky-t">Regla de oro del parcial</div>
-Si el ejercicio tiene un parámetro (k, a, m, β…), la estrategia es siempre la misma: <b>armá la matriz / la condición del enunciado, calculá el determinante o escalonás, e igualá a lo que pide</b> (det = 0, rango menor, etc.). No intentes adivinar: sustituí y despejá.
-</div>
-
-<div class="quiz-wrap" data-qz="1" data-subject="algebra-segundo-parcial"></div>
 <a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 2 · SISTEMAS, MATRICES, DETERMINANTES ============ -->
-<details id="alp2-s2">
-<summary><span class="num">2</span> TIPO 1 · Sistemas, matrices y determinantes <span class="sec-score" id="ss-algebra-segundo-parcial-2"></span></summary>
+<div class="partial-header">Sistemas, matrices y determinantes</div>
+
+<details id="algebra-segundo-parcial-s2">
+<summary><span class="num">2</span> Sistemas de ecuaciones <span class="sec-score" id="ss-algebra-segundo-parcial-2"></span></summary>
 <div class="content">
 
-<h3>Aparece en todos los parciales (2-3 ejercicios)</h3>
-<p>Es el bloque más mecánico y el que más puntos regala si tenés la operatoria aceitada. Casi todos los ejercicios se resuelven con <b>determinantes</b> o <b>eliminación de Gauss</b>.</p>
+<p>Todos los ejercicios de sistemas se resuelven con la misma herramienta: <b>triangular la matriz ampliada (Gauss)</b> y mirar los rangos. Cuando el ejercicio da valores concretos o te permite probar las opciones, a veces alcanza con reemplazar y no hace falta triangular nada.</p>
+<div class="key"><div class="ky-t">Clasificación de un sistema <span class="tex">A\vec{x}=\vec{b}</span> con <span class="tex">n</span> incógnitas</div>
+<ul>
+<li><span class="tex">\operatorname{rg}(A)&lt;\operatorname{rg}(A|\vec b)</span>: <b>incompatible</b>. Al triangular aparece una fila <span class="tex">0=c</span> con <span class="tex">c\neq0</span>.</li>
+<li><span class="tex">\operatorname{rg}(A)=\operatorname{rg}(A|\vec b)=n</span>: <b>compatible determinado</b> (una única solución).</li>
+<li><span class="tex">\operatorname{rg}(A)=\operatorname{rg}(A|\vec b)&lt;n</span>: <b>compatible indeterminado</b> (infinitas soluciones, quedan variables libres). Al triangular aparece una fila <span class="tex">0=0</span>.</li>
+</ul>
+<p>Operaciones permitidas entre filas: sumar a una fila un múltiplo de otra, intercambiar filas y multiplicar una fila por un número distinto de cero. En un sistema cuadrado, además, <span class="tex">\det(A)\neq0</span> garantiza compatible determinado.</p></div>
 
-<h3>Subtipo A: Clasificar un sistema con parámetro (SCD / SCI / SI)</h3>
-<p>Te dan un sistema que depende de un parámetro y preguntan para qué valores es compatible determinado, indeterminado o incompatible. Estrategia: calculá el determinante de la matriz de coeficientes (si es cuadrada) y/o escaloná la matriz ampliada.</p>
+<h3>Tipo 1: clasificar un sistema 3×3 que depende de <span class="tex">k</span> (apareció en 4 de 21 temas)</h3>
+<p>Triangulá con <span class="tex">k</span> como si fuera un número más, <b>sin dividir por expresiones que puedan valer cero</b>. Mirá la última fila: los valores de <span class="tex">k</span> que anulan el último coeficiente son los "críticos". Para cada uno, reemplazalo y fijate si queda <span class="tex">0=0</span> (indeterminado) o <span class="tex">0=c</span> con <span class="tex">c\neq0</span> (incompatible). Para cualquier otro <span class="tex">k</span> el sistema es determinado.</p>
 
-<div class="key"><div class="ky-t">Atajo con determinante (sistema cuadrado n×n)</div>
-1. Si <span class="m">det(A) ≠ 0</span> → <b>SCD</b> (solución única) para ese valor del parámetro.<br>
-2. Si <span class="m">det(A) = 0</span> → es SCI o SI: ahí <b>sí</b> tenés que escalonar la ampliada (A|b) para distinguir.<br>
-Primero hallás los valores del parámetro que anulan el determinante; esos son los "casos especiales" a estudiar aparte.
-</div>
+<h3>Tipo 2: condición para que el sistema tenga solución (3 de 21)</h3>
+<p>Los términos independientes son letras (<span class="tex">a,b,c</span>). Triangulás la ampliada con las letras arrastradas; la matriz de coeficientes tiene rango menor que 3, así que queda una fila del tipo <span class="tex">0=\text{(expresión en }a,b,c)</span>. El sistema tiene solución <b>justo cuando esa expresión vale cero</b>.</p>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Sistema 2×2 con parámetro (cubre los 3 casos)</div>
-  <p>Discutir según k: &nbsp; <span class="m">kx + y = 1</span> &nbsp;∧&nbsp; <span class="m">x + ky = 1</span>.</p>
-  <p><b>Paso 1 (determinante):</b> A = <span class="mat"><span class="br"><table><tr><td>k</td><td>1</td></tr><tr><td>1</td><td>k</td></tr></table></span></span>, det(A) = k·k − 1·1 = <b>k² − 1 = (k−1)(k+1)</b>.</p>
-  <p><b>Paso 2 (caso general):</b> si <span class="m">k ≠ 1</span> y <span class="m">k ≠ −1</span> → det ≠ 0 → <b>SCD</b> (solución única).</p>
-  <p><b>Paso 3 (casos especiales):</b></p>
-  <p>• <b>k = 1:</b> el sistema es x + y = 1 y x + y = 1 (la misma ecuación dos veces) → <b>SCI</b> (infinitas soluciones).</p>
-  <p>• <b>k = −1:</b> queda −x + y = 1 y x − y = 1, o sea x − y = −1 y x − y = 1. Contradicción → <b>SI</b> (sin solución).</p>
-  <p><b>Conclusión:</b> SCD si k ≠ ±1; SCI si k = 1; SI si k = −1.</p>
-</div>
+<h3>Tipo 3: sistema con una ecuación agregada, <span class="tex">ay+bz=0</span> (3 de 21)</h3>
+<p>El sistema original tiene dos ecuaciones y tres incógnitas: sus soluciones forman una recta. Resolvelo (queda todo en función de <span class="tex">z</span>), reemplazá en la ecuación nueva y mirá qué pasa con el coeficiente de <span class="tex">z</span>: si no se anula hay una sola solución, si se anula queda <span class="tex">0=</span> algo (incompatible si ese algo no es cero, indeterminado si es cero).</p>
 
-<div class="trap"><div class="tr-t">Trampa frecuente: det = 0 no siempre es SCI</div>
-Que el determinante se anule solo te dice que <b>no es SCD</b>. Para decidir entre SCI y SI <b>tenés que mirar la columna de términos independientes</b> (escalonar la ampliada). No asumas "det = 0 → infinitas soluciones".
-</div>
+<h3>Tipo 4: hallar parámetros sabiendo cuál es la solución (4 de 21)</h3>
+<p>Te dicen que un vector como <span class="tex">(m;n;m;0)</span> es la solución. No hace falta resolver el sistema: <b>reemplazás ese vector en las ecuaciones más cortas</b> y despejás los parámetros. Después comprobás con las otras ecuaciones.</p>
 
-<h3>Subtipo A-bis: Eliminación de Gauss paso a paso (sistema 3×3 con parámetro)</h3>
-<p>Cuando el determinante se anula, el único modo seguro de distinguir <b>SCI de SI</b> es <b>escalonar la matriz ampliada</b> (A|b) y comparar el rango de A con el de (A|b). El método: usar la primera fila para "limpiar" la primera columna de las de abajo, seguir con la segunda, y leer la <b>última fila</b>.</p>
+<h3>Tipo 5: conjunto solución con una variable libre (2 de 21)</h3>
+<p>Un sistema compatible indeterminado se escribe como <b>una solución particular más la solución del sistema homogéneo</b>: <span class="tex">\{\vec p+\alpha\vec d\}</span>. Triangulás, despejás todo en función de la variable libre y separás la parte con la libre de la parte sin ella. Para comprobar una opción: el vector <span class="tex">\vec p</span> tiene que verificar el sistema completo y el vector <span class="tex">\vec d</span> tiene que verificar el sistema con los términos independientes en cero.</p>
 
-<div class="key"><div class="ky-t">Las tres lecturas de la última fila</div>
-Tras escalonar, la fila de abajo queda de la forma <span class="m">(0 0 p)·z = q</span>:<br>
-• <b>p ≠ 0</b> → se despeja z → <b>SCD</b> (rg A = rg(A|b) = n).<br>
-• <b>p = 0 y q = 0</b> (fila <span class="m">0 = 0</span>) → sobra una ecuación → <b>SCI</b> (rg A = rg(A|b) &lt; n).<br>
-• <b>p = 0 y q ≠ 0</b> (fila <span class="m">0 = q</span>, absurdo) → <b>SI</b> (rg A &lt; rg(A|b)).
-</div>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Discutir un sistema 3×3 según el parámetro a</div>
-  <p>Discutir según a: &nbsp; <span class="m">x + y + z = 1</span>, &nbsp; <span class="m">x + 2y + 3z = 4</span>, &nbsp; <span class="m">x + y + (a² − 3)z = a − 1</span>.</p>
-  <p><b>Paso 1. Armo la ampliada (A|b):</b></p>
-  <div class="formula">(A|b) = <span class="mat"><span class="br"><table><tr><td>1</td><td>1</td><td>1</td><td>|</td><td>1</td></tr><tr><td>1</td><td>2</td><td>3</td><td>|</td><td>4</td></tr><tr><td>1</td><td>1</td><td>a²−3</td><td>|</td><td>a−1</td></tr></table></span></span></div>
-  <p><b>Paso 2. Escalono (uso F₁ para anular la columna 1):</b> hago <span class="m">F₂ → F₂ − F₁</span> y <span class="m">F₃ → F₃ − F₁</span>:</p>
-  <div class="formula"><span class="mat"><span class="br"><table><tr><td>1</td><td>1</td><td>1</td><td>|</td><td>1</td></tr><tr><td>0</td><td>1</td><td>2</td><td>|</td><td>3</td></tr><tr><td>0</td><td>0</td><td>a²−4</td><td>|</td><td>a−2</td></tr></table></span></span></div>
-  <p>(La fila 3 ya quedó escalonada porque su segundo coeficiente se anuló solo.) Factorizo: <span class="m">a² − 4 = (a−2)(a+2)</span>, así que la última fila dice <b>(a−2)(a+2)·z = (a−2)</b>.</p>
-  <p><b>Paso 3. Discuto los tres casos según esa última fila:</b></p>
-  <p>• <b>a ≠ 2 y a ≠ −2:</b> el coeficiente (a−2)(a+2) ≠ 0 → se despeja z = (a−2)/((a−2)(a+2)) = 1/(a+2) → hay pivote en las 3 columnas → <b>SCD</b> (solución única).</p>
-  <p>• <b>a = 2:</b> la fila queda <span class="m">0·z = 0</span> (es 0 = 0): se descarta, sobra una ecuación. Quedan 2 ecuaciones con 3 incógnitas → rg A = rg(A|b) = 2 &lt; 3 → <b>SCI</b> (infinitas soluciones, una variable libre).</p>
-  <p>• <b>a = −2:</b> la fila queda <span class="m">0·z = −4</span> (es 0 = −4, absurdo): rg A = 2 &lt; rg(A|b) = 3 → <b>SI</b> (sin solución).</p>
-  <p><b>Conclusión:</b> SCD si a ≠ ±2; SCI si a = 2; SI si a = −2.</p>
-</div>
-
-<h3>Subtipo B: Para qué valor del parámetro la matriz NO es inversible</h3>
-<p>"No inversible", "no es base", "el sistema homogéneo tiene soluciones no triviales" y "det = 0" son <b>la misma condición</b>. Receta: armá el determinante en función del parámetro e igualalo a 0.</p>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Determinante 3×3 con parámetro</div>
-  <p>¿Para qué k la matriz A = <span class="mat"><span class="br"><table><tr><td>k</td><td>1</td><td>1</td></tr><tr><td>1</td><td>k</td><td>1</td></tr><tr><td>1</td><td>1</td><td>k</td></tr></table></span></span> NO es inversible?</p>
-  <p><b>Desarrollo por la primera fila:</b></p>
-  <div class="formula">
-    det = k·(k·k − 1·1) − 1·(1·k − 1·1) + 1·(1·1 − k·1)<br>
-    = k(k² − 1) − (k − 1) + (1 − k)<br>
-    = k³ − k − k + 1 + 1 − k = k³ − 3k + 2
-  </div>
-  <p><b>Factorizo:</b> k = 1 anula (1 − 3 + 2 = 0). Dividiendo, <span class="m">k³ − 3k + 2 = (k − 1)²(k + 2)</span>.</p>
-  <p><b>det = 0 ⟺ k = 1 (doble) o k = −2.</b> Para esos valores A no es inversible. Para todo otro k, sí lo es.</p>
-</div>
-
-<h3>Subtipo C: Propiedades del determinante (sin calcular nada)</h3>
-<p>Te dan <span class="m">det(A)</span> y te piden <span class="m">det(2A)</span>, <span class="m">det(A⁻¹)</span>, <span class="m">det(Aᵀ·A)</span>, etc. No hay que calcular la matriz: solo aplicar propiedades.</p>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Aplicar propiedades</div>
-  <p>Sea A una matriz 3×3 con det(A) = 3. Calculá:</p>
-  <p>• <span class="m">det(2A) = 2³·det(A) = 8·3 = <b>24</b></span> &nbsp;(¡el escalar va elevado a n = 3, no multiplicando!)</p>
-  <p>• <span class="m">det(A⁻¹) = 1/det(A) = <b>1/3</b></span></p>
-  <p>• <span class="m">det(Aᵀ·A) = det(Aᵀ)·det(A) = det(A)·det(A) = 3·3 = <b>9</b></span></p>
-  <p>• <span class="m">det(A³) = det(A)³ = 27</span></p>
-</div>
-
-<div class="trap"><div class="tr-t">Error más caro del bloque: det(kA)</div>
-<span class="m">det(kA) = kⁿ·det(A)</span>, NO <span class="m">k·det(A)</span>. El factor multiplica las n filas, así que sale n veces. Para una 3×3, det(2A) = 8·det(A).
-</div>
-
-<h3>Subtipo D: Matriz inversa 2×2 y resolución de A·x = b</h3>
-<p>Si A es inversible, el sistema A·x = b tiene única solución <span class="m">x = A⁻¹·b</span>. Para 2×2 hay fórmula directa.</p>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Inversa y solución</div>
-  <p>A = <span class="mat"><span class="br"><table><tr><td>2</td><td>1</td></tr><tr><td>5</td><td>3</td></tr></table></span></span>, b = (1, 1). Hallá x tal que A·x = b.</p>
-  <p><b>Paso 1 (determinante):</b> det = 2·3 − 1·5 = 6 − 5 = 1 (≠ 0 → inversible).</p>
-  <p><b>Paso 2 (inversa):</b> A⁻¹ = <span class="frac"><span>1</span><span>1</span></span>·<span class="mat"><span class="br"><table><tr><td>3</td><td>−1</td></tr><tr><td>−5</td><td>2</td></tr></table></span></span> = <span class="mat"><span class="br"><table><tr><td>3</td><td>−1</td></tr><tr><td>−5</td><td>2</td></tr></table></span></span>.</p>
-  <p><b>Paso 3 (multiplico A⁻¹·b):</b> x = (3·1 + (−1)·1, &nbsp;(−5)·1 + 2·1) = <b>(2, −3)</b>.</p>
-  <p><b>Verificación:</b> 2·2 + 1·(−3) = 1 ✓ &nbsp;y&nbsp; 5·2 + 3·(−3) = 10 − 9 = 1 ✓.</p>
-</div>
-
-<h3>Subtipo E: El producto de matrices NO es conmutativo</h3>
-<p>Pregunta conceptual frecuente. Para multiplicar A·B, las columnas de A deben igualar las filas de B; el elemento (i,j) es "fila i de A por columna j de B".</p>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: A·B ≠ B·A</div>
-  <p>A = <span class="mat"><span class="br"><table><tr><td>1</td><td>2</td></tr><tr><td>0</td><td>1</td></tr></table></span></span>, B = <span class="mat"><span class="br"><table><tr><td>1</td><td>0</td></tr><tr><td>3</td><td>1</td></tr></table></span></span>.</p>
-  <p><b>A·B</b> = <span class="mat"><span class="br"><table><tr><td>1+6</td><td>0+2</td></tr><tr><td>0+3</td><td>0+1</td></tr></table></span></span> = <span class="mat"><span class="br"><table><tr><td>7</td><td>2</td></tr><tr><td>3</td><td>1</td></tr></table></span></span> &nbsp;&nbsp; <b>B·A</b> = <span class="mat"><span class="br"><table><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>7</td></tr></table></span></span>.</p>
-  <p>Son distintas: <b>el orden importa</b>. Aun así, det(AB) = det(BA) = det(A)·det(B) = 1·1 = 1 (el determinante sí "no nota" el orden).</p>
-</div>
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Confundir "incompatible" con "compatible indeterminado": en los dos casos el último coeficiente es <span class="tex">0</span>; lo que decide es el término independiente (<span class="tex">0=0</span> o <span class="tex">0=c</span>).</li>
+<li>Dividir por <span class="tex">k-1</span> o por <span class="tex">k+2</span> antes de ver qué pasa cuando valen cero: justo esos valores son los que hay que analizar aparte.</li>
+<li>En los sistemas con <span class="tex">a,b</span> o <span class="tex">a,b,c</span>, olvidarte de arrastrar las letras de la columna de términos independientes al operar las filas.</li>
+</ul></div>
 
 <div class="quiz-wrap" data-qz="2" data-subject="algebra-segundo-parcial"></div>
 <a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 3 · TRANSFORMACIONES LINEALES ============ -->
-<details id="alp2-s3">
-<summary><span class="num">3</span> TIPO 2 · Transformaciones lineales <span class="sec-score" id="ss-algebra-segundo-parcial-3"></span></summary>
+<details id="algebra-segundo-parcial-s3">
+<summary><span class="num">3</span> Matrices y determinantes <span class="sec-score" id="ss-algebra-segundo-parcial-3"></span></summary>
 <div class="content">
 
-<h3>Aparece en todos los parciales (2 ejercicios)</h3>
-<p>El tema favorito de Escayola en el 2° parcial. Casi siempre piden: hallar núcleo e imagen, decidir inyectividad/sobreyectividad, o analizar una TL con parámetro. Todo se reduce a <b>armar la matriz canónica y estudiarla con Gauss/determinante</b>.</p>
+<p>Matrices y determinantes van juntos: el determinante responde casi todas las preguntas sobre inversibilidad, rango y propiedades. Acá tenés lo necesario para los siete tipos de ejercicio que cayeron.</p>
 
-<h3>Subtipo A: ¿Es lineal? El test relámpago</h3>
-<p>Para descartar rápido: <b>toda TL cumple T(0) = 0</b>. Si T(0) ≠ 0, NO es lineal y listo. Si T(0) = 0, hay que verificar las dos propiedades (suma y escalar), pero en el parcial el problema casi siempre se decide con el test del cero o detectando un término "no lineal" (una constante, un cuadrado, un producto de variables).</p>
+<div class="key"><div class="ky-t">Inversibilidad: cuatro formas de decir lo mismo</div>
+<p>Para una matriz <b>cuadrada</b> <span class="tex">A</span> de <span class="tex">n\times n</span> son equivalentes: <span class="tex">A</span> es inversible <span class="tex">\iff\det(A)\neq0\iff\operatorname{rg}(A)=n\iff</span> sus filas (o columnas) son linealmente independientes. Una matriz que <b>no es cuadrada nunca es inversible</b>.</p></div>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Detectar la NO lineal</div>
-  <p>¿Cuál de estas NO es transformación lineal?</p>
-  <p>• <span class="m">T(x, y) = (x + y, 2x)</span> → T(0,0) = (0,0) ✓, y es suma de términos lineales → <b>SÍ es TL</b>.</p>
-  <p>• <span class="m">T(x, y) = (x + 1, y)</span> → T(0,0) = (1, 0) ≠ (0,0) → <b>NO es TL</b> (la constante +1 la rompe).</p>
-  <p>• <span class="m">T(x, y) = (x·y, x)</span> → T(0,0) = (0,0) pero tiene un producto x·y: T(2·(1,1)) = T(2,2) = (4,2), y 2·T(1,1) = 2·(1,1) = (2,2). Distintos → <b>NO es TL</b>.</p>
-</div>
-
-<h3>Subtipo B: Armar la matriz canónica</h3>
-<p>Las <b>columnas</b> de la matriz son las imágenes de los vectores canónicos. Es mecánico: evaluás T en e₁, e₂, … y ponés cada resultado como columna.</p>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Matriz canónica</div>
-  <p><span class="m">T(x, y, z) = (x + 2y, y − z)</span>, de ℝ³ en ℝ².</p>
-  <p>T(e₁) = T(1,0,0) = (1, 0); &nbsp; T(e₂) = T(0,1,0) = (2, 1); &nbsp; T(e₃) = T(0,0,1) = (0, −1).</p>
-  <div class="formula">A = <span class="mat"><span class="br"><table><tr><td>1</td><td>2</td><td>0</td></tr><tr><td>0</td><td>1</td><td>−1</td></tr></table></span></span> &nbsp; (2 filas = dim llegada, 3 columnas = dim salida)</div>
-</div>
-
-<h3>Subtipo C: Núcleo (kernel), resolver A·x = 0</h3>
-<p>El núcleo son los vectores que T manda al cero. Se halla resolviendo el sistema homogéneo <span class="m">T(x) = 0</span>. Siempre es un subespacio del dominio.</p>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Núcleo y su dimensión</div>
-  <p><span class="m">T(x, y, z) = (x + y, y − z)</span>. Hallá Nu(T).</p>
-  <p>Planteo T(x,y,z) = (0, 0):</p>
-  <div class="formula">
-    x + y = 0 → y = −x<br>
-    y − z = 0 → z = y = −x
-  </div>
-  <p>Las soluciones son (x, −x, −x) = x·(1, −1, −1). Entonces <b>Nu(T) = ⟨(1, −1, −1)⟩</b>, con <b>dim Nu = 1</b>.</p>
-  <p>Como T no es inyectiva (Nu ≠ {0}), hay vectores distintos con la misma imagen.</p>
-</div>
-
-<h3>Subtipo D: Imagen y el teorema de las dimensiones</h3>
-<p>La imagen es el subespacio generado por las <b>columnas</b> de la matriz. Pero casi nunca hace falta calcularla a mano: el <b>teorema de las dimensiones</b> te la da gratis.</p>
-
-<div class="formula">
-  dim Nu(T) + dim Im(T) = dim(dominio) = n
-</div>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Imagen vía teorema</div>
-  <p>Para la T del ejemplo anterior (ℝ³ → ℝ²) ya vimos que dim Nu = 1. Entonces:</p>
-  <div class="formula">dim Im = n − dim Nu = 3 − 1 = 2</div>
-  <p>Como Im(T) ⊆ ℝ² y tiene dimensión 2, necesariamente <b>Im(T) = ℝ²</b>: T es <b>sobreyectiva</b>.</p>
-</div>
-
-<h3>Subtipo E: Inyectiva / sobreyectiva / biyectiva</h3>
+<h3>Propiedades del determinante</h3>
 <table class="tbl">
-  <tr><th>Propiedad</th><th>Condición</th></tr>
-  <tr><td>Inyectiva</td><td>Nu(T) = {0} ⟺ dim Nu = 0</td></tr>
-  <tr><td>Sobreyectiva</td><td>Im(T) = codominio ⟺ dim Im = m</td></tr>
-  <tr><td>Biyectiva</td><td>las dos a la vez ⟺ matriz inversible (det ≠ 0)</td></tr>
+<tr><th>Qué le hacés a la matriz <span class="tex">A</span> (<span class="tex">n\times n</span>)</th><th>Qué le pasa al determinante</th></tr>
+<tr><td>Intercambiar dos filas</td><td>cambia de signo</td></tr>
+<tr><td>Multiplicar <b>una</b> fila por <span class="tex">c</span></td><td>queda multiplicado por <span class="tex">c</span></td></tr>
+<tr><td>Sumarle a una fila un múltiplo de otra</td><td>no cambia</td></tr>
+<tr><td>Multiplicar <b>toda</b> la matriz por <span class="tex">c</span></td><td><span class="tex">\det(cA)=c^n\det(A)</span></td></tr>
+<tr><td>Tener dos filas (o columnas) iguales o proporcionales</td><td><span class="tex">\det(A)=0</span></td></tr>
+<tr><td>Producto</td><td><span class="tex">\det(AB)=\det(A)\cdot\det(B)</span></td></tr>
+<tr><td>Traspuesta e inversa</td><td><span class="tex">\det(A^t)=\det(A)</span> y <span class="tex">\det(A^{-1})=\frac{1}{\det(A)}</span></td></tr>
 </table>
+<p>Para calcular un determinante de <span class="tex">3\times3</span> desarrollá por la fila o columna con más ceros: <span class="tex">\det(A)=\sum a_{ij}(-1)^{i+j}\det(M_{ij})</span>, donde <span class="tex">M_{ij}</span> es la matriz que queda al sacar la fila <span class="tex">i</span> y la columna <span class="tex">j</span>. Para <span class="tex">2\times2</span>: <span class="tex">\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc</span> y la inversa es <span class="tex">\frac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}</span>.</p>
 
-<div class="key"><div class="ky-t">El atajo cuando dim dominio = dim codominio</div>
-Si T: ℝⁿ → ℝⁿ (mismo n de salida y llegada), entonces <b>inyectiva ⟺ sobreyectiva ⟺ biyectiva ⟺ det de la matriz ≠ 0</b>. Calculás un determinante y ya respondés las tres preguntas.
-</div>
+<h3>Matrices, tipo 1: invertibilidad de tres matrices (4 de 21 temas)</h3>
+<p>Siempre es la misma terna: una matriz de <span class="tex">2\times4</span>, una de <span class="tex">4\times4</span> y una de <span class="tex">3\times3</span>. La primera <b>no es cuadrada</b>, la segunda tiene <b>dos columnas iguales</b> y la tercera tiene <b>una fila que es combinación de las otras</b>. Las tres tienen determinante cero o no son cuadradas: ninguna es inversible. Mirá primero el tamaño, después buscá filas o columnas repetidas o dependientes.</p>
 
-<h3>Subtipo F: TL con parámetro</h3>
-<p>El ejercicio clásico: te dan T con un parámetro y preguntan para qué valores es inyectiva (o el núcleo tiene cierta dimensión). Armás la matriz, calculás el determinante en función del parámetro, e igualás a 0.</p>
+<h3>Matrices, tipo 2: rango de tres matrices (3 de 21)</h3>
+<p>El rango es el número de filas linealmente independientes que quedan al triangular. Atajos: si hay dos columnas iguales, sacás una; si una fila es suma o resta de otras, el rango baja; una matriz que se puede ordenar en forma escalonada con todos los pivotes distintos de cero tiene rango máximo.</p>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Inyectividad según parámetro</div>
-  <p><span class="m">T(x, y) = (x + ay, ax + y)</span>. ¿Para qué a es biyectiva?</p>
-  <p>Matriz: A = <span class="mat"><span class="br"><table><tr><td>1</td><td>a</td></tr><tr><td>a</td><td>1</td></tr></table></span></span>, det = 1 − a².</p>
-  <p>Como va de ℝ² en ℝ², biyectiva ⟺ det ≠ 0 ⟺ <b>a ≠ 1 y a ≠ −1</b>.</p>
-  <p><b>¿Qué pasa en a = 1?</b> T(x,y) = (x + y, x + y). Núcleo: x + y = 0 → ⟨(1, −1)⟩, dim Nu = 1, dim Im = 1. No inyectiva ni sobreyectiva.</p>
-</div>
+<h3>Matrices, tipo 3: operaciones con inversa y traspuesta (3 de 21)</h3>
+<p>Orden de las cuentas: invertí, multiplicá, trasponé y recién después sumá. El producto <b>no es conmutativo</b>: <span class="tex">B\cdot C^{-1}\neq C^{-1}\cdot B</span> en general. Trasponer es cambiar filas por columnas: <span class="tex">\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}^t=\begin{pmatrix}a&amp;c\\b&amp;d\end{pmatrix}</span>.</p>
 
-<h3>Subtipo G: Composición de TL</h3>
-<p>La matriz de S ∘ T es el <b>producto</b> de las matrices: <span class="m">M(S∘T) = M(S)·M(T)</span>. Cuidado con el orden: la que se aplica primero (T) va a la <b>derecha</b>.</p>
+<h3>Matrices, tipo 4: ecuación matricial <span class="tex">A\cdot B=C</span> con parámetros (4 de 21)</h3>
+<p>Multiplicá fila por columna: como <span class="tex">B</span> es una columna, cada fila de <span class="tex">A</span> da <b>una</b> ecuación. Igualás con la columna <span class="tex">C</span> y despejás los parámetros. Después comprobás con la ecuación que no usaste.</p>
+
+<h3>Determinantes, tipo 1: propiedades al operar con las filas (3 de 21)</h3>
+<p>Te dan dos matrices que tienen las mismas filas, pero multiplicadas por números y en otro orden. Contás: cada fila multiplicada por <span class="tex">c</span> aporta un factor <span class="tex">c</span>, y cada intercambio de dos filas aporta un factor <span class="tex">-1</span>. El resultado es <span class="tex">\det(B)=(\text{producto de los factores})\cdot\det(A)</span>.</p>
+
+<h3>Determinantes, tipo 2: inversible según un parámetro (5 de 21)</h3>
+<p>Calculás el determinante (queda un polinomio en el parámetro), lo igualás a cero y resolvés: esos valores son los que <b>no</b> son inversibles. La matriz es inversible para todos los demás.</p>
+
+<h3>Determinantes, tipo 3: determinante de un producto (2 de 21)</h3>
+<p>Sacás factor común una matriz a izquierda (por ejemplo <span class="tex">4B+BC=B(4I+C)</span>), y usás <span class="tex">\det(AB)=\det(A)\det(B)</span>. Cuidado: <span class="tex">4B+BC=B(4I+C)</span> lleva la identidad <span class="tex">I</span>, no el número <span class="tex">4</span> solo.</p>
+
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Decir que una matriz de <span class="tex">2\times4</span> "tiene determinante cero" y listo: lo correcto es que no es cuadrada, así que no tiene determinante ni inversa.</li>
+<li>Calcular <span class="tex">\det(4B)</span> como <span class="tex">4\det(B)</span>: para una matriz de <span class="tex">3\times3</span> es <span class="tex">4^3\det(B)</span>.</li>
+<li>Invertir una matriz de <span class="tex">2\times2</span> sin dividir por el determinante, o intercambiar mal los signos del otro renglón.</li>
+<li>Olvidarte de trasponer, o trasponer la matriz equivocada, en <span class="tex">B\cdot C^{-1}+3A^t</span>.</li>
+</ul></div>
 
 <div class="quiz-wrap" data-qz="3" data-subject="algebra-segundo-parcial"></div>
 <a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 4 · NÚMEROS COMPLEJOS ============ -->
-<details id="alp2-s4">
-<summary><span class="num">4</span> TIPO 3 · Números complejos <span class="sec-score" id="ss-algebra-segundo-parcial-4"></span></summary>
+<div class="partial-header">Transformaciones lineales</div>
+
+<details id="algebra-segundo-parcial-s4">
+<summary><span class="num">4</span> Transformaciones lineales: matriz, fórmula, núcleo e imagen <span class="sec-score" id="ss-algebra-segundo-parcial-4"></span></summary>
 <div class="content">
 
-<h3>Aparece en todos los parciales (2 ejercicios)</h3>
-<p>La regla maestra: <b>para sumar/restar usá binómica; para multiplicar, dividir, elevar a potencias o sacar raíces, pasá a polar/exponencial</b>. El 90% de los errores vienen de no pasar a polar cuando conviene o de equivocar el cuadrante del argumento.</p>
+<p>En el 2do parcial caen <b>dos ejercicios de transformaciones lineales en todos los temas</b>. Esta sección junta los que piden la matriz, la fórmula, el núcleo o la imagen; la siguiente, composición, volumen y transformaciones del plano.</p>
 
-<h3>Subtipo A: Operaciones en binómica (producto y cociente)</h3>
-<p>El producto se expande como un binomio usando <span class="m">i² = −1</span>. El cociente se hace <b>multiplicando arriba y abajo por el conjugado del denominador</b> (así el denominador queda real).</p>
+<div class="key"><div class="ky-t">Lo esencial de una transformación lineal <span class="tex">T:\mathbb{R}^n\to\mathbb{R}^m</span></div>
+<ul>
+<li><b>Matriz asociada</b> <span class="tex">A_T</span> (de <span class="tex">m\times n</span>): su columna <span class="tex">j</span> es <span class="tex">T(\vec e_j)</span>, la imagen del <span class="tex">j</span>-ésimo vector canónico. Se arma leyendo los coeficientes de cada componente de la fórmula, y <span class="tex">T(\vec v)=A_T\cdot\vec v</span>.</li>
+<li><b>Núcleo</b>: <span class="tex">\operatorname{Nu}(T)=\{\vec v:\,T(\vec v)=\vec 0\}</span>. Se obtiene resolviendo el sistema homogéneo <span class="tex">A_T\vec x=\vec 0</span>. Es un subespacio de <span class="tex">\mathbb{R}^n</span>.</li>
+<li><b>Imagen</b>: <span class="tex">\operatorname{Im}(T)</span> está generada por las columnas de <span class="tex">A_T</span>. Para una base, te quedás con las columnas linealmente independientes. Es un subespacio de <span class="tex">\mathbb{R}^m</span>.</li>
+<li><b>Teorema de la dimensión</b>: <span class="tex">\dim\operatorname{Nu}(T)+\dim\operatorname{Im}(T)=n</span>, y <span class="tex">\dim\operatorname{Im}(T)=\operatorname{rg}(A_T)</span>.</li>
+<li>Si <span class="tex">A_T</span> es cuadrada: <span class="tex">T</span> es inversible <span class="tex">\iff\det(A_T)\neq0\iff\operatorname{Nu}(T)=\{\vec 0\}</span>, y la matriz de <span class="tex">T^{-1}</span> es <span class="tex">A_T^{-1}</span>.</li>
+</ul></div>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Cociente con conjugado</div>
-  <p>Calcular <span class="m">(2 + i) / (1 − i)</span>.</p>
-  <p>Multiplico numerador y denominador por el conjugado del denominador, (1 + i):</p>
-  <div class="formula">
-    <span class="frac"><span>(2 + i)(1 + i)</span><span>(1 − i)(1 + i)</span></span>
-    = <span class="frac"><span>2 + 2i + i + i²</span><span>1 − i²</span></span>
-    = <span class="frac"><span>2 + 3i − 1</span><span>1 + 1</span></span>
-    = <span class="frac"><span>1 + 3i</span><span>2</span></span> = <b>½ + (3/2)i</b>
-  </div>
-  <p>Clave: <span class="m">(1 − i)(1 + i) = 1 − i² = 1 + 1 = 2</span> (queda real, que es justo lo que buscábamos).</p>
-</div>
+<h3>Tipo 1: valor de <span class="tex">k</span> para que <span class="tex">T(\vec v)</span> sea un vector dado (4 de 21 temas)</h3>
+<p>Te dan la matriz asociada con <span class="tex">k</span>. Multiplicala por el vector <span class="tex">\vec v</span> (la matriz va a la izquierda del vector columna) e igualá con el vector pedido. Una de las componentes ya determina <span class="tex">k</span>; las otras tienen que cumplirse sin que <span class="tex">k</span> intervenga, o dar el mismo <span class="tex">k</span>.</p>
 
-<h3>Subtipo B: Forma polar, módulo y argumento (¡cuidado con el cuadrante!)</h3>
-<p>El módulo es directo: <span class="m">r = √(a² + b²)</span>. El argumento es el ángulo, y <b>ahí está la trampa</b>: arctan(b/a) solo da bien el ángulo en el 1° y 4° cuadrante. Si el complejo está en el 2° o 3°, hay que ajustar.</p>
+<h3>Tipo 2: una fórmula de <span class="tex">T</span> a partir de una base de la imagen (4 de 21)</h3>
+<p>Si la base de la imagen tiene tantos vectores como la dimensión del espacio de llegada, la imagen es todo <span class="tex">\mathbb{R}^3</span>: la matriz de <span class="tex">T</span> tiene que tener <b>rango 3, o sea determinante no nulo</b> (es la condición que descarta casi todas las opciones). Además, la fórmula "más directa" es la que usa los vectores de la base como columnas: <span class="tex">T(x,y,z)=x\,\vec u_1+y\,\vec u_2+z\,\vec u_3</span>. Una fórmula que tiene un término sin variable (como un <span class="tex">+2</span> suelto) no es lineal.</p>
 
-<div class="key"><div class="ky-t">Cómo no equivocar el argumento</div>
-Ubicá <b>siempre</b> el punto (a, b) en el plano antes de dar el ángulo.<br>
-• 1° cuadrante (a&gt;0, b&gt;0): θ = arctan(b/a).<br>
-• 2° cuadrante (a&lt;0, b&gt;0): θ = π − arctan(|b/a|).<br>
-• 3° cuadrante (a&lt;0, b&lt;0): θ = π + arctan(|b/a|).<br>
-• 4° cuadrante (a&gt;0, b&lt;0): θ = −arctan(|b/a|).
-</div>
+<h3>Tipo 3: la fórmula a partir de núcleo e imagen (2 de 21)</h3>
+<p>Tomás una base del dominio formada por un vector del núcleo (que va a <span class="tex">\vec 0</span>) y otro vector cualquiera (que va a un generador de la imagen). Escribís <span class="tex">(x_1,x_2)</span> en esa base y aplicás <span class="tex">T</span> coordenada a coordenada. Después verificás: el vector del núcleo tiene que dar <span class="tex">\vec 0</span> en la fórmula.</p>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: A forma polar</div>
-  <p>Pasar <span class="m">z = −1 + √3·i</span> a forma polar.</p>
-  <p><b>Módulo:</b> r = √((−1)² + (√3)²) = √(1 + 3) = √4 = <b>2</b>.</p>
-  <p><b>Argumento:</b> el punto (−1, √3) está en el <b>2° cuadrante</b>. El ángulo de referencia es arctan(√3/1) = π/3, así que θ = π − π/3 = <b>2π/3</b>.</p>
-  <div class="formula">z = 2·(cos(2π/3) + i·sen(2π/3)) = 2·e<sup>i·2π/3</sup></div>
-  <p><b>Verificación:</b> 2·cos(2π/3) = 2·(−½) = −1 ✓ &nbsp;y&nbsp; 2·sen(2π/3) = 2·(√3/2) = √3 ✓.</p>
-</div>
+<h3>Tipo 4: matriz, inversa, imagen y núcleo de una <span class="tex">T</span> de <span class="tex">\mathbb{R}^2</span> en <span class="tex">\mathbb{R}^2</span> (3 de 21)</h3>
+<p>Cuatro afirmaciones y una sola es cierta. Armás <span class="tex">A_T</span> con <span class="tex">T(1,0)</span> y <span class="tex">T(0,1)</span>, calculás <span class="tex">\det(A_T)</span> y la inversa <span class="tex">\frac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}</span>. Si <span class="tex">\det\neq0</span>, el núcleo es sólo <span class="tex">\{(0,0)\}</span> y la imagen es todo <span class="tex">\mathbb{R}^2</span>: dos vectores linealmente independientes forman una base.</p>
 
-<h3>Subtipo C: Potencias con De Moivre</h3>
-<p>Para zⁿ: pasás a polar, elevás el módulo a la n y multiplicás el argumento por n. Imposible de hacer cómodo en binómica si n es grande.</p>
+<h3>Tipo 5: matriz de la inversa en <span class="tex">\mathbb{R}^3</span> (3 de 21)</h3>
+<p>Armás <span class="tex">A_T</span> y la invertís (Gauss-Jordan o cofactores). Como las cuentas son largas, usá un atajo para <b>descartar opciones</b>: multiplicá una fila de <span class="tex">A_T</span> por una columna de la opción. Si la opción es la inversa, el resultado tiene que ser <span class="tex">1</span> en la diagonal y <span class="tex">0</span> fuera de ella. También ayuda mirar el determinante: si vale <span class="tex">1</span>, la inversa tiene entradas enteras.</p>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Potencia</div>
-  <p>Calcular <span class="m">(−1 + √3·i)³</span>.</p>
-  <p>Ya sabemos (ejemplo anterior): r = 2, θ = 2π/3. Por De Moivre:</p>
-  <div class="formula">z³ = 2³·e<sup>i·3·(2π/3)</sup> = 8·e<sup>i·2π</sup> = 8·(cos 2π + i sen 2π) = 8·1 = <b>8</b></div>
-  <p>El resultado es real y positivo: tiene sentido, porque −1 + √3i es una de las raíces cúbicas de 8 (lo vemos abajo).</p>
-</div>
+<h3>Tipo 6: base del núcleo de una <span class="tex">T</span> de <span class="tex">\mathbb{R}^4</span> en <span class="tex">\mathbb{R}^3</span> (5 de 21)</h3>
+<p>Resolvés <span class="tex">T(\vec x)=\vec 0</span> y escribís la solución con las variables libres: cada variable libre aporta un vector de la base. Para descartar opciones: <span class="tex">\operatorname{Nu}(T)\subset\mathbb{R}^4</span>, así que una base con vectores de 3 coordenadas no puede ser; un vector que no cumple una ecuación no está en el núcleo; y los vectores de una base tienen que ser linealmente independientes. Como <span class="tex">\mathbb{R}^4\to\mathbb{R}^3</span> tiene más incógnitas que ecuaciones, el núcleo <b>nunca</b> es <span class="tex">\{\vec 0\}</span>.</p>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Potencia con módulo grande</div>
-  <p>Calcular <span class="m">(1 + i)⁸</span>. Para 1 + i: r = √2, θ = π/4.</p>
-  <div class="formula">(1 + i)⁸ = (√2)⁸·e<sup>i·8·(π/4)</sup> = 2⁴·e<sup>i·2π</sup> = 16·1 = <b>16</b></div>
-  <p>Hacerlo en binómica (multiplicar 1+i ocho veces) sería tedioso y propenso a error. En polar, dos pasos.</p>
-</div>
+<h3>Tipo 7: dimensión del núcleo (2 de 21)</h3>
+<p>Calculá el determinante de la matriz asociada (si es cuadrada). Si <span class="tex">\det\neq0</span>, <span class="tex">\operatorname{Nu}(T)=\{\vec 0\}</span> y su dimensión es <span class="tex">0</span>. Si <span class="tex">\det=0</span>, hay que ver el rango: <span class="tex">\dim\operatorname{Nu}=n-\operatorname{rg}(A_T)</span>.</p>
 
-<h3>Subtipo D: Raíces n-ésimas (el polígono regular)</h3>
-<p>La ecuación <span class="m">zⁿ = w</span> tiene <b>exactamente n soluciones</b>, ubicadas en una circunferencia de radio <span class="m">|w|<sup>1/n</sup></span> formando un <b>polígono regular</b> de n lados (separadas por un ángulo 2π/n).</p>
+<h3>Tipo 8: valor de un parámetro para que el núcleo sea un subespacio dado (1 de 21)</h3>
+<p>Planteá <span class="tex">T(\vec x)=\vec 0</span> como sistema con el parámetro. El núcleo pedido tiene dimensión <span class="tex">2</span>, así que las ecuaciones tienen que ser <b>dependientes</b> (en realidad una sola ecuación). Eso fija el valor del parámetro.</p>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Raíces cúbicas</div>
-  <p>Resolver <span class="m">z³ = 8</span>.</p>
-  <p>w = 8 tiene |w| = 8 y arg = 0. Las raíces son z<sub>k</sub> = 8<sup>1/3</sup>·e<sup>i(0 + 2kπ)/3</sup> = 2·e<sup>i·2kπ/3</sup>, k = 0, 1, 2:</p>
-  <div class="formula">
-    k=0: 2·e<sup>i·0</sup> = 2<br>
-    k=1: 2·e<sup>i·2π/3</sup> = 2·(−½ + i√3/2) = −1 + √3·i<br>
-    k=2: 2·e<sup>i·4π/3</sup> = 2·(−½ − i√3/2) = −1 − √3·i
-  </div>
-  <p>Las 3 raíces forman un <b>triángulo equilátero</b> centrado en el origen, en la circunferencia de radio 2. (Notá que la raíz k=1 es justo el número del ejemplo de potencias: su cubo daba 8.)</p>
-</div>
+<h3>Tipo 9: base de la imagen a partir de la matriz (2 de 21)</h3>
+<p>Las columnas de la matriz generan la imagen. Revisá cuáles son linealmente independientes (a veces una columna es múltiplo de otra, o combinación de las anteriores) y quedate con ésas.</p>
 
-<h3>Subtipo E: Ecuaciones con |z| y z̄ (clásico de Escayola)</h3>
-<p>Estrategia universal: escribí <span class="m">z = a + bi</span>, reemplazá <span class="m">z̄ = a − bi</span> y <span class="m">|z|² = a² + b²</span>, y <b>separá parte real e imaginaria</b> para armar un sistema de dos ecuaciones reales.</p>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Ecuación z² = z̄</div>
-  <p>Hallar todos los z tales que <span class="m">z² = z̄</span>.</p>
-  <p><b>Mejor en polar:</b> z = r·e<sup>iθ</sup>. Entonces z² = r²·e<sup>i2θ</sup> y z̄ = r·e<sup>−iθ</sup>.</p>
-  <p><b>Módulos:</b> r² = r → r(r − 1) = 0 → r = 0 o r = 1.</p>
-  <p><b>Argumentos (con r = 1):</b> 2θ = −θ + 2kπ → 3θ = 2kπ → θ = 0, 2π/3, 4π/3.</p>
-  <div class="formula">
-    Soluciones: z = 0, &nbsp; z = 1, &nbsp; z = −½ + (√3/2)i, &nbsp; z = −½ − (√3/2)i
-  </div>
-  <p>Son <b>4 soluciones</b> (el 0 más las 3 raíces cúbicas de la unidad). Hacerlo en binómica también sale, pero es más largo.</p>
-</div>
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Poner las <b>filas</b> de la matriz como generadores de la imagen: son las <b>columnas</b>.</li>
+<li>Armar la matriz con las componentes de <span class="tex">T</span> como columnas en lugar de filas.</li>
+<li>Decir que el núcleo es <span class="tex">\{\vec 0\}</span> cuando la transformación va de <span class="tex">\mathbb{R}^4</span> en <span class="tex">\mathbb{R}^3</span> (siempre hay vectores no nulos en el núcleo).</li>
+<li>Dar como base del núcleo vectores que están en el núcleo pero son múltiplos entre sí: una base es linealmente independiente.</li>
+</ul></div>
 
 <div class="quiz-wrap" data-qz="4" data-subject="algebra-segundo-parcial"></div>
 <a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 5 · POLINOMIOS ============ -->
-<details id="alp2-s5">
-<summary><span class="num">5</span> TIPO 4 · Polinomios <span class="sec-score" id="ss-algebra-segundo-parcial-5"></span></summary>
+<details id="algebra-segundo-parcial-s5">
+<summary><span class="num">5</span> Transformaciones lineales: composición, volumen y transformaciones geométricas <span class="sec-score" id="ss-algebra-segundo-parcial-5"></span></summary>
 <div class="content">
 
-<h3>Aparece en todos los parciales (1-2 ejercicios)</h3>
-<p>El ejercicio estrella es "construir un polinomio de grado mínimo con ciertas raíces". La clave está en saber qué raíces son <b>obligatorias</b> según el cuerpo (ℚ[x] o ℝ[x]) y en contar bien las multiplicidades.</p>
+<p>Esta sección completa las transformaciones lineales con lo que sale de multiplicar y de calcular determinantes: el volumen de la imagen del cubo, la composición de dos transformaciones y las transformaciones geométricas del plano y del espacio.</p>
 
-<h3>Subtipo A: Teorema del resto (sin hacer la división)</h3>
-<p>El resto de dividir P(x) entre <span class="m">(x − a)</span> es simplemente <span class="m">P(a)</span>. Y a es raíz ⟺ P(a) = 0 ⟺ (x − a) divide a P.</p>
+<div class="key"><div class="ky-t">Dos reglas que resuelven casi todo</div>
+<ul>
+<li><b>Volumen</b>: si <span class="tex">T:\mathbb{R}^3\to\mathbb{R}^3</span> tiene matriz <span class="tex">A_T</span>, la imagen de una región de volumen <span class="tex">V</span> tiene volumen <span class="tex">|\det(A_T)|\cdot V</span>. El cubo unitario <span class="tex">C</span> tiene volumen <span class="tex">1</span>, entonces <span class="tex">\operatorname{Vol}(T(C))=|\det(A_T)|</span>. En <span class="tex">\mathbb{R}^2</span> el área se multiplica por <span class="tex">|\det(A_T)|</span>.</li>
+<li><b>Composición</b>: <span class="tex">T_2\circ T_1</span> significa "primero <span class="tex">T_1</span>, después <span class="tex">T_2</span>", y su matriz es <span class="tex">M_{T_2\circ T_1}=M_{T_2}\cdot M_{T_1}</span>: la matriz de la que actúa primero va <b>a la derecha</b>.</li>
+</ul></div>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Resto</div>
-  <p>Hallar el resto de dividir <span class="m">P(x) = x³ − 2x + 5</span> entre <span class="m">(x − 1)</span>.</p>
-  <p>Por el teorema del resto, basta evaluar: <span class="m">P(1) = 1³ − 2·1 + 5 = 1 − 2 + 5 = <b>4</b></span>.</p>
-  <p>No hace falta dividir: como P(1) = 4 ≠ 0, además sabemos que 1 <b>no</b> es raíz de P.</p>
-</div>
+<h3>Tipo 1: volumen de la imagen del cubo unitario (6 de 21 temas)</h3>
+<p>Armás la matriz con los coeficientes de cada componente (una fila por componente), calculás el determinante y tomás el valor absoluto. Un <b>volumen nunca es negativo</b>: si una opción es negativa, descartala. Si el determinante es <span class="tex">0</span>, la imagen del cubo queda aplastada en un plano o una recta y su volumen es <span class="tex">0</span>.</p>
 
-<h3>Subtipo B: Multiplicidad de una raíz</h3>
-<p>Una raíz <span class="m">a</span> tiene multiplicidad k si <span class="m">(x − a)<sup>k</sup></span> divide a P pero <span class="m">(x − a)<sup>k+1</sup></span> no. La suma de todas las multiplicidades es el grado.</p>
+<h3>Tipo 2: composición de dos transformaciones de <span class="tex">\mathbb{R}^2</span> (4 de 21)</h3>
+<p>Siempre te dan una transformación por su matriz y la otra por su fórmula. Pasás la fórmula a matriz y calculás los dos productos, <span class="tex">M_{T_2}M_{T_1}</span> y <span class="tex">M_{T_1}M_{T_2}</span>. Dos matrices con <span class="tex">MN=I</span> son inversas una de otra (y entonces los dos productos dan <span class="tex">I</span>). Un producto <span class="tex">MN=0</span> puede pasar con matrices no nulas, pero entonces ninguna de las dos es inversible.</p>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Leer multiplicidades</div>
-  <p>P(x) = (x − 2)²·(x + 1)·(x² + 1). ¿Grado y raíces?</p>
-  <p>• Raíz 2 con multiplicidad <b>2</b>. &nbsp;• Raíz −1 con multiplicidad <b>1</b>. &nbsp;• x² + 1 aporta las raíces complejas i y −i (multiplicidad 1 cada una).</p>
-  <p>Grado = 2 + 1 + 2 = <b>5</b> (coincide con la suma de multiplicidades en ℂ, por el teorema fundamental).</p>
-</div>
+<h3>Tipo 3: simetría y rotación en <span class="tex">\mathbb{R}^3</span> (3 de 21)</h3>
+<p>Las matrices que se usan son estas:</p>
+<table class="tbl">
+<tr><th>Transformación</th><th>Matriz</th></tr>
+<tr><td>Simetría respecto del plano <span class="tex">xy</span>: <span class="tex">(x,y,z)\mapsto(x,y,-z)</span></td><td><span class="tex">\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;-1\end{pmatrix}</span></td></tr>
+<tr><td>Simetría respecto del plano <span class="tex">xz</span>: <span class="tex">(x,y,z)\mapsto(x,-y,z)</span></td><td><span class="tex">\begin{pmatrix}1&amp;0&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;1\end{pmatrix}</span></td></tr>
+<tr><td>Simetría respecto del plano <span class="tex">yz</span>: <span class="tex">(x,y,z)\mapsto(-x,y,z)</span></td><td><span class="tex">\begin{pmatrix}-1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}</span></td></tr>
+<tr><td>Rotación de ángulo <span class="tex">\theta</span> (sentido contrario a las agujas del reloj) respecto del eje <span class="tex">x</span></td><td><span class="tex">\begin{pmatrix}1&amp;0&amp;0\\0&amp;\cos\theta&amp;-\operatorname{sen}\theta\\0&amp;\operatorname{sen}\theta&amp;\cos\theta\end{pmatrix}</span></td></tr>
+<tr><td>Respecto del eje <span class="tex">y</span></td><td><span class="tex">\begin{pmatrix}\cos\theta&amp;0&amp;\operatorname{sen}\theta\\0&amp;1&amp;0\\-\operatorname{sen}\theta&amp;0&amp;\cos\theta\end{pmatrix}</span></td></tr>
+<tr><td>Respecto del eje <span class="tex">z</span></td><td><span class="tex">\begin{pmatrix}\cos\theta&amp;-\operatorname{sen}\theta&amp;0\\\operatorname{sen}\theta&amp;\cos\theta&amp;0\\0&amp;0&amp;1\end{pmatrix}</span></td></tr>
+</table>
+<p>Valores que se usan: <span class="tex">\cos\frac\pi3=\frac12</span>, <span class="tex">\operatorname{sen}\frac\pi3=\frac{\sqrt3}2</span>, <span class="tex">\cos\frac\pi4=\operatorname{sen}\frac\pi4=\frac{\sqrt2}2</span>. Multiplicás en el orden de la composición: <span class="tex">T_2\circ T_1</span> es <span class="tex">M_{T_2}\cdot M_{T_1}</span>. Multiplicar por una matriz diagonal a la derecha cambia el signo de una <b>columna</b>; a la izquierda, de una <b>fila</b>.</p>
 
-<h3>Subtipo C: Raíces obligatorias según el cuerpo</h3>
-<div class="key"><div class="ky-t">Las dos reglas que deciden el grado mínimo</div>
-• En <b>ℝ[x]</b>: si <span class="m">z = a + bi</span> es raíz (b ≠ 0), entonces <span class="m">z̄ = a − bi</span> también lo es, con la misma multiplicidad. Las complejas vienen <b>de a pares conjugados</b>.<br>
-• En <b>ℚ[x]</b>: si <span class="m">a + b√n</span> es raíz (√n irracional), entonces <span class="m">a − b√n</span> también. Los radicales vienen <b>de a pares</b>. (Y como ℚ[x] ⊆ ℝ[x], también valen los pares conjugados complejos.)
-</div>
+<h3>Tipo 4: dilatación, homotecia y traslación del plano (3 de 21)</h3>
+<p>Una <b>dilatación o homotecia de factor <span class="tex">k</span></b> (con centro en el origen) multiplica todas las distancias por <span class="tex">k</span>: su matriz es <span class="tex">\begin{pmatrix}k&amp;0\\0&amp;k\end{pmatrix}</span>, su determinante es <span class="tex">k^2</span> y transforma un círculo de radio <span class="tex">r</span> y centro <span class="tex">(0,0)</span> en uno de radio <span class="tex">kr</span>. Una <b>traslación</b> suma un vector fijo a todos los puntos: mueve el centro del círculo, pero <b>no cambia el radio</b> (y no es lineal). Si hay una homotecia con <span class="tex">k&gt;0</span> o <span class="tex">k&gt;1</span> como dato, descartá los valores que no cumplen eso.</p>
 
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Raíces forzadas</div>
-  <p>Si P ∈ ℝ[x] tiene a 1 + i como raíz, ¿qué otra raíz tiene seguro?</p>
-  <p>Su conjugada: <b>1 − i</b>. El factor real correspondiente es (x − (1+i))(x − (1−i)) = (x−1)² − i² = (x−1)² + 1 = <b>x² − 2x + 2</b>.</p>
-  <p>Si además fuese P ∈ ℚ[x] y tuviese √5 como raíz, también tendría −√5 (factor x² − 5).</p>
-</div>
-
-<h3>Subtipo D: Construir un polinomio de grado mínimo (el ejercicio estrella)</h3>
-<div class="key"><div class="ky-t">Receta en 4 pasos</div>
-1. Para cada raíz dada, sumá las <b>raíces obligatorias</b> (conjugadas en ℝ[x], ±√n en ℚ[x]) y respetá las <b>multiplicidades</b>.<br>
-2. Armá P como producto de los factores. El grado mínimo = suma de multiplicidades.<br>
-3. Dejá un coeficiente principal libre k: P(x) = k·(factores).<br>
-4. Usá el valor numérico dado (ej. P(c) = d) para despejar k.
-</div>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Grado mínimo en ℚ[x]</div>
-  <p>Hallar P ∈ ℚ[x] de grado mínimo tal que: P(√5) = 0, &nbsp; i es raíz doble, &nbsp; P(−2) = −75.</p>
-  <p><b>Paso 1 (raíces obligatorias):</b></p>
-  <p>• √5 raíz en ℚ[x] ⟹ −√5 también. Factor: (x − √5)(x + √5) = <b>x² − 5</b>.</p>
-  <p>• i raíz doble ⟹ −i raíz doble (par conjugado). Factor: (x − i)²(x + i)² = ((x−i)(x+i))² = <b>(x² + 1)²</b>.</p>
-  <p><b>Paso 2 (grado mínimo):</b> 2 + 4 = <b>6</b>. Forma: P(x) = k·(x² − 5)·(x² + 1)².</p>
-  <p><b>Paso 3 (despejar k con P(−2) = −75):</b></p>
-  <div class="formula">
-    P(−2) = k·((−2)² − 5)·((−2)² + 1)² = k·(4 − 5)·(4 + 1)² = k·(−1)·25 = −25k<br>
-    −25k = −75 → <b>k = 3</b>
-  </div>
-  <p><b>Resultado:</b> P(x) = 3·(x² − 5)·(x² + 1)².</p>
-</div>
-
-<h3>Subtipo E: Factorización en ℝ[x] vs ℂ[x]</h3>
-<p>En ℂ[x] todo polinomio se parte en factores lineales (x − rᵢ). En ℝ[x] quedan factores lineales (raíces reales) y <b>factores cuadráticos irreducibles</b> (x² + px + q con p² − 4q &lt; 0) que esconden cada par de raíces complejas conjugadas.</p>
-
-<div class="example">
-  <div class="ex-t">Ejercicio tipo parcial: Factorizar x⁴ − 1</div>
-  <p>En <b>ℝ[x]</b>: x⁴ − 1 = (x² − 1)(x² + 1) = <b>(x − 1)(x + 1)(x² + 1)</b>. El factor x² + 1 es irreducible en ℝ (no tiene raíces reales).</p>
-  <p>En <b>ℂ[x]</b>: x² + 1 = (x − i)(x + i), así que x⁴ − 1 = <b>(x − 1)(x + 1)(x − i)(x + i)</b> (cuatro factores lineales, como predice el teorema fundamental para grado 4).</p>
-</div>
-
-<div class="trap"><div class="tr-t">Errores frecuentes del bloque</div>
-• Olvidar las raíces obligatorias (conjugada o ±√n): subestima el grado mínimo.<br>
-• Ignorar la multiplicidad: si i es raíz <b>doble</b>, el factor es (x² + 1)<b>²</b>, no (x² + 1).<br>
-• Dejar irracionales sueltos en un polinomio de ℚ[x]: los √ deben "cancelarse" al multiplicar los factores conjugados (por eso (x−√5)(x+√5) = x²−5, sin radicales).
-</div>
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Responder con el determinante en lugar del volumen: si da negativo, el volumen es el valor absoluto.</li>
+<li>Multiplicar las matrices en el orden equivocado: <span class="tex">T_2\circ T_1</span> es <span class="tex">M_{T_2}M_{T_1}</span>, no <span class="tex">M_{T_1}M_{T_2}</span>. Con rotaciones y simetrías el orden sí cambia el resultado.</li>
+<li>Olvidarte de usar la simetría (y devolver sólo la rotación) o al revés. Las opciones suelen incluir cada una de las dos matrices por separado.</li>
+<li>Pensar que una traslación cambia el tamaño de una figura: sólo mueve su posición.</li>
+</ul></div>
 
 <div class="quiz-wrap" data-qz="5" data-subject="algebra-segundo-parcial"></div>
 <a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 6 · MIX INTEGRADOR ============ -->
-<details id="alp2-s6">
-<summary><span class="num">6</span> Mix integrador · Ejercicios de repaso <span class="sec-score" id="ss-algebra-segundo-parcial-6"></span></summary>
+<div class="partial-header">Complejos y polinomios</div>
+
+<details id="algebra-segundo-parcial-s6">
+<summary><span class="num">6</span> Complejos: módulo, argumento y ecuaciones <span class="sec-score" id="ss-algebra-segundo-parcial-6"></span></summary>
 <div class="content">
 
-<h3>Reconocer el tipo en menos de 30 segundos</h3>
-<p>En el parcial el tiempo es escaso. Entrenate a clasificar el ejercicio leyendo solo el primer renglón del enunciado.</p>
+<h3>Qué se toma de complejos en el 2do parcial</h3>
+<p>Complejos aparece en los 21 temas del 2do parcial. En esta sección están los ejercicios de <strong>módulo y argumento</strong> (7), de <strong>ecuaciones en forma binómica</strong> (6) y de <strong>potencias con seno y coseno intercambiados</strong> (4). Los ejercicios siguen ese mismo orden. En la sección siguiente están las raíces y las ecuaciones con potencias.</p>
 
-<table class="tbl">
-  <tr><th>Primera frase del enunciado</th><th>Tipo</th><th>Primera acción</th></tr>
-  <tr><td>"Discutir según k el sistema…"</td><td>Sistemas</td><td>Determinante de A; igualar a 0 para hallar casos especiales</td></tr>
-  <tr><td>"Sea A con det(A) = … calcular det(2A)…"</td><td>Determinantes</td><td>Aplicar propiedades: det(kA) = kⁿ det(A), etc.</td></tr>
-  <tr><td>"Sea T(x,y,z) = … hallar el núcleo…"</td><td>TL</td><td>Resolver el sistema homogéneo T(x) = 0</td></tr>
-  <tr><td>"¿Para qué a la TL es inyectiva?"</td><td>TL</td><td>Matriz canónica → det = 0 da los valores que fallan</td></tr>
-  <tr><td>"Calcular zⁿ" o "resolver zⁿ = w"</td><td>Complejos</td><td>Pasar a polar; De Moivre / fórmula de raíces</td></tr>
-  <tr><td>"P de grado mínimo en ℚ[x] con raíces…"</td><td>Polinomios</td><td>Listar raíces obligatorias, armar factores, despejar k</td></tr>
-</table>
+<div class="key"><div class="ky-t">Lo esencial de un complejo</div>
+<p><span class="tex">z=a+bi</span> con <span class="tex">a=\operatorname{Re}(z)</span> y <span class="tex">b=\operatorname{Im}(z)</span> (los dos son <em>números reales</em>: <span class="tex">\operatorname{Im}(3+2i)=2</span>, no <span class="tex">2i</span>). El conjugado es <span class="tex">\overline z=a-bi</span>. El módulo es <span class="tex">|z|=\sqrt{a^2+b^2}</span>. El argumento <span class="tex">\theta</span> es el ángulo con el semieje real positivo; se mira el cuadrante de <span class="tex">(a,b)</span> antes de usar <span class="tex">\tan\theta=\frac{b}{a}</span>.</p>
+<p>Forma polar: <span class="tex">z=|z|(\cos\theta+i\operatorname{sen}\theta)=|z|e^{i\theta}</span>.</p></div>
 
-<h3>Los 4 errores más caros del parcial</h3>
+<h3>Tipo 1: módulo y argumento de productos, cocientes y potencias</h3>
+<div class="key"><div class="ky-t">Propiedades que ahorran cuentas</div>
+<p><span class="tex">|z_1z_2|=|z_1||z_2|</span>, <span class="tex">\left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}</span>, <span class="tex">|z^n|=|z|^n</span>, <span class="tex">|\overline z|=|z|</span>.</p>
+<p>Los argumentos: <span class="tex">\arg(z_1z_2)=\arg z_1+\arg z_2</span>, <span class="tex">\arg\frac{z_1}{z_2}=\arg z_1-\arg z_2</span>, <span class="tex">\arg(z^n)=n\arg z</span> (De Moivre) y <span class="tex">\arg\overline z=-\arg z</span>. El resultado se lleva a un ángulo entre <span class="tex">0</span> y <span class="tex">2\pi</span> sumando o restando vueltas de <span class="tex">2\pi</span>.</p>
+<p>Si sólo piden el módulo, <strong>no hace falta</strong> hacer las potencias ni el cociente: se calcula el módulo de cada pieza y se arma el cociente de módulos. Potencias de <span class="tex">i</span>: <span class="tex">i^2=-1</span>, <span class="tex">i^3=-i</span>, <span class="tex">i^4=1</span>, y se repite cada 4.</p></div>
+<div class="example"><div class="ex-t">Ejemplo: argumento de un producto</div>
+<p>Si <span class="tex">w_1=2e^{\frac{\pi}{2}i}</span> y <span class="tex">w_2=1+i</span>, entonces <span class="tex">\arg w_2=\frac{\pi}{4}</span> (primer cuadrante, <span class="tex">\tan=1</span>) y <span class="tex">\arg(w_1w_2)=\frac{\pi}{2}+\frac{\pi}{4}=\frac{3\pi}{4}</span>.</p></div>
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<p>Usar <span class="tex">\arctan</span> sin mirar el cuadrante (para <span class="tex">-1-i</span> el argumento es <span class="tex">\frac{5\pi}{4}</span>, no <span class="tex">\frac{\pi}{4}</span>). Dividir por <span class="tex">|z_2|</span> en lugar de <span class="tex">|z_2|^n</span>. Olvidar que en <span class="tex">10e^{\frac{3\pi}{2}i}</span> el módulo es <span class="tex">10</span>, no <span class="tex">\frac{3\pi}{2}</span>.</p></div>
 
-<div class="trap"><div class="tr-t">Error 1: det(kA) = k·det(A)</div>
-Es <span class="m">det(kA) = kⁿ·det(A)</span> (n = tamaño de la matriz). Para 3×3, det(2A) = 8·det(A), no 2·det(A). Cuesta 1,25 puntos directos.
-</div>
+<h3>Tipo 2: ecuaciones con <span class="tex">z</span> y su conjugado en forma binómica</h3>
+<div class="key"><div class="ky-t">Cómo se resuelven</div>
+<p>1) Escribí <span class="tex">z=a+bi</span> y <span class="tex">\overline z=a-bi</span>. 2) Sacá los denominadores (si hay un <span class="tex">i</span> abajo, multiplicá arriba y abajo por el conjugado). 3) Pasá todo a un lado y agrupá en <em>(parte real)</em> <span class="tex">+</span> <em>(parte imaginaria)</em> <span class="tex">i=0</span>. 4) Un complejo es cero cuando sus dos partes son cero: te quedan dos ecuaciones reales con <span class="tex">a</span> y <span class="tex">b</span>.</p>
+<p>Si hay <span class="tex">\operatorname{Re}(\cdot)</span> o <span class="tex">\operatorname{Im}(\cdot)</span> de un número concreto, resolvelos primero: son números reales. Cuando hay un parámetro <span class="tex">k</span> real, el mismo método da <span class="tex">\operatorname{Re}</span> e <span class="tex">\operatorname{Im}</span> en función de <span class="tex">k</span>.</p></div>
+<div class="example"><div class="ex-t">Ejemplo</div>
+<p><span class="tex">z+\overline z\cdot 2=3+3i</span>. Con <span class="tex">z=a+bi</span>: <span class="tex">a+bi+2a-2bi=3a-bi=3+3i</span>, entonces <span class="tex">a=1</span>, <span class="tex">b=-3</span> y <span class="tex">z=1-3i</span>.</p></div>
 
-<div class="trap"><div class="tr-t">Error 2: Olvidar la raíz conjugada</div>
-En ℝ[x] (y ℚ[x]) las raíces complejas vienen <b>de a pares</b>: si i es raíz, −i también. Olvidarlo te da un grado mínimo equivocado y el polinomio mal.
-</div>
-
-<div class="trap"><div class="tr-t">Error 3: Argumento del complejo en el cuadrante equivocado</div>
-arctan(b/a) NO distingue el 2° del 4° cuadrante (ni el 1° del 3°). Ubicá el punto en el plano antes de escribir θ. Un signo mal en el argumento arruina toda la potencia/raíz.
-</div>
-
-<div class="trap"><div class="tr-t">Error 4: Confundir núcleo con imagen</div>
-El núcleo vive en el <b>dominio</b> (se resuelve A·x = 0); la imagen vive en el <b>codominio</b> (la generan las columnas). Y usá el teorema dim Nu + dim Im = n para no calcular de más.
-</div>
-
-<h3>Práctica integradora: 5 ejercicios variados</h3>
-
-<div class="example">
-  <div class="ex-t">Integrador 1: Sistema con parámetro</div>
-  <p>kx + y = 1, x + ky = 1. det = k² − 1. SCD si k ≠ ±1; SCI si k = 1 (ecuaciones iguales); SI si k = −1 (ecuaciones contradictorias).</p>
-</div>
-
-<div class="example">
-  <div class="ex-t">Integrador 2: Determinante con parámetro</div>
-  <p>A = [[k,1,1],[1,k,1],[1,1,k]]. det = k³ − 3k + 2 = (k−1)²(k+2). No inversible para k = 1 o k = −2.</p>
-</div>
-
-<div class="example">
-  <div class="ex-t">Integrador 3: Núcleo de una TL</div>
-  <p>T(x,y,z) = (x + y, y − z). Núcleo: x + y = 0, y − z = 0 → (x, −x, −x) = ⟨(1,−1,−1)⟩, dim Nu = 1. Por el teorema, dim Im = 3 − 1 = 2 → Im = ℝ² (sobreyectiva).</p>
-</div>
-
-<div class="example">
-  <div class="ex-t">Integrador 4: Raíces cúbicas</div>
-  <p>z³ = 8 → 3 raíces de módulo 2: z = 2, z = −1 + √3 i, z = −1 − √3 i (triángulo equilátero de radio 2).</p>
-</div>
-
-<div class="example">
-  <div class="ex-t">Integrador 5: Polinomio de grado mínimo</div>
-  <p>P ∈ ℚ[x], P(√5) = 0, i raíz doble, P(−2) = −75. Raíces obligatorias: ±√5 (factor x²−5), ±i dobles (factor (x²+1)²). Grado mínimo 6. P(x) = k(x²−5)(x²+1)²; con P(−2) = −25k = −75 → k = 3.</p>
-</div>
-
-<div class="key"><div class="ky-t">Estrategia final para el día del parcial</div>
-1. Leé los 8 ejercicios en 2 minutos: clasificá cada uno (sistema, TL, complejo, polinomio).<br>
-2. Empezá por el bloque que más dominás.<br>
-3. En sistemas y TL: cuando hay parámetro, el camino es siempre determinante → igualar a 0.<br>
-4. En complejos: pasá a polar antes de elevar a potencias o sacar raíces; dibujá el punto para el argumento.<br>
-5. En polinomios: primero listá TODAS las raíces obligatorias con su multiplicidad, después contás el grado.<br>
-6. Con 5 minutos de sobra, revisá los signos (lo que más se rompe: argumentos de complejos y conjugadas).
-</div>
+<h3>Tipo 3: potencias con seno y coseno intercambiados</h3>
+<div class="key"><div class="ky-t">Pasar a la forma polar correcta</div>
+<p><span class="tex">2(\operatorname{sen}\alpha+i\cos\alpha)</span> <strong>no</strong> está en forma polar (el seno acompaña a la <span class="tex">i</span>). Se arregla con <span class="tex">\operatorname{sen}\alpha=\cos(\frac{\pi}{2}-\alpha)</span> y <span class="tex">\cos\alpha=\operatorname{sen}(\frac{\pi}{2}-\alpha)</span>: queda <span class="tex">2(\cos(\frac{\pi}{2}-\alpha)+i\operatorname{sen}(\frac{\pi}{2}-\alpha))</span>, de módulo <span class="tex">2</span> y argumento <span class="tex">\frac{\pi}{2}-\alpha</span>. Después se aplica De Moivre y se pasa a binómica para leer <span class="tex">\operatorname{Re}</span> o <span class="tex">\operatorname{Im}</span>.</p></div>
 
 <div class="quiz-wrap" data-qz="6" data-subject="algebra-segundo-parcial"></div>
+<a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
+</div>
+</details>
+
+<details id="algebra-segundo-parcial-s7">
+<summary><span class="num">7</span> Complejos: raíces y ecuaciones con potencias <span class="sec-score" id="ss-algebra-segundo-parcial-7"></span></summary>
+<div class="content">
+
+<h3>Qué se toma en esta sección</h3>
+<p>Dos tipos de ejercicio muy repetidos en el 2do parcial: <strong>raíces n-ésimas</strong> (8 ejercicios) y <strong>ecuaciones con <span class="tex">z^n</span> y el conjugado</strong> donde hay que contar soluciones en una zona del plano (4 ejercicios). Siguen ese orden.</p>
+
+<h3>Tipo 4: raíces n-ésimas y ecuaciones <span class="tex">z^n=w</span></h3>
+<div class="key"><div class="ky-t">Raíces n-ésimas</div>
+<p>Si <span class="tex">w=|w|e^{i\varphi}</span>, las <span class="tex">n</span> soluciones de <span class="tex">z^n=w</span> son <span class="tex">z_k=\sqrt[n]{|w|}\;e^{i\frac{\varphi+2k\pi}{n}}</span> con <span class="tex">k=0,1,\dots,n-1</span>. Todas tienen el mismo módulo y sus argumentos se separan <span class="tex">\frac{2\pi}{n}</span>: forman un polígono regular.</p>
+<p>Consecuencia útil: la <strong>suma</strong> de las <span class="tex">n</span> raíces es <span class="tex">0</span> (para <span class="tex">n\ge2</span>). Una ecuación de grado <span class="tex">n</span> tiene exactamente <span class="tex">n</span> soluciones complejas.</p>
+<p>Raíces cúbicas de <span class="tex">1</span>: <span class="tex">1</span>, <span class="tex">-\frac12+\frac{\sqrt3}{2}i</span> y <span class="tex">-\frac12-\frac{\sqrt3}{2}i</span>. Si <span class="tex">w</span> es un real negativo, una de sus raíces cúbicas es real (por ejemplo <span class="tex">-5</span> para <span class="tex">-125</span>).</p></div>
+<div class="key"><div class="ky-t">Dos trucos frecuentes</div>
+<p>Con un factor al cubo en el segundo miembro, <span class="tex">z^3=w\cdot c^3</span>, se divide por <span class="tex">c^3</span>: <span class="tex">\left(\frac{z}{c}\right)^3=w</span>, y entonces <span class="tex">z=c\cdot(\text{raíz cúbica de }w)</span>. Si la incógnita aparece como <span class="tex">(z+1)^3=1</span>, se llama <span class="tex">u=z+1</span>, se resuelve <span class="tex">u^3=1</span> y después <span class="tex">z=u-1</span>.</p></div>
+<div class="example"><div class="ex-t">Ejemplo</div>
+<p><span class="tex">z^3=8i</span>: <span class="tex">8i=8e^{i\pi/2}</span>, módulo de las raíces <span class="tex">2</span> y argumentos <span class="tex">\frac{\pi/2+2k\pi}{3}</span>, o sea <span class="tex">\frac{\pi}{6},\frac{5\pi}{6},\frac{3\pi}{2}</span>. Son <span class="tex">\sqrt3+i</span>, <span class="tex">-\sqrt3+i</span> y <span class="tex">-2i</span>, y suman <span class="tex">0</span>.</p></div>
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<p>Escribir sólo una raíz o contar mal cuántas hay. Dividir por <span class="tex">n</span> sólo el ángulo <span class="tex">\varphi</span> y olvidarse del <span class="tex">2k\pi</span>. Cambiar el factor <span class="tex">c</span> por su conjugado al dividir.</p></div>
+
+<h3>Tipo 5: ecuaciones con <span class="tex">z^n</span> y <span class="tex">\overline z</span>; contar soluciones en una zona</h3>
+<div class="key"><div class="ky-t">Cómo se resuelven</div>
+<p>Pasá a polar: <span class="tex">z=re^{i\theta}</span>, <span class="tex">\overline z=re^{-i\theta}</span>, y escribí el resto como <span class="tex">c=|c|e^{i\gamma}</span>. Hay dos formas. <strong>Forma <span class="tex">z^n=c\,\overline z</span></strong>: módulos <span class="tex">r^n=|c|\,r</span> (fija <span class="tex">r</span>; se descarta <span class="tex">z=0</span> si lo piden) y argumentos <span class="tex">n\theta=\gamma-\theta+2k\pi</span>, o sea <span class="tex">\theta=\dfrac{\gamma+2k\pi}{n+1}</span>: son <span class="tex">n+1</span> soluciones. <strong>Forma <span class="tex">z^n\overline z=c</span></strong>: módulos <span class="tex">r^{n+1}=|c|</span> y argumentos <span class="tex">n\theta-\theta=\gamma+2k\pi</span>, o sea <span class="tex">\theta=\dfrac{\gamma+2k\pi}{n-1}</span>: son <span class="tex">n-1</span> soluciones. En los dos casos se toma <span class="tex">k</span> de <span class="tex">0</span> hasta completar las soluciones.</p>
+<p>Después se cuentan las que caen en la zona pedida: primer cuadrante <span class="tex">(0,\frac{\pi}{2})</span>, segundo <span class="tex">(\frac{\pi}{2},\pi)</span>, o un rango como <span class="tex">\frac{\pi}{2}\le\theta\le2\pi</span>. Conviene escribir todos los argumentos con el mismo denominador para compararlos rápido.</p></div>
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<p>Poner <span class="tex">\arg\overline z=+\theta</span> (es <span class="tex">-\theta</span>). Equivocarse en cuántas soluciones hay (<span class="tex">n+1</span> en una forma y <span class="tex">n-1</span> en la otra). Usar <span class="tex">\le</span> o <span class="tex">&lt;</span> al revés en los extremos del rango.</p></div>
+
+<div class="quiz-wrap" data-qz="7" data-subject="algebra-segundo-parcial"></div>
+<a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
+</div>
+</details>
+
+<details id="algebra-segundo-parcial-s8">
+<summary><span class="num">8</span> Polinomios: resto, divisibilidad y división <span class="sec-score" id="ss-algebra-segundo-parcial-8"></span></summary>
+<div class="content">
+
+<h3>Qué se toma en esta sección</h3>
+<p>Polinomios aparece en los 21 temas del 2do parcial. Esta sección reúne los ejercicios que se resuelven con el <strong>Teorema del Resto</strong> y la <strong>división de polinomios</strong>: resto con parámetros (4), parámetro por divisibilidad y resto de la división (2), raíz múltiple con parámetro (2) y cociente y resto (2). Siguen ese orden.</p>
+
+<h3>Tipo 1: Teorema del Resto con parámetros</h3>
+<div class="key"><div class="ky-t">Teorema del Resto y divisibilidad</div>
+<p>El resto de dividir <span class="tex">P(x)</span> por <span class="tex">(x-a)</span> es <span class="tex">P(a)</span>. Si el resto es <span class="tex">0</span>, <span class="tex">(x-a)</span> divide a <span class="tex">P</span> y <span class="tex">a</span> es raíz. Cada dato "resto <span class="tex">r</span> al dividir por <span class="tex">(x-a)</span>" es una ecuación <span class="tex">P(a)=r</span>. Con dos parámetros, dos datos dan un sistema de <span class="tex">2\times2</span> (se despeja un parámetro de una ecuación y se reemplaza en la otra). Después se controla con la otra condición.</p></div>
+<div class="example"><div class="ex-t">Ejemplo</div>
+<p><span class="tex">P(x)=mx^3+n</span> con resto <span class="tex">3</span> al dividir por <span class="tex">x-1</span> y resto <span class="tex">10</span> al dividir por <span class="tex">x+1</span> pide <span class="tex">m+n=3</span> y <span class="tex">-m+n=10</span>; sumando, <span class="tex">2n=13</span>, <span class="tex">n=\frac{13}{2}</span> y <span class="tex">m=-\frac72</span>.</p></div>
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<p>Evaluar en <span class="tex">a</span> cuando el divisor es <span class="tex">x+a</span> (para <span class="tex">x+1</span> se evalúa en <span class="tex">-1</span>). Equivocar el signo de <span class="tex">(-1)^3</span>. Elegir una opción que cumple sólo una de las dos ecuaciones.</p></div>
+
+<h3>Tipo 2: parámetro por divisibilidad, y luego resto de otra división</h3>
+<div class="key"><div class="ky-t">Dos pasos</div>
+<p>Primero, "divisible por <span class="tex">(x-a)</span>" significa <span class="tex">P(a)=0</span>: eso fija el parámetro. Segundo, con <span class="tex">P</span> ya completo se hace la división larga por el otro polinomio, hasta que el resto tenga grado menor que el divisor. Al final se controla: <span class="tex">P=\text{cociente}\cdot Q+\text{resto}</span>.</p></div>
+
+<h3>Tipo 3: valor del parámetro para que una raíz sea múltiple</h3>
+<div class="key"><div class="ky-t">Raíz múltiple</div>
+<p><span class="tex">a</span> es raíz múltiple de <span class="tex">P</span> si <span class="tex">P(a)=0</span> y <span class="tex">P'(a)=0</span>. Si <span class="tex">P=f\cdot g</span>, <span class="tex">a</span> es raíz múltiple cuando es raíz de <em>los dos</em> factores, o cuando es raíz múltiple de uno de ellos. Entonces: se plantea <span class="tex">P(a)=0</span>, que da uno o dos valores del parámetro, y para cada uno se comprueba si la raíz es simple o múltiple.</p></div>
+<div class="trap"><div class="tr-t">Error típico</div>
+<p>Quedarse con todos los valores que anulan <span class="tex">P(a)</span>. Algunos hacen que <span class="tex">a</span> sea raíz, pero simple: hay que mirar la derivada o los factores.</p></div>
+
+<h3>Tipo 4: cociente y resto de una división</h3>
+<div class="key"><div class="ky-t">División larga</div>
+<p>Se ordenan ambos polinomios por grado decreciente (con <span class="tex">0x^k</span> en los términos que faltan). En cada paso se divide el término de mayor grado del resto parcial por el de <span class="tex">Q</span>, se multiplica ese término por todo <span class="tex">Q</span> y se resta. Se frena cuando el resto tiene grado menor que el de <span class="tex">Q</span>. Se controla multiplicando: <span class="tex">\text{cociente}\cdot Q+\text{resto}=P</span>.</p>
+<p>Si piden después una potencia del cociente, cuidado con los dobles productos: <span class="tex">(a+b)^2\neq a^2+b^2</span>.</p></div>
+
+<div class="quiz-wrap" data-qz="8" data-subject="algebra-segundo-parcial"></div>
+<a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
+</div>
+</details>
+
+<details id="algebra-segundo-parcial-s9">
+<summary><span class="num">9</span> Polinomios: raíces, factorización y grado mínimo <span class="sec-score" id="ss-algebra-segundo-parcial-9"></span></summary>
+<div class="content">
+
+<h3>Qué se toma en esta sección</h3>
+<p>Los ejercicios de polinomios que se resuelven buscando <strong>raíces y factores</strong>: polinomio de grado mínimo (6), factorización (3), bicuadrados (2), divisibilidad entre dos polinomios factorizados (3) y divisor común (2). Siguen ese orden.</p>
+
+<h3>Tipo 5: polinomio de grado mínimo con raíces dadas</h3>
+<div class="key"><div class="ky-t">Raíces que vienen de a pares</div>
+<p>Si <span class="tex">P</span> tiene coeficientes reales y <span class="tex">z</span> es raíz, también lo es <span class="tex">\overline z</span> (con la misma multiplicidad). Si <span class="tex">P</span> tiene coeficientes racionales y <span class="tex">\sqrt7</span> es raíz, también <span class="tex">-\sqrt7</span>. Con todas las raíces y sus multiplicidades se arma <span class="tex">P=a\cdot(x-r_1)^{m_1}\cdots</span> y el grado mínimo es la suma de las multiplicidades. El coeficiente principal <span class="tex">a</span> sale del dato <span class="tex">P(c)=v</span>. Un factor del tipo <span class="tex">x^2+k</span> ya contiene el par <span class="tex">\pm\sqrt ki</span>.</p></div>
+<div class="example"><div class="ex-t">Ejemplo</div>
+<p><span class="tex">P</span> real, con <span class="tex">2i</span> raíz simple y <span class="tex">P(0)=8</span>: <span class="tex">P=a(x^2+4)</span> y <span class="tex">P(0)=4a=8</span>, entonces <span class="tex">a=2</span> y <span class="tex">P=2x^2+8</span>.</p></div>
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<p>Olvidar el conjugado, y entonces armar un polinomio de grado menor. Poner una raíz doble como simple. Evaluar mal <span class="tex">i^2</span>, <span class="tex">i^3</span> en <span class="tex">P(c)=v</span>.</p></div>
+
+<h3>Tipo 6: factorizar un polinomio de grado 4</h3>
+<div class="key"><div class="ky-t">Gauss y división</div>
+<p>Primero se desarrolla. Con el Teorema de Gauss, las raíces racionales <span class="tex">\frac pq</span> tienen <span class="tex">p</span> divisor del término independiente y <span class="tex">q</span> divisor del coeficiente principal. Se prueban hasta encontrar una raíz, se divide, y se repite. Lo que queda (grado 2) se estudia con el discriminante. En <span class="tex">\mathbb{R}</span> un factor cuadrático sin raíces reales (como <span class="tex">x^2+9</span>) queda <em>sin factorizar</em>; en <span class="tex">\mathbb{C}</span> se escribe <span class="tex">(x-3i)(x+3i)</span>. Siempre hay que leer si piden la factorización en <span class="tex">\mathbb{R}</span> o en <span class="tex">\mathbb{C}</span>.</p></div>
+
+<h3>Tipo 7: bicuadrados</h3>
+<div class="key"><div class="ky-t">Cambio de variable</div>
+<p>En <span class="tex">x^4+bx^2+c</span> se llama <span class="tex">t=x^2</span>, se resuelve <span class="tex">t^2+bt+c=0</span> y luego <span class="tex">x=\pm\sqrt t</span>. Si <span class="tex">t&gt;0</span> hay dos raíces reales; si <span class="tex">t&lt;0</span>, dos imaginarias puras. La suma de las cuatro raíces de un bicuadrado es siempre <span class="tex">0</span> (vienen de a pares opuestos).</p></div>
+
+<h3>Tipo 8: raíces y divisibilidad en polinomios factorizados</h3>
+<div class="key"><div class="ky-t">Cómo se decide</div>
+<p>Se factoriza cada polinomio y se escriben sus raíces con multiplicidad. <span class="tex">(x-r)</span> divide a <span class="tex">P</span> si y sólo si <span class="tex">P(r)=0</span>; <span class="tex">x^2+k</span> divide a <span class="tex">P</span> si <span class="tex">P</span> tiene las raíces <span class="tex">\pm\sqrt ki</span>. Una raíz es <em>simple</em> si el factor aparece una vez. Para descartar una afirmación alcanza con una raíz que falle.</p></div>
+
+<h3>Tipo 9: divisor común de dos polinomios</h3>
+<div class="key"><div class="ky-t">Factorizar los dos</div>
+<p>Se factoriza cada polinomio (sacar factor común por grupos, o cuadrado perfecto en bicuadrados) y se busca el factor que aparece en ambos. Si te dan opciones, también se puede evaluar: <span class="tex">(x-a)</span> divide a <span class="tex">P</span> sólo si <span class="tex">P(a)=0</span>.</p></div>
+
+<div class="quiz-wrap" data-qz="9" data-subject="algebra-segundo-parcial"></div>
+<a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
+</div>
+</details>
+
+<div class="partial-header">Simulacro</div>
+
+<details id="algebra-segundo-parcial-s10">
+<summary><span class="num">10</span> Simulacro del 2do parcial <span class="sec-score" id="ss-algebra-segundo-parcial-10"></span></summary>
+<div class="content">
+
+<h3>Cómo usar este simulacro</h3>
+<p>Son los <strong>ocho ejercicios del tema 2 del 2do parcial del 05/11/2025</strong>, en el mismo orden del examen. Cada ejercicio vale 1,25 puntos, así que los ocho suman 10. Todos son de opción múltiple con una sola opción correcta.</p>
+<div class="key"><div class="ky-t">Cómo conviene hacerlo</div>
+<p>1) Resolvelo en papel antes de mirar las opciones, y recién ahí elegí. 2) Ponete un tiempo total, como en un examen, y no abras el resto de la guía mientras tanto. 3) Después revisá cada uno: si fallaste, la explicación te manda a la sección donde se trabaja ese tipo de ejercicio.</p></div>
+<p>El orden del examen es: 1 sistemas (sección 2), 2 matrices (sección 3), 3 y 4 transformaciones lineales (sección 5), 5 y 6 complejos (secciones 6 y 7), 7 y 8 polinomios (secciones 8 y 9). Los determinantes (sección 4) no se tomaron en este tema, pero también pueden aparecer en otros.</p>
+
+<div class="quiz-wrap" data-qz="10" data-subject="algebra-segundo-parcial"></div>
 <a class="back" href="#subject-algebra-segundo-parcial">↑ Volver al índice</a>
 </div>
 </details>
