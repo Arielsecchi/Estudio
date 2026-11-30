@@ -1,856 +1,728 @@
 <header>
-    <h1>Análisis · Primer Parcial</h1>
-    <div class="sub">UBA XXI · Cátedra Cabana · Guía intensiva basada en 9 parciales (2023-2025)</div>
+    <h1>Análisis · Primer parcial</h1>
+    <div class="sub">UBA XXI · Cátedra Cabana · 1er parcial con 20 exámenes reales resueltos 2024-2026</div>
   </header>
 <nav class="toc" id="toc-analisis-parcial">
   <h2>Índice</h2>
   <ol>
-    <li><a href="#ap-s1">Estrategia universal y fórmulas clave</a></li>
-    <li><a href="#ap-s2">TIPO 1 · Estudio de función completo</a></li>
-    <li><a href="#ap-s3">TIPO 2 · Continuidad con parámetro</a></li>
-    <li><a href="#ap-s4">TIPO 3 · Recta tangente y cadena</a></li>
-    <li><a href="#ap-s5">TIPO 4 · Límites con indeterminación</a></li>
-    <li><a href="#ap-s6">TIPO 5 · Máx/mín absolutos en intervalo cerrado</a></li>
-    <li><a href="#ap-s7">TIPO 6 + 7 · Forma del e y cociente incremental</a></li>
-    <li><a href="#ap-s8">TIPO 8 + 9 · Asíntotas y derivada implícita</a></li>
-    <li><a href="#ap-s9">Práctica integradora · 6 ejercicios</a></li>
+    <li><a href="#analisis-parcial-s1">Cómo es el examen</a></li>
+    <li class="partial-sep">Límites</li>
+    <li><a href="#analisis-parcial-s2">Límites 0/0 y L'Hôpital</a></li>
+    <li><a href="#analisis-parcial-s3">Límites 1 elevado a infinito (número e) y diferencia de raíces</a></li>
+    <li class="partial-sep">Continuidad y derivadas</li>
+    <li><a href="#analisis-parcial-s4">Continuidad de funciones partidas con parámetro</a></li>
+    <li><a href="#analisis-parcial-s5">Derivabilidad y derivada por definición</a></li>
+    <li class="partial-sep">Rectas tangentes y derivadas</li>
+    <li><a href="#analisis-parcial-s6">Recta tangente y derivadas</a></li>
+    <li><a href="#analisis-parcial-s7">Derivadas y tangentes con datos de f</a></li>
+    <li class="partial-sep">Asíntotas</li>
+    <li><a href="#analisis-parcial-s8">Asíntotas de funciones dadas</a></li>
+    <li><a href="#analisis-parcial-s9">Asíntotas con parámetros</a></li>
+    <li class="partial-sep">Estudio de función</li>
+    <li><a href="#analisis-parcial-s10">Estudio de función: crecimiento, extremos e imagen</a></li>
+    <li><a href="#analisis-parcial-s11">Estudio de función con exponenciales</a></li>
+    <li><a href="#analisis-parcial-s12">Extremos absolutos en un intervalo cerrado</a></li>
+    <li><a href="#analisis-parcial-s13">Dominio, composición y ceros</a></li>
+    <li class="partial-sep">Simulacros</li>
+    <li><a href="#analisis-parcial-s14">Simulacros</a></li>
   </ol>
   <div class="score" id="global-score-analisis-parcial">Puntaje: 0 / 0 correctas</div>
 </nav>
 
-<!-- ============ UNIDAD 1 · ESTRATEGIA UNIVERSAL ============ -->
-<details id="ap-s1">
-<summary><span class="num">1</span> Estrategia universal y fórmulas clave <span class="sec-score" id="ss-analisis-parcial-1"></span></summary>
+<details id="analisis-parcial-s1">
+<summary><span class="num">1</span> Cómo es el examen <span class="sec-score" id="ss-analisis-parcial-1"></span></summary>
 <div class="content">
 
-<h3>La estructura del parcial Cabana</h3>
-<p>El parcial siempre tiene <b>5-6 ejercicios</b> y suma <b>10 puntos</b>. El último ejercicio es <b>SIEMPRE</b> un estudio de función completo y vale 4 puntos (40% del parcial).</p>
-<p>El menú es fijo: hay 9 tipos de problemas y el parcial elige 5-6 de esa lista. <b>Aprendete a reconocer los 9 tipos en 10 segundos</b>: ese es el secreto de la cátedra.</p>
+<h3>Qué es el 1er parcial</h3>
+<p>Esta guía está armada sobre <b>20 exámenes reales</b> del 1er parcial de Análisis Matemático A (cátedra Cabana): 11 de 2024 (07/05, 14/06, 23/09 y 12/11), 1 de 2025 (28/04) y 8 de 2026 (los temas 1 a 8 del 27/04). Cada tema de una misma fecha tiene los mismos ejercicios con otros números, así que lo que aprendas en uno te sirve para todos. Los exámenes que repetían a otro se cuentan una sola vez.</p>
+<p>Todos suman <b>10 puntos</b>. Casi todos los ítems valen 1 punto, y uno o dos ejercicios valen 2 (en 2026 el ejercicio 1, el límite con parámetro, siempre vale 2). En los enunciados no figura la duración del examen.</p>
 
-<h3>Las 3 preguntas que te tenés que hacer ANTES de empezar</h3>
-
-<h4>Pregunta 1: ¿De qué tipo es?</h4>
-<p>Mirá el verbo y los objetos clave del enunciado. Cada palabra dispara una receta:</p>
-
+<h3>Estructura real, fecha por fecha</h3>
 <table class="tbl">
-  <tr><th>Si dice...</th><th>Es...</th></tr>
-  <tr><td>"Calcular el límite"</td><td><b>TIPO 4</b>: límite con indeterminación</td></tr>
-  <tr><td>"Hallar k para que sea continua"</td><td><b>TIPO 2</b>: continuidad con parámetro</td></tr>
-  <tr><td>"Máx/mín absolutos" + intervalo "[a, b]"</td><td><b>TIPO 5</b>: Weierstrass</td></tr>
-  <tr><td>"Recta tangente" + "y = mx + b" en el dato</td><td><b>TIPO 3</b>: tangente con cadena</td></tr>
-  <tr><td>"Hallar h'(...)" + función compuesta</td><td><b>TIPO 3</b></td></tr>
-  <tr><td>"Asíntotas / crecimiento / imagen" en incisos</td><td><b>TIPO 1</b>: estudio de función</td></tr>
-  <tr><td><span class="m">lim ... = e<sup>k</sup></span> o exponente al infinito</td><td><b>TIPO 6</b>: forma del e</td></tr>
-  <tr><td>"Hallar f'(0)" con función partida en 0</td><td><b>TIPO 7</b>: cociente incremental</td></tr>
-  <tr><td>"Para qué a es derivable"</td><td><b>TIPO 7</b>: laterales del cociente incremental</td></tr>
-  <tr><td>Igualdad mezcla x e y, "hallar y'"</td><td><b>TIPO 9</b>: derivada implícita</td></tr>
+<tr><th>Fecha</th><th>Temas</th><th>Ejercicios</th><th>Ítems</th><th>De opción múltiple</th></tr>
+<tr><td>07/05/2024</td><td>1 y 2</td><td>4</td><td>9</td><td>4 (todo el ejercicio 4)</td></tr>
+<tr><td>14/06/2024</td><td>7</td><td>4</td><td>9</td><td>4 (todo el ejercicio 2)</td></tr>
+<tr><td>23/09/2024</td><td>1 a 6</td><td>5</td><td>8 a 10</td><td>3 (del ejercicio 5)</td></tr>
+<tr><td>12/11/2024</td><td>7 y 8</td><td>6</td><td>8</td><td>3 (el estudio de función)</td></tr>
+<tr><td>28/04/2025</td><td>1</td><td>5</td><td>9</td><td>3 (del ejercicio 5)</td></tr>
+<tr><td>27/04/2026</td><td>1 a 8</td><td>5</td><td>8 o 9</td><td>1 a 3 (dominio, tangente con datos, asíntotas)</td></tr>
+</table>
+<p>El resto de los ítems son <b>a completar</b>: se escribe sólo el resultado (un número, una ecuación de recta, un intervalo). Por eso conviene siempre comprobar el resultado reemplazándolo en el enunciado.</p>
+
+<h3>Qué temas aparecen (en cuántos de los 20 exámenes)</h3>
+<table class="tbl">
+<tr><th>Tema</th><th>Exámenes</th><th>Qué piden casi siempre</th></tr>
+<tr><td>Asíntotas</td><td>19 de 20</td><td>Verticales y oblicuas de una racional; en 2026, asíntotas con parámetros</td></tr>
+<tr><td>Límites</td><td>18 de 20</td><td>1<sup>∞</sup> (9 exámenes), 0/0 con L'Hôpital (8), diferencia de raíces con conjugado (5)</td></tr>
+<tr><td>Continuidad</td><td>18 de 20</td><td>Hallar el parámetro para que una función partida sea continua</td></tr>
+<tr><td>Derivadas</td><td>17 de 20</td><td>Derivada por definición o con derivadas laterales (15 exámenes), regla de la cadena</td></tr>
+<tr><td>Recta tangente</td><td>17 de 20</td><td>Pendiente y ecuación; en 2026 casi siempre con datos de otra función</td></tr>
+<tr><td>Estudio de función</td><td>12 de 20</td><td>Crecimiento, extremos, imagen (todos de 2024 y 2025; extremos absolutos en 3)</td></tr>
+<tr><td>Dominio y composición</td><td>6 de 20</td><td>Sólo en 2026</td></tr>
+</table>
+<p>Además, en 13 de los 20 exámenes hay un ítem que da <b>la recta tangente de una función f como dato</b> (te dice <span class="tex">f(a)</span> y <span class="tex">f'(a)</span>) y pide derivar algo armado con <span class="tex">f</span>.</p>
+
+<h3>Qué pide cada número de ejercicio</h3>
+<table class="tbl">
+<tr><th>Fecha</th><th>Ej. 1</th><th>Ej. 2</th><th>Ej. 3</th><th>Ej. 4</th><th>Ej. 5 y 6</th></tr>
+<tr><td>07/05/2024</td><td>Función partida: límite 0/0 y continuidad</td><td>Límite <span class="tex">1^\infty</span></td><td>Recta tangente</td><td>Estudio de función (4 de opción)</td><td></td></tr>
+<tr><td>14/06/2024</td><td>Asíntota vertical</td><td>Estudio de función (4 de opción)</td><td>Límite <span class="tex">1^\infty</span></td><td>Función partida: continuidad, derivabilidad, tangente</td><td></td></tr>
+<tr><td>23/09/2024</td><td>Límite con parámetro (o asíntotas)</td><td>Continuidad o derivabilidad</td><td>Derivada o tangente</td><td>Extremos absolutos, tangentes paralelas o derivada por definición</td><td>Ej. 5: estudio de función</td></tr>
+<tr><td>12/11/2024</td><td>Derivabilidad o continuidad con parámetro</td><td>Continuidad o tangente con parámetro</td><td>Tangente o asíntotas</td><td>Asíntotas o derivabilidad</td><td>Límite con datos de la tangente y estudio de función</td></tr>
+<tr><td>28/04/2025</td><td>Extremos absolutos</td><td>Límite con conjugado</td><td>Tangente de una composición</td><td>Continuidad con L'Hôpital</td><td>Ej. 5: estudio de función</td></tr>
+<tr><td>27/04/2026</td><td>Límite con parámetro (<span class="tex">1^\infty</span> o conjugado)</td><td>Dominio, ceros o límite lateral de una composición</td><td>Función partida: continuidad, derivada, tangente</td><td>Tangente y derivadas con datos de <span class="tex">f</span></td><td>Ej. 5: asíntotas con parámetros</td></tr>
 </table>
 
-<h4>Pregunta 2: ¿Qué información tengo gratis?</h4>
-<p>Hacé un inventario antes de calcular. Por ejemplo:</p>
+<h3>Cómo cambió de 2024 a 2026</h3>
 <ul>
-  <li>"Me dieron la tangente <span class="m">y = 3x + 1</span>" → tengo gratis <span class="m">f'(1) = 3</span> y <span class="m">f(1) = 4</span>.</li>
-  <li>"Me dieron dominio <span class="m">[1, e]</span>" → en este intervalo Weierstrass aplica.</li>
-  <li>"Me dieron <span class="m">f(0) = 4a − 15</span>" → tengo que calcular el límite e igualar.</li>
+<li><b>2024:</b> el estudio de función (crecimiento, extremos, imagen) estaba en todos los temas, con 3 o 4 ítems de opción. Las asíntotas eran de funciones concretas.</li>
+<li><b>2025:</b> mismo formato, con dos novedades: extremos absolutos en un intervalo cerrado y la diferencia de raíces con conjugado.</li>
+<li><b>2026:</b> <b>desaparece el estudio de función</b> (en ninguno de los 8 temas). Entran el <b>dominio y los ceros de una composición</b>, los <b>límites con parámetro</b> (1<sup>∞</sup> y conjugado), la <b>función partida con tres incisos</b> (continuidad, derivada por definición y tangente en otro punto), tangentes y derivadas <b>con datos de <span class="tex">f</span></b> en todos los temas y asíntotas <b>con parámetros</b>. La opción múltiple baja a 1 a 3 ítems.</li>
 </ul>
-<p><b>Anotá esos datos al margen.</b> La mitad del ejercicio sale solo de "ordenar" la información.</p>
+<p>Los temas de 2026 vienen de a pares con los mismos ejercicios y otros números: 1 y 2, 3 y 4, 5 y 6, 7 y 8. Por eso en la guía vas a ver un tema en detalle y los resultados del tema gemelo al lado.</p>
 
-<h4>Pregunta 3: ¿Dónde está la indeterminación o el ruido?</h4>
+<div class="key"><div class="ky-t">Regla de oro</div>
+<p>Antes de calcular nada, <b>reemplazá</b> y decí qué te queda: <span class="tex">\frac{0}{0}</span>, <span class="tex">\frac{\infty}{\infty}</span>, <span class="tex">\infty-\infty</span> o <span class="tex">1^\infty</span>. La herramienta sale de ahí: L'Hôpital para <span class="tex">\frac{0}{0}</span> y <span class="tex">\frac{\infty}{\infty}</span>, conjugado para <span class="tex">\infty-\infty</span> con raíces, y el número <span class="tex">e</span> para <span class="tex">1^\infty</span>. Y en toda función partida: <b>continua</b> es "límite igual al valor"; <b>derivable</b> es "derivadas laterales iguales".</p></div>
+
+<h3>Estrategia</h3>
 <ul>
-  <li>¿El reemplazo directo da <span class="m">0/0</span>, <span class="m">∞/∞</span>, <span class="m">1<sup>∞</sup></span>?</li>
-  <li>¿Hay un parámetro que controla algo?</li>
-  <li>¿Hay un punto fuera del dominio?</li>
-  <li>¿Hay un quiebre en la función partida?</li>
+<li>Empezá por lo que sale con una receta: continuidad con parámetro, recta tangente, asíntotas. Son ítems de 1 punto y casi seguros.</li>
+<li>Dejá para después el límite con parámetro del ejercicio 1 de 2026 (vale 2 puntos): se resuelve con el mismo método que el límite sin parámetro, sólo que la respuesta final es una ecuación para el parámetro.</li>
+<li>En los ítems de opción no hace falta resolver todo: con el signo de <span class="tex">f'</span> y los límites en los bordes descartás casi todas las opciones.</li>
+<li>Al terminar, verificá lo que podés verificar: reemplazá el parámetro hallado en el enunciado y recalculá el límite.</li>
 </ul>
-<p>Reconocer el "ruido" te dice qué técnica aplicar.</p>
 
-<h3>Los 4 notables imprescindibles</h3>
-<p>Si no los tenés en la cabeza, <b>escribilos en una hoja al empezar el parcial</b>:</p>
+<h3>Cómo está armada esta guía</h3>
+<ul>
+<li>Secciones 2 y 3: límites (L'Hôpital, conjugado, número <span class="tex">e</span>).</li>
+<li>Secciones 4 y 5: continuidad, derivabilidad y derivada por definición.</li>
+<li>Secciones 6 y 7: rectas tangentes y derivadas con datos de <span class="tex">f</span>.</li>
+<li>Secciones 8 y 9: asíntotas de funciones dadas y con parámetros.</li>
+<li>Secciones 10 a 12: estudio de función y extremos absolutos.</li>
+<li>Sección 13: dominio, composición y ceros.</li>
+<li>Sección 14: dos simulacros completos y recientes (el del 27/04/2026, tema 1, y el del 28/04/2025).</li>
+</ul>
 
-<div class="formula">
-  lim<sub>x→0</sub> sen(x)/x = 1<br>
-  lim<sub>x→0</sub> (1 − cos x)/x² = 1/2<br>
-  lim<sub>x→0</sub> (e<sup>x</sup> − 1)/x = 1<br>
-  lim<sub>x→0</sub> ln(1+x)/x = 1
-</div>
-
-<div class="key"><div class="ky-t">Generalización clave</div>
-Si <span class="m">g(x) → 0</span>, toda la familia funciona con <span class="m">g(x)</span> en lugar de <span class="m">x</span>.<br>
-Por ejemplo: <span class="m">sen(5x)/(5x) → 1</span>, <span class="m">(1 − cos(3x))/(3x)² → 1/2</span>.
-</div>
-
-<h3>La forma del e (1<sup>∞</sup>)</h3>
-<div class="formula">
-  lim (1 + α(x))<sup>β(x)</sup> = e<sup>lim α(x)·β(x)</sup><br>
-  &nbsp;&nbsp; cuando α → 0 y β → ∞
-</div>
-
-<h3>Tabla de derivadas mínima</h3>
-<table class="tbl">
-  <tr><th>f</th><th>f'</th></tr>
-  <tr><td class="c"><span class="m">x<sup>n</sup></span></td><td class="c"><span class="m">n·x<sup>n−1</sup></span></td></tr>
-  <tr><td class="c"><span class="m">e<sup>x</sup></span></td><td class="c"><span class="m">e<sup>x</sup></span></td></tr>
-  <tr><td class="c"><span class="m">ln(x)</span></td><td class="c"><span class="m">1/x</span></td></tr>
-  <tr><td class="c"><span class="m">sen(x)</span></td><td class="c"><span class="m">cos(x)</span></td></tr>
-  <tr><td class="c"><span class="m">cos(x)</span></td><td class="c"><span class="m">−sen(x)</span></td></tr>
-  <tr><td class="c"><span class="m">√x</span></td><td class="c"><span class="m">1/(2√x)</span></td></tr>
-</table>
-
-<h3>Reglas de derivación</h3>
-<div class="formula">
-  (f·g)' = f'·g + f·g'<br>
-  (f/g)' = (f'·g − f·g')/g²<br>
-  [f(g(x))]' = f'(g(x)) · g'(x) (cadena)
-</div>
-
-<h3>Fórmula de la tangente</h3>
-<div class="formula">y − f(x<sub>0</sub>) = f'(x<sub>0</sub>)·(x − x<sub>0</sub>)</div>
-<p>Si te dan <b>la tangente</b> ya calculada, leéla al revés: la pendiente <b>es</b> <span class="m">f'(x<sub>0</sub>)</span>, y al pasar el <span class="m">x<sub>0</sub></span> obtenés <span class="m">f(x<sub>0</sub>)</span>.</p>
-
-<h3>Composición de funciones</h3>
-<p>La compuesta <span class="m">(f∘g)(x) = f(g(x))</span> se lee de adentro hacia afuera: primero aplicás <span class="m">g</span>, después <span class="m">f</span> al resultado.</p>
-<div class="key"><div class="ky-t">Dominio de la compuesta</div>
-<span class="m">x</span> tiene que cumplir <b>dos</b> condiciones a la vez: estar en el <b>dominio de g</b>, y que <span class="m">g(x)</span> caiga en el <b>dominio de f</b>.
-</div>
-<div class="example">
-  <div class="ex-t">Ejemplo</div>
-  <span class="m">f(x) = √x</span>, <span class="m">g(x) = x − 3</span>. Entonces <span class="m">(f∘g)(x) = √(x − 3)</span>. Necesitás <span class="m">x − 3 ≥ 0</span> → <b>Dom = [3, +∞)</b>. Evaluación: <span class="m">(f∘g)(7) = √4 = 2</span>.
-</div>
-
-<h3>Función inversa</h3>
-<p>Una función tiene inversa <span class="m">f<sup>−1</sup></span> solo si es <b>inyectiva</b> (cada <span class="m">y</span> proviene de un único <span class="m">x</span>; en la práctica, monótona en su dominio). La inversa <b>deshace</b>: <span class="m">f<sup>−1</sup>(f(x)) = x</span>.</p>
-<div class="key"><div class="ky-t">Receta y el truco del intercambio</div>
-1) Escribís <span class="m">y = f(x)</span>. 2) Despejás <span class="m">x</span> en función de <span class="m">y</span>. 3) Renombrás. Y lo más útil: el <b>dominio de f<sup>−1</sup> es la imagen de f</b>, y la <b>imagen de f<sup>−1</sup> es el dominio de f</b> (se intercambian).
-</div>
-<div class="example">
-  <div class="ex-t">Ejemplo</div>
-  <span class="m">f(x) = e<sup>x</sup> + 1</span> (creciente → inyectiva). <span class="m">y = e<sup>x</sup> + 1</span> → <span class="m">x = ln(y − 1)</span>, así <span class="m">f<sup>−1</sup>(x) = ln(x − 1)</span>. Como <span class="m">Im(f) = (1, +∞)</span>, el dominio de la inversa es <span class="m">(1, +∞)</span>.
-</div>
-
-<div class="quiz-wrap" data-qz="1" data-subject="analisis-parcial"></div>
 <a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 2 · TIPO 1 ESTUDIO DE FUNCION ============ -->
-<details id="ap-s2">
-<summary><span class="num">2</span> TIPO 1 · Estudio de función completo <span class="sec-score" id="ss-analisis-parcial-2"></span></summary>
+<div class="partial-header">Límites</div>
+
+<details id="analisis-parcial-s2">
+<summary><span class="num">2</span> Límites 0/0 y L'Hôpital <span class="sec-score" id="ss-analisis-parcial-2"></span></summary>
 <div class="content">
 
-<h3>Aparece en el 100% de los parciales</h3>
-<p>Es el último ejercicio, vale 4 puntos. Te dan una sola función con incisos: asíntotas / crecimiento / extremos / imagen.</p>
+<h3>Qué piden</h3>
+<p>Calcular un límite que al reemplazar da <span class="tex">\frac{0}{0}</span>, o hallar el valor de un parámetro para que ese límite valga un número dado. Con L'Hôpital aparece en 8 de los 20 exámenes, casi siempre en el ejercicio 1 o dentro de una función partida.</p>
 
-<h3>La receta de 7 pasos (en este orden)</h3>
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Regla de L'Hôpital</div>
+<p>Si <span class="tex">\lim_{x\to a}\frac{f(x)}{g(x)}</span> es de la forma <span class="tex">\frac{0}{0}</span> o <span class="tex">\frac{\infty}{\infty}</span> y existe <span class="tex">\lim_{x\to a}\frac{f'(x)}{g'(x)}</span>, entonces los dos límites son iguales:
+<div class="tex">\lim_{x\to a}\frac{f(x)}{g(x)}\overset{LH}{=}\lim_{x\to a}\frac{f'(x)}{g'(x)}.</div>
+Si el nuevo límite sigue siendo <span class="tex">\frac{0}{0}</span>, se puede aplicar de nuevo.</p></div>
+<p>Límites notables que acortan cuentas (con <span class="tex">u\to0</span>): <span class="tex">\frac{\operatorname{sen}u}{u}\to1</span>, <span class="tex">\frac{1-\cos u}{u^2}\to\frac12</span>, <span class="tex">\frac{\ln(1+u)}{u}\to1</span>, <span class="tex">\frac{e^u-1}{u}\to1</span>. La cátedra los resuelve casi siempre con L'Hôpital, y los dos caminos dan lo mismo.</p>
+
+<h3>Cómo se resuelve, paso a paso</h3>
 <ol>
-  <li><b>Dominio</b>.</li>
-  <li><b>Asíntotas</b> (vertical, horizontal, oblicua).</li>
-  <li>Calcular <span class="m">f'(x)</span>.</li>
-  <li><b>Puntos críticos</b>: <span class="m">f'(x) = 0</span>, filtrar por dominio.</li>
-  <li><b>Signo de f'</b> por intervalos.</li>
-  <li><b>Extremos</b> por cambio de signo.</li>
-  <li><b>Imagen</b>: valores en críticos + límites en bordes del dominio.</li>
+<li><b>Reemplazá</b> <span class="tex">x</span> por el valor al que tiende. Si da un número, ya está. Si da <span class="tex">\frac{0}{0}</span>, seguí.</li>
+<li><b>Derivá el numerador y el denominador por separado</b> (no la derivada del cociente).</li>
+<li><b>Simplificá</b> lo que se cancela (por ejemplo un factor <span class="tex">2x</span>) <b>antes</b> de volver a reemplazar.</li>
+<li>Si sigue dando <span class="tex">\frac{0}{0}</span>, repetí desde el paso 2.</li>
+<li><b>Con parámetro:</b> calculá el límite dejando la letra, igualalo al valor que te dan y despejá. Si la letra aparece al cuadrado, hay dos soluciones.</li>
 </ol>
 
-<div class="key"><div class="ky-t">No te saltees pasos</div>
-Cada uno alimenta al siguiente. Si calculás críticos antes que el dominio, no podés filtrar. Si calculás imagen antes que extremos, te pierdes el techo o el piso.
-</div>
-
-<h3>El truco para analizar el signo de f'</h3>
-<p><b>Siempre factorizá f'</b> como producto/cociente de factores. Después separá:</p>
-<ul>
-  <li>Factores con signo <b>constante</b> (cuadrados, exponenciales): NO aportan signo.</li>
-  <li>Factores que <b>cambian</b> de signo: SÍ analizás.</li>
-</ul>
-
-<div class="example">
-  <div class="ex-t">Ejemplo de factorización inteligente</div>
-  Si <span class="m">f'(x) = (x − 7)/(x − 4)²</span>: el denominador <span class="m">(x−4)²</span> siempre es positivo. <b>El signo lo da SOLO el numerador (x−7)</b>.
-</div>
-
-<h3>Cómo encontrar la imagen</h3>
-<p>La imagen es el conjunto de valores que la función toma. Para mapearla necesitás:</p>
-<ul>
-  <li>Los <b>valores en los puntos críticos</b> (techos y pisos locales).</li>
-  <li>Los <b>límites en los bordes del dominio</b> (a dónde se va al infinito o al borde).</li>
-</ul>
-
-<div class="key"><div class="ky-t">Corchete vs paréntesis</div>
-Si un valor <b>se alcanza</b> (es f de algún x del dominio) → <b>corchete</b> [ ]<br>
-Si es un <b>límite no alcanzado</b> (incluyendo ±∞) → <b>paréntesis</b> ( )
-</div>
-
-<h3>Ejemplo trabajado · Parcial 23/09/2024 Tema 4 ej 5</h3>
-<p>Función: <span class="m">f(x) = 6x/(16x² + 1)</span>. Estudio completo.</p>
-
-<p><b>Paso 1 (Dominio):</b> denominador <span class="m">16x² + 1</span> siempre positivo → <b>Dom = ℝ</b>.</p>
-
-<p><b>Paso 2 (Asíntotas):</b></p>
-<ul>
-  <li>AV: ninguna.</li>
-  <li>AH: <span class="m">lim<sub>±∞</sub> 6x/(16x²+1) = 0</span> (grado abajo &gt; arriba) → <span class="m">y = 0</span>.</li>
-</ul>
-
-<p><b>Paso 3 (Derivada):</b></p>
-<div class="formula">
-  f'(x) = [6·(16x² + 1) − 6x·32x] / (16x² + 1)²<br>
-  = (−96x² + 6) / (16x² + 1)²<br>
-  = 6(1 − 4x)(1 + 4x) / (16x² + 1)²
-</div>
-
-<p><b>Paso 4 (Críticos):</b> <span class="m">x = ±1/4</span>. Ambos en el dominio ✓.</p>
-
-<p><b>Paso 5 (Signo):</b> denominador siempre positivo. El signo lo dan <span class="m">(1 − 4x)</span> y <span class="m">(1 + 4x)</span>:</p>
-<table class="tbl">
-  <tr><th>Intervalo</th><th>(1−4x)</th><th>(1+4x)</th><th>f'</th><th>Comportamiento</th></tr>
-  <tr><td class="c">(−∞, −1/4)</td><td class="c">+</td><td class="c">−</td><td class="c">−</td><td>decrece</td></tr>
-  <tr><td class="c">(−1/4, 1/4)</td><td class="c">+</td><td class="c">+</td><td class="c">+</td><td>crece</td></tr>
-  <tr><td class="c">(1/4, +∞)</td><td class="c">−</td><td class="c">+</td><td class="c">−</td><td>decrece</td></tr>
-</table>
-
-<p><b>Paso 6 (Extremos):</b> en <span class="m">x = −1/4</span> mínimo (−→+); en <span class="m">x = 1/4</span> máximo (+→−).</p>
-
-<p><b>Paso 7 (Imagen):</b> <span class="m">f(−1/4) = −3/4</span>, <span class="m">f(1/4) = 3/4</span>. Imagen = <b>[−3/4, 3/4]</b>.</p>
-
-<h3>Ejemplo trabajado · Parcial 23/09/2024 Tema 5 ej 5</h3>
-<p>Función: <span class="m">f(x) = √x · e<sup>−36x²+2</sup></span>.</p>
-
-<p><b>Dominio:</b> <span class="m">x ≥ 0</span> → <b>[0, +∞)</b>.</p>
-
-<p><b>AH:</b> <span class="m">lim<sub>x→+∞</sub> √x/e<sup>36x²−2</sup> = 0</span> (la exponencial le gana a la raíz). <b>y = 0</b>.</p>
-
-<p><b>Derivada</b> (producto + cadena): <span class="m">f'(x) = e<sup>−36x²+2</sup> · (1 − 144x²)/(2√x)</span>.</p>
-
-<p><b>Críticos:</b> <span class="m">1 − 144x² = 0 → x = ±1/12</span>. Solo <span class="m">x = 1/12</span> está en el dominio.</p>
-
-<p><b>Signo:</b> <span class="m">e<sup>...</sup></span> y <span class="m">2√x</span> siempre positivos. Signo dado por <span class="m">1 − 144x²</span>:</p>
-<ul>
-  <li>En <span class="m">(0, 1/12)</span>: positivo → crece.</li>
-  <li>En <span class="m">(1/12, +∞)</span>: negativo → decrece.</li>
-</ul>
-
-<p><b>Extremo:</b> en <span class="m">x = 1/12</span> hay máximo absoluto.</p>
-
-<p><b>Imagen:</b> <span class="m">f(0) = 0</span> (alcanzado), máximo en <span class="m">f(1/12)</span> alcanzado, <span class="m">lim<sub>+∞</sub> = 0</span> no alcanzado. <b>Imagen = [0, f(1/12)]</b>.</p>
-
-<h3>Funciones típicas que se repiten en parciales</h3>
-<table class="tbl">
-  <tr><th>Familia</th><th>Ejemplos vistos</th></tr>
-  <tr><td>Cociente con polinomios</td><td><span class="m">6x/(16x²+1)</span>, <span class="m">e<sup>2x</sup>/(9x²+2)</span></td></tr>
-  <tr><td>Raíz × exponencial</td><td><span class="m">√x · e<sup>−36x²+2</sup></span></td></tr>
-  <tr><td>Polinomio × exponencial</td><td><span class="m">(x²−24)e<sup>x+7</sup></span></td></tr>
-  <tr><td>Logaritmo + racional</td><td><span class="m">2 + ln(3x) + 18/x²</span>, <span class="m">ln(x−4) + 3/(x−4) + 2</span></td></tr>
-  <tr><td>Polinomio + racional</td><td><span class="m">x² + 2/x</span></td></tr>
-  <tr><td>Gaussiana invertida</td><td><span class="m">−e<sup>−2(x−3)²</sup> + 2</span></td></tr>
-</table>
+<div class="example"><div class="ex-t">Ejemplo resuelto</div>
+<p><span class="tex">\lim_{x\to0}\frac{e^{3x}-1}{\operatorname{sen}(2x)}</span>: reemplazando da <span class="tex">\frac{0}{0}</span>. Derivando: <span class="tex">\frac{3e^{3x}}{2\cos(2x)}\to\frac{3}{2}</span>.</p></div>
 
 <div class="trap"><div class="tr-t">Errores típicos</div>
-• Crítico fuera del dominio tomado como válido.<br>
-• Confundir dominio con imagen.<br>
-• Olvidar los límites en los bordes al calcular imagen.<br>
-• Mal análisis del signo: si no factorizás bien <span class="m">f'</span>, perdés el signo.<br>
-• Borde cerrado/abierto incorrecto en imagen: ¿se alcanza o es límite?
-</div>
+<ul>
+<li>Derivar el cociente con la regla del cociente. En L'Hôpital se deriva arriba y abajo por separado.</li>
+<li>Aplicar L'Hôpital sin que sea <span class="tex">\frac{0}{0}</span> o <span class="tex">\frac{\infty}{\infty}</span>. Siempre reemplazá primero.</li>
+<li>Con parámetro, olvidarte de la solución negativa (<span class="tex">a^2=16</span> da <span class="tex">a=4</span> y <span class="tex">a=-4</span>) o de chequear el caso en que el parámetro vale 0.</li>
+<li>Una resta de fracciones <span class="tex">\infty-\infty</span> no se resuelve con L'Hôpital hasta que la pasás a una sola fracción.</li>
+</ul></div>
 
-<div class="quiz-wrap" data-qz="2" data-subject="analisis-parcial"></div>
+<h3>Plantillas que se repiten</h3>
+<table class="tbl">
+<tr><th>Plantilla</th><th>Veces</th><th>En qué exámenes</th></tr>
+<tr><td><span class="tex">\frac{\ln(1+x^2)}{e^{x^2}-1}</span> en <span class="tex">x=0</span>, da 1 y se usa para la continuidad</td><td>2</td><td>07/05/2024, temas 1 y 2</td></tr>
+<tr><td><span class="tex">\frac{1-\cos(ax)}{4x^2}=2</span> y <span class="tex">\frac{a\ln(2+x)}{\operatorname{sen}(\cdots)}=-3</span>: límite con parámetro, doble L'Hôpital</td><td>2</td><td>23/09/2024, temas 3 y 4</td></tr>
+<tr><td>Resta de fracciones <span class="tex">\frac{1}{x+2}-\frac{1}{e^{x+2}-1}</span> (da <span class="tex">\frac12</span>)</td><td>2</td><td>23/09/2024, temas 5 y 6</td></tr>
+<tr><td>Límite con <span class="tex">f(4x-3)</span> usando la recta tangente de <span class="tex">f</span></td><td>2</td><td>12/11/2024, temas 7 y 8</td></tr>
+<tr><td><span class="tex">\frac{\cos(kx)-1}{x^2}</span>, <span class="tex">\frac{4x-2\ln x-4}{x-1}</span>, <span class="tex">\frac{e^{x-1}-x}{x-1}</span> dentro de una función partida</td><td>más de 12</td><td>sección 4 de esta guía</td></tr>
+</table>
+<p>Todos los ítems de abajo son reales. Los temas gemelos de cada fecha cambian sólo los números (por ejemplo, en el 07/05/2024 tema 1 el valor <span class="tex">f(0)</span> es <span class="tex">2a-3</span> en vez de <span class="tex">4a-15</span> y el límite sigue valiendo 1).</p>
+
+<div class="reveal-wrap" data-rv="2" data-subject="analisis-parcial"></div>
 <a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 3 · TIPO 2 CONTINUIDAD CON PARAMETRO ============ -->
-<details id="ap-s3">
-<summary><span class="num">3</span> TIPO 2 · Continuidad con parámetro <span class="sec-score" id="ss-analisis-parcial-3"></span></summary>
+<details id="analisis-parcial-s3">
+<summary><span class="num">3</span> Límites 1 elevado a infinito (número e) y diferencia de raíces <span class="sec-score" id="ss-analisis-parcial-3"></span></summary>
 <div class="content">
 
-<h3>Aparece en el ~89% de los parciales</h3>
-<p>Te dan una función partida con parámetro y piden el valor que la hace continua en el punto de empalme.</p>
+<h3>Qué piden</h3>
+<p>Dos tipos de límite en <span class="tex">+\infty</span>, casi siempre con un parámetro que hay que hallar:</p>
+<ul>
+<li><b>Tipo <span class="tex">1^\infty</span>:</b> una fracción elevada a una potencia, <span class="tex">\left(\frac{x^2-1}{x^2-5}\right)^{2x^2+1}</span>. Aparece en 9 de los 20 exámenes.</li>
+<li><b>Tipo <span class="tex">\infty-\infty</span> con raíces:</b> <span class="tex">\sqrt{x^2+kx}-x</span> o la diferencia de dos raíces. Aparece en 5 exámenes (2025 y 2026).</li>
+</ul>
 
-<h3>Las señales</h3>
-<p>Estructura del enunciado:</p>
-<div class="formula">
-  f(x) = { fórmula que da 0/0 en x<sub>0</sub> &nbsp; si x ≠ x<sub>0</sub><br>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; algo con parámetro &nbsp; si x = x<sub>0</sub> }
-</div>
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Límite <span class="tex">1^\infty</span> y el número <span class="tex">e</span></div>
+<p>Si <span class="tex">f(x)\to1</span> y <span class="tex">g(x)\to\infty</span>, escribí <span class="tex">f(x)=1+h(x)</span> con <span class="tex">h(x)\to0</span>. Entonces
+<div class="tex">\lim f(x)^{g(x)}=e^{\,\lim h(x)\,g(x)}.</div>
+Es la fórmula del número <span class="tex">e</span>: <span class="tex">(1+h)^{1/h}\to e</span>, y el exponente que sobra es <span class="tex">h\cdot g</span>.</p></div>
+<div class="key"><div class="ky-t">Conjugado</div>
+<p><span class="tex">\sqrt{A}-\sqrt{B}=\dfrac{A-B}{\sqrt{A}+\sqrt{B}}</span>. Se multiplica y divide por la suma, y así el <span class="tex">\infty-\infty</span> se transforma en un cociente.</p></div>
 
-<h3>La receta de 3 pasos</h3>
+<h3>Cómo se resuelve, paso a paso</h3>
+<p><b>Para <span class="tex">1^\infty</span>:</b></p>
 <ol>
-  <li>Calcular <span class="m">lim<sub>x→x<sub>0</sub></sub></span> de la primera rama.</li>
-  <li>Igualar ese límite a la rama con parámetro evaluada en <span class="m">x<sub>0</sub></span>.</li>
-  <li>Despejar el parámetro.</li>
+<li>Reemplazá: la base tiene que tender a 1 y el exponente a infinito.</li>
+<li>Escribí la base como <span class="tex">1+h(x)</span> con <span class="tex">h(x)=\dfrac{\text{numerador}-\text{denominador}}{\text{denominador}}</span>.</li>
+<li>Calculá <span class="tex">\lim h(x)\cdot(\text{exponente})</span>. Es un cociente de polinomios: se resuelve mirando los términos de mayor grado.</li>
+<li>El resultado es <span class="tex">e^{\text{ese límite}}</span>.</li>
+<li>Con parámetro: igualá los exponentes de <span class="tex">e</span>. Si el límite debe valer <span class="tex">e^{6}</span>, resolvés (expresión) <span class="tex">=6</span>. Si debe valer <span class="tex">\frac1e</span>, la ecuación es (expresión) <span class="tex">=-1</span>.</li>
 </ol>
-
-<div class="key"><div class="ky-t">La lógica</div>
-Una función es continua si "no tiene saltos". El valor <span class="m">f(x<sub>0</sub>)</span> que vos definís a mano debe coincidir con el valor al que la fórmula <b>tiende</b> cerca de <span class="m">x<sub>0</sub></span>. Si no coinciden, hay un escalón visible.
-</div>
-
-<h3>Cómo identificar la técnica para el límite</h3>
-<table class="tbl">
-  <tr><th>Síntoma</th><th>Técnica</th></tr>
-  <tr><td><span class="m">sen(kx)/x</span>, <span class="m">(e<sup>kx</sup>−1)/x</span>, <span class="m">ln(1+kx)/x</span></td><td>Notable</td></tr>
-  <tr><td><span class="m">(1−cos(kx))/x²</span></td><td>Notable de 1/2</td></tr>
-  <tr><td>Polinomios con factor común</td><td>Factorización</td></tr>
-  <tr><td>Mezcla de funciones distintas con 0/0</td><td>L'Hôpital</td></tr>
-  <tr><td>Resta dentro de cociente con 0/0</td><td>L'Hôpital o denominador común</td></tr>
-</table>
-
-<h3>Ejemplo trabajado · Parcial 28/04/2025 ej 4</h3>
-<p>Función: <span class="m">f(x) = (cos(5x) − 1)/x²</span> si <span class="m">x ≠ 0</span>; <span class="m">f(0) = k − 1/2</span>. Hallar <span class="m">k</span>.</p>
-
-<p><b>Paso 1 (Límite):</b> reemplazando da 0/0.</p>
-
-<p><b>Camino A · L'Hôpital dos veces:</b></p>
-<div class="formula">
-  lim (cos(5x) − 1)/x² = lim (−5 sen(5x))/(2x) = lim (−25 cos(5x))/2 = −25/2
-</div>
-
-<p><b>Camino B · notable:</b> Recordá que <span class="m">(1 − cos u)/u² → 1/2</span>. Reescribís:</p>
-<div class="formula">
-  (cos(5x) − 1)/x² = −(1 − cos(5x))/(5x)² · 25 → −1/2 · 25 = −25/2
-</div>
-
-<p><b>Paso 2 (Igualar):</b> <span class="m">k − 1/2 = −25/2</span>.</p>
-
-<p><b>Paso 3 (Despejar):</b> <b><span class="m">k = −12</span></b>.</p>
-
-<h3>Ejemplo trabajado · Parcial 07/05/2024 Tema 1 ej 1</h3>
-<p>Función: <span class="m">f(x) = ln(1+x²)/(e<sup>x²</sup> − 1)</span> si <span class="m">x ≠ 0</span>; <span class="m">f(0) = 2a − 3</span>. Hallar <span class="m">a</span>.</p>
-
-<p><b>Atajo con notables:</b> sustituyo <span class="m">u = x²</span> que tiende a 0:</p>
-<div class="formula">
-  ln(1+u)/(e<sup>u</sup> − 1) = [ln(1+u)/u] · [u/(e<sup>u</sup> − 1)] → 1 · 1 = 1
-</div>
-
-<p>Igualar: <span class="m">2a − 3 = 1 → a = 2</span>.</p>
-
-<h3>Ejemplo trabajado · Parcial 23/09/2024 Tema 1 ej 2</h3>
-<p>Función: <span class="m">f(x) = a·sen²(ax)/x²</span> con <span class="m">f(0) = 64</span>. Hallar <span class="m">a</span>.</p>
-
-<p>Reescribís: <span class="m">a · sen²(ax)/x² = a · (sen(ax))²/x² = a · (sen(ax)/x)² = a · (a · sen(ax)/(ax))² → a · a² = a³</span>.</p>
-
-<p>Igualar: <span class="m">a³ = 64 → a = 4</span>.</p>
+<p><b>Para <span class="tex">\infty-\infty</span> con raíces:</b></p>
+<ol>
+<li>Multiplicá y dividí por el conjugado: arriba queda <span class="tex">A-B</span> (sin raíces), abajo la suma de las raíces.</li>
+<li>Dividí numerador y denominador por <span class="tex">x</span> (con <span class="tex">x&gt;0</span> se cumple <span class="tex">\sqrt{x^2+\cdots}/x=\sqrt{1+\cdots}</span>).</li>
+<li>Los términos con <span class="tex">\frac1x</span> tienden a 0 y queda un número.</li>
+</ol>
 
 <div class="trap"><div class="tr-t">Errores típicos</div>
-• Meter L'Hôpital de oficio. Si reemplazando da algo finito, <b>NO es indeterminación</b>: el límite es ese valor.<br>
-• L'Hôpital se aplica a derivadas <b>separadas</b>, no como regla del cociente.<br>
-• Si la fórmula tiene productos, descomponéla en notables: cada factor por separado.
-</div>
+<ul>
+<li>Decir que <span class="tex">1^\infty=1</span>. Es una indeterminación y en el examen casi nunca da 1.</li>
+<li>Olvidarte del exponente: el límite no es <span class="tex">e^{\lim h}</span> sino <span class="tex">e^{\lim h\cdot g}</span>.</li>
+<li>Restar mal en la base: <span class="tex">(x^2+a)-(x^2-6)=a+6</span>, no <span class="tex">a-6</span>.</li>
+<li>Con <span class="tex">\infty-\infty</span>, creer que <span class="tex">\sqrt{x^2+kx}-x</span> tiende a 0 "porque <span class="tex">\sqrt{x^2}=x</span>". Da <span class="tex">\frac{k}{2}</span>.</li>
+<li>Con <span class="tex">\frac1e</span> como resultado, igualar el exponente a <span class="tex">1</span> en vez de <span class="tex">-1</span>.</li>
+</ul></div>
 
-<div class="quiz-wrap" data-qz="3" data-subject="analisis-parcial"></div>
+<h3>Plantillas que se repiten</h3>
+<table class="tbl">
+<tr><th>Plantilla</th><th>Veces</th><th>En qué exámenes</th></tr>
+<tr><td><span class="tex">\left(\frac{x^2-1}{x^2-5}\right)^{2x^2+1}</span> (e<sup>8</sup>), <span class="tex">\left(\frac{x^2-1}{x^2-3}\right)^{3x^2+1}</span> (e<sup>6</sup>)</td><td>2</td><td>07/05/2024, temas 2 y 1</td></tr>
+<tr><td><span class="tex">\left(\frac{2x+1}{2x-5}\right)^{x}</span> (e<sup>3</sup>)</td><td>1</td><td>14/06/2024, tema 7</td></tr>
+<tr><td><span class="tex">\left(\frac{x^2+a}{x^2-6}\right)^{2x^2+1}=e^{c}</span>: hallar <span class="tex">a</span></td><td>2</td><td>23/09/2024, temas 5 (<span class="tex">e^6</span>) y 6 (<span class="tex">e^4</span>)</td></tr>
+<tr><td><span class="tex">\left(\frac{x^2+kx+1}{x^2+3}\right)^{2x}=e^{c}</span>: hallar <span class="tex">k</span></td><td>2</td><td>27/04/2026, temas 3 y 4</td></tr>
+<tr><td><span class="tex">\left(\frac{2x+1}{2x-3}\right)^{kx+1}=e^{c}</span>: hallar <span class="tex">k</span></td><td>2</td><td>27/04/2026, temas 7 y 8</td></tr>
+<tr><td><span class="tex">\sqrt{x^2+kx}-x=c</span>: hallar <span class="tex">k</span></td><td>2</td><td>27/04/2026, temas 1 y 2</td></tr>
+<tr><td><span class="tex">\sqrt{x^2+2mx+1}-\sqrt{x^2-2mx+1}=c</span>: hallar <span class="tex">m</span></td><td>2</td><td>27/04/2026, temas 5 y 6</td></tr>
+<tr><td><span class="tex">\sqrt{x^2+12x}-\sqrt{x^2+13}</span> (da 6)</td><td>1</td><td>28/04/2025 (está en el simulacro, sección 14)</td></tr>
+</table>
+
+<div class="reveal-wrap" data-rv="3" data-subject="analisis-parcial"></div>
 <a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 4 · TIPO 3 TANGENTE Y CADENA ============ -->
-<details id="ap-s4">
-<summary><span class="num">4</span> TIPO 3 · Recta tangente y cadena <span class="sec-score" id="ss-analisis-parcial-4"></span></summary>
+<div class="partial-header">Continuidad y derivadas</div>
+
+<details id="analisis-parcial-s4">
+<summary><span class="num">4</span> Continuidad de funciones partidas con parámetro <span class="sec-score" id="ss-analisis-parcial-4"></span></summary>
 <div class="content">
 
-<h3>Aparece en el ~89% de los parciales</h3>
+<h3>Qué piden</h3>
+<p>Una función partida, casi siempre con una fórmula para <span class="tex">x\neq a</span> y un valor <span class="tex">f(a)</span> que depende de un parámetro. Piden <b>el parámetro para que <span class="tex">f</span> sea continua en <span class="tex">x=a</span></b>. Es el tema más seguro del parcial: apareció en 18 de los 20 exámenes.</p>
 
-<h3>Las dos variantes principales</h3>
-<ul>
-  <li><b>Variante 1:</b> "Sé algo sobre <span class="m">f</span> (su tangente). Construyo <span class="m">h</span> con <span class="m">f</span> adentro. ¿Cuánto vale <span class="m">h'</span> y/o la tangente de <span class="m">h</span>?"</li>
-  <li><b>Variante 2:</b> "Calcular la tangente a <span class="m">f</span> en <span class="m">x<sub>0</sub></span>" (más directa).</li>
-</ul>
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Continuidad en un punto</div>
+<p><span class="tex">f</span> es continua en <span class="tex">x=a</span> si se cumplen las tres cosas a la vez:</p>
+<ol><li>existe <span class="tex">f(a)</span>,</li><li>existe <span class="tex">\lim_{x\to a}f(x)</span> (finito),</li><li><span class="tex">\lim_{x\to a}f(x)=f(a)</span>.</li></ol>
+<p>Si la función tiene dos ramas que se unen en <span class="tex">a</span>, el límite existe cuando los dos límites laterales coinciden.</p></div>
+<p>Con la fórmula para <span class="tex">x\neq a</span> se calcula el límite, y ese número es el que tiene que valer <span class="tex">f(a)</span>. El parámetro sale de esa igualdad.</p>
 
-<h3>El primer paso CRUCIAL: leer la tangente</h3>
-<p>Si te dicen "la tangente a <span class="m">f</span> en <span class="m">x<sub>0</sub></span> es <span class="m">y = mx + b</span>", anotá inmediatamente:</p>
-<ul>
-  <li><b><span class="m">f'(x<sub>0</sub>) = m</span></b>: la pendiente <b>es</b> la derivada.</li>
-  <li><b><span class="m">f(x<sub>0</sub>) = m·x<sub>0</sub> + b</span></b>: la tangente toca al gráfico en ese punto.</li>
-</ul>
-
-<div class="key"><div class="ky-t">Esos dos datos están escondidos. Es media respuesta gratis.</div></div>
-
-<h3>La cadena: la lógica</h3>
-<p>Para <span class="m">h(x) = c + f(g(x))</span>:</p>
-<div class="formula">h'(x) = f'(g(x)) · g'(x)</div>
-
-<p><b>¿Por qué?</b> Si "movés <span class="m">x</span> un poquito", primero <span class="m">g</span> se mueve a velocidad <span class="m">g'(x)</span>, y después <span class="m">f</span> amplifica con su propia velocidad <span class="m">f'(g(x))</span>. La velocidad total es el <b>producto</b>.</p>
-
-<h3>El truco del "argumento que cierra"</h3>
-<div class="key"><div class="ky-t">Patrón universal del parcial</div>
-En TODOS los parciales, el <span class="m">x</span> donde te piden evaluar <span class="m">h'</span> está elegido para que el <b>argumento interno</b> de <span class="m">f</span> caiga <b>exactamente</b> donde te dieron la tangente.<br><br>
-Si la tangente está en <span class="m">x<sub>0</sub> = 1</span>, y te piden <span class="m">h'(0)</span>, es seguro que al evaluar <span class="m">g(0)</span> te va a dar 1.<br><br>
-<b>Acción concreta:</b> lo PRIMERO que hacés es evaluar el argumento. Si da el <span class="m">x<sub>0</sub></span> del enunciado, sabés que el ejercicio cierra.
-</div>
-
-<h3>Ejemplo trabajado · Parcial 28/04/2025 ej 3</h3>
-<p>Tangente a <span class="m">f</span> en <span class="m">x<sub>0</sub> = 1</span> es <span class="m">y = 3x + 1</span>. <span class="m">h(x) = 3 + f(7x + e<sup>x</sup>)</span>. Hallar <span class="m">h'(0)</span> y la tangente a <span class="m">h</span> en <span class="m">x = 0</span>.</p>
-
-<p><b>Leer tangente:</b> <span class="m">f'(1) = 3</span>, <span class="m">f(1) = 3·1 + 1 = 4</span>.</p>
-
-<p><b>Derivar h con cadena:</b> <span class="m">h'(x) = f'(7x + e<sup>x</sup>) · (7 + e<sup>x</sup>)</span>.</p>
-
-<p><b>Evaluar argumento en x = 0:</b> <span class="m">7·0 + e<sup>0</sup> = 1</span> ✓ cierra con el <span class="m">x<sub>0</sub> = 1</span>.</p>
-
-<p><b>Calcular h'(0):</b> <span class="m">h'(0) = f'(1) · 8 = 3 · 8 = 24</span>.</p>
-
-<p><b>Tangente a h:</b></p>
-<ul>
-  <li><span class="m">h(0) = 3 + f(1) = 3 + 4 = 7</span>.</li>
-  <li>Pendiente: <span class="m">24</span>.</li>
-  <li>Ecuación: <span class="m">y − 7 = 24x → y = 24x + 7</span>.</li>
-</ul>
-
-<h3>Ejemplo trabajado · Parcial 23/09/2024 Tema 1 ej 3</h3>
-<p>Tangente a <span class="m">f</span> en <span class="m">x = 1</span> es <span class="m">y = 4x − 2</span>. <span class="m">h(x) = ln(f(x)) + e<sup>sen(x−1)</sup></span>. Hallar <span class="m">h'(1)</span>.</p>
-
-<p><b>Leer tangente:</b> <span class="m">f'(1) = 4</span>, <span class="m">f(1) = 2</span>.</p>
-
-<p><b>Derivar h término a término:</b></p>
-<div class="formula">
-  h'(x) = f'(x)/f(x) + e<sup>sen(x−1)</sup> · cos(x−1) · 1
-</div>
-
-<p><b>Evaluar en x = 1:</b></p>
-<ul>
-  <li>Primer término: <span class="m">f'(1)/f(1) = 4/2 = 2</span>.</li>
-  <li>Segundo: <span class="m">e<sup>sen 0</sup> · cos 0 = 1 · 1 = 1</span>.</li>
-  <li><b>h'(1) = 3</b>.</li>
-</ul>
-
-<h3>Ejemplo trabajado · Parcial 07/05/2024 Tema 2 ej 3 (variante directa)</h3>
-<p><span class="m">f(x) = 2e<sup>x−1</sup> + sen(1−x) − 3x·ln(2x−1)</span>. Tangente en <span class="m">x = 1</span>.</p>
-
-<p><b>f(1):</b> <span class="m">2e<sup>0</sup> + sen 0 − 3·ln 1 = 2 + 0 − 0 = 2</span>.</p>
-
-<p><b>f'(x)</b> término a término:</p>
-<ul>
-  <li><span class="m">2e<sup>x−1</sup></span> → derivada <span class="m">2e<sup>x−1</sup></span>.</li>
-  <li><span class="m">sen(1−x)</span> → cadena: <span class="m">cos(1−x)·(−1) = −cos(1−x)</span>.</li>
-  <li><span class="m">−3x·ln(2x−1)</span> → producto: <span class="m">−3[ln(2x−1) + x·2/(2x−1)]</span>.</li>
-</ul>
-
-<p><b>En x = 1:</b> <span class="m">2 − 1 − 3[0 + 2] = 2 − 1 − 6 = −5</span>.</p>
-
-<p><b>Tangente:</b> <span class="m">y − 2 = −5(x − 1) → y = −5x + 7</span>.</p>
+<h3>Cómo se resuelve, paso a paso</h3>
+<ol>
+<li>Anotá <span class="tex">f(a)</span> (la parte que tiene el parámetro).</li>
+<li>Calculá <span class="tex">\lim_{x\to a}f(x)</span> con la otra fórmula. Casi siempre es <span class="tex">\frac{0}{0}</span>: L'Hôpital (sección 2) o un límite notable.</li>
+<li>Igualá: <span class="tex">\text{límite}=f(a)</span> y despejá el parámetro.</li>
+<li>Si el parámetro aparece al cuadrado (como <span class="tex">k^2</span>) hay dos soluciones con <span class="tex">\pm</span>.</li>
+</ol>
 
 <div class="trap"><div class="tr-t">Errores típicos</div>
-• Olvidar evaluar el argumento interno antes de empezar a calcular.<br>
-• Aplicar regla del producto en lugar de cadena (o viceversa). Cadena: hay una función adentro de otra. Producto: dos funciones multiplicadas.<br>
-• Para la tangente final, no olvides calcular <span class="m">h(0)</span>. Mucha gente entrega <span class="m">y = 24x</span> y se olvida del <span class="m">+ 7</span>.
-</div>
+<ul>
+<li>Usar el valor <span class="tex">f(a)</span> para calcular el límite. El límite se calcula con la fórmula de <span class="tex">x\neq a</span>.</li>
+<li>Confundir continuidad con derivabilidad: acá sólo hace falta que el límite sea igual al valor.</li>
+<li>Con <span class="tex">k^2=\frac14</span> quedarse con una sola solución cuando piden "todos los valores".</li>
+<li>En una función con dos ramas, olvidarte de que el punto <span class="tex">x=a</span> pertenece a una sola de ellas (la que tiene <span class="tex">\leq</span> o <span class="tex">\geq</span>).</li>
+</ul></div>
 
-<div class="quiz-wrap" data-qz="4" data-subject="analisis-parcial"></div>
+<h3>Plantillas que se repiten</h3>
+<table class="tbl">
+<tr><th>Función para <span class="tex">x\neq a</span> (límite)</th><th>Veces</th><th>Exámenes</th></tr>
+<tr><td><span class="tex">\frac{\ln(1+x^2)}{e^{x^2}-1}</span> en 0 (límite 1)</td><td>2</td><td>07/05/2024, temas 1 y 2</td></tr>
+<tr><td><span class="tex">\frac{6x-4\ln x-6}{x-1}</span> en 1, con dos ramas (límite 2)</td><td>1</td><td>14/06/2024, tema 7</td></tr>
+<tr><td><span class="tex">\frac{1}{x+2}-\frac{1}{e^{x+2}-1}</span> en <span class="tex">-2</span> (límite <span class="tex">\frac12</span>)</td><td>2</td><td>23/09/2024, temas 5 y 6</td></tr>
+<tr><td><span class="tex">\frac{a\operatorname{sen}^2(ax)}{x^2}</span> en 0 (límite <span class="tex">a^3</span>)</td><td>2</td><td>23/09/2024, temas 1 y 2</td></tr>
+<tr><td><span class="tex">\frac{\ln(1+ax)+\operatorname{sen}(4x)}{x}</span> en 0 (límite <span class="tex">a+4</span>)</td><td>2</td><td>12/11/2024, temas 7 y 8</td></tr>
+<tr><td><span class="tex">\frac{\cos(5x)-1}{x^2}</span> en 0 (límite <span class="tex">-\frac{25}{2}</span>)</td><td>1</td><td>28/04/2025 (simulacro, sección 14)</td></tr>
+<tr><td><span class="tex">\frac{4x-2\ln x-4}{x-1}</span> en 1 (límite 2)</td><td>2</td><td>27/04/2026, temas 1 y 2</td></tr>
+<tr><td><span class="tex">\frac{e^{x-1}-x}{x-1}</span> en 1 (límite 0)</td><td>2</td><td>27/04/2026, temas 3 y 4</td></tr>
+<tr><td><span class="tex">\frac{\operatorname{sen}(x-\frac{\pi}{2})}{x-\frac{\pi}{2}}+\left(x-\frac{\pi}{2}\right)</span> en <span class="tex">\frac{\pi}{2}</span> (límite 1)</td><td>2</td><td>27/04/2026, temas 5 y 6</td></tr>
+<tr><td><span class="tex">\frac{\sqrt{x+3}-2}{x-1}</span> en 1 (límite <span class="tex">\frac14</span>), con <span class="tex">k^2</span> o <span class="tex">9k^2</span></td><td>2</td><td>27/04/2026, temas 7 y 8</td></tr>
+</table>
+<p>En 2026 esta función partida se usa para tres incisos seguidos: la continuidad (esta sección), la derivada por definición (sección 5) y la pendiente de la recta tangente en otro punto (sección 6).</p>
+
+<div class="reveal-wrap" data-rv="4" data-subject="analisis-parcial"></div>
 <a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 5 · TIPO 4 LIMITES ============ -->
-<details id="ap-s5">
-<summary><span class="num">5</span> TIPO 4 · Límites con indeterminación <span class="sec-score" id="ss-analisis-parcial-5"></span></summary>
+<details id="analisis-parcial-s5">
+<summary><span class="num">5</span> Derivabilidad y derivada por definición <span class="sec-score" id="ss-analisis-parcial-5"></span></summary>
 <div class="content">
 
-<h3>El árbol de decisión completo</h3>
+<h3>Qué piden</h3>
+<p>Dos variantes del mismo tema, en 15 de los 20 exámenes:</p>
+<ul>
+<li><b>Derivabilidad con parámetro:</b> hallar <span class="tex">a</span> (o <span class="tex">k</span>) para que una función de dos ramas sea derivable en el punto de empalme.</li>
+<li><b>Derivada en un punto "por definición":</b> calcular <span class="tex">f'(a)</span> de una función que tiene un valor suelto en <span class="tex">a</span>, con un límite <span class="tex">\frac00</span> que se resuelve con L'Hôpital o un notable.</li>
+</ul>
+
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Derivada por definición</div>
+<p><div class="tex">f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}.</div>
+Para una función de dos ramas hay que mirar los dos lados: <span class="tex">f</span> es derivable en <span class="tex">a</span> si los límites laterales (<span class="tex">h\to0^-</span> con la rama de la izquierda y <span class="tex">h\to0^+</span> con la de la derecha) <b>existen y son iguales</b>.</p></div>
+<p>Derivable implica continua. Entonces, antes de mirar la derivada, la función tiene que ser continua en <span class="tex">a</span>. En los ítems de "calcular <span class="tex">f'(a)</span>" de 2026 se usa el valor del parámetro que salió en el inciso de continuidad.</p>
+
+<h3>Cómo se resuelve, paso a paso</h3>
+<ol>
+<li>Asegurate de que <span class="tex">f</span> es continua en <span class="tex">a</span> y anotá <span class="tex">f(a)</span>.</li>
+<li>Armá el cociente incremental de cada lado. Del lado izquierdo usás la fórmula de <span class="tex">x&lt;a</span> y del derecho la de <span class="tex">x&gt;a</span> (el punto <span class="tex">a</span> usa su valor <span class="tex">f(a)</span>).</li>
+<li>Resolvé cada límite (casi siempre <span class="tex">\frac00</span>: L'Hôpital, conjugado o notable).</li>
+<li>Igualá los dos resultados y despejá el parámetro.</li>
+</ol>
+<p><b>Atajo:</b> si las dos fórmulas son derivables en <span class="tex">a</span> y la función es continua, la derivada lateral es la derivada de esa fórmula evaluada en <span class="tex">a</span> (por ejemplo <span class="tex">\sqrt{x}-1</span> tiene derivada lateral <span class="tex">\frac{1}{2\sqrt{x}}\big|_{x=1}=\frac12</span>). Si la fórmula no está definida en <span class="tex">a</span> (como <span class="tex">\frac{\cos(6x)-1}{x}</span> en 0), usá el cociente incremental.</p>
+
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Usar sólo una rama o comparar los valores de la función en vez de las derivadas laterales.</li>
+<li>No verificar la continuidad: si no es continua en <span class="tex">a</span>, no puede ser derivable.</li>
+<li>Derivar la fórmula de <span class="tex">x\neq a</span> y reemplazar <span class="tex">a</span> cuando esa fórmula no está definida en <span class="tex">a</span>.</li>
+<li>Olvidarte de dividir por <span class="tex">h</span>: el cociente incremental es <span class="tex">\frac{f(a+h)-f(a)}{h}</span> y por eso aparece <span class="tex">h^2</span> abajo.</li>
+</ul></div>
+
+<h3>Plantillas que se repiten</h3>
 <table class="tbl">
-  <tr><th>Reemplazo da</th><th>Estrategia</th></tr>
-  <tr><td>Número finito</td><td>Listo, ese es el límite</td></tr>
-  <tr><td>nº/0</td><td>±∞, chequear laterales</td></tr>
-  <tr><td>0/0 con polinomios</td><td>Factorizar (raíz común)</td></tr>
-  <tr><td>0/0 con raíces</td><td>Conjugado</td></tr>
-  <tr><td>0/0 con trig/log/exp</td><td>Notable o L'Hôpital</td></tr>
-  <tr><td>0/0 mixto</td><td>L'Hôpital (a veces dos veces)</td></tr>
-  <tr><td>∞/∞ con polinomios</td><td>Término dominante (cociente de líderes)</td></tr>
-  <tr><td>∞ − ∞ con raíces</td><td>Conjugado</td></tr>
-  <tr><td>∞ − ∞ sin raíces</td><td>Factor común o denominador común</td></tr>
-  <tr><td>0 · ∞</td><td>Reescribir como cociente</td></tr>
-  <tr><td>1<sup>∞</sup></td><td>Forma del e (ver Unidad 7)</td></tr>
+<tr><th>Plantilla</th><th>Veces</th><th>Exámenes</th></tr>
+<tr><td><span class="tex">\sqrt{x}-1</span> si <span class="tex">x\geq1</span> y <span class="tex">k\operatorname{sen}(x-1)</span> si <span class="tex">x&lt;1</span>: derivable en 1 (con <span class="tex">3a</span> o <span class="tex">5a</span>)</td><td>2</td><td>23/09/2024, temas 3 y 4</td></tr>
+<tr><td>Dos ramas con <span class="tex">\frac{6x-4\ln x-6}{x-1}</span>: "calcular, si existe, <span class="tex">f'(1)</span>" (no existe)</td><td>1</td><td>14/06/2024, tema 7</td></tr>
+<tr><td><span class="tex">\frac{\operatorname{sen}^2x}{2x}</span> con <span class="tex">f(0)=0</span>: <span class="tex">f'(0)</span> por definición</td><td>2</td><td>23/09/2024, temas 1 y 2</td></tr>
+<tr><td><span class="tex">\frac{\cos(6x)-1}{x}</span> si <span class="tex">x&gt;0</span> y <span class="tex">kx</span> si <span class="tex">x\leq0</span>: derivable en todo el dominio</td><td>2</td><td>12/11/2024, temas 7 y 8</td></tr>
+<tr><td>Inciso 3b de 2026: <span class="tex">f'(a)</span> de la función partida de la sección 4 (valores <span class="tex">1</span>, <span class="tex">\frac12</span>, <span class="tex">1</span>, <span class="tex">-\frac1{64}</span>)</td><td>8</td><td>27/04/2026, temas 1 a 8</td></tr>
 </table>
 
-<h3>Por qué cada técnica funciona</h3>
-
-<h4>Factorización</h4>
-<p>Si numerador y denominador se anulan en <span class="m">x = a</span>, ambos tienen <span class="m">(x − a)</span> como factor. Lo cancelás y la indeterminación desaparece.</p>
-
-<h4>Conjugado</h4>
-<p><span class="m">(√a − √b)(√a + √b) = a − b</span>. Sirve para "matar" raíces, convirtiendo restas en cosas limpias.</p>
-
-<h4>Término dominante</h4>
-<p>Cuando <span class="m">x → ∞</span>, lo único que importa es el término que crece más rápido. Los demás se vuelven despreciables.</p>
-
-<h4>Notables</h4>
-<p>Salen del polinomio de Taylor cerca de 0:</p>
-<ul>
-  <li><span class="m">sen x ≈ x</span> → <span class="m">sen x / x → 1</span></li>
-  <li><span class="m">1 − cos x ≈ x²/2</span> → <span class="m">(1 − cos x)/x² → 1/2</span></li>
-  <li><span class="m">e<sup>x</sup> ≈ 1 + x</span> → <span class="m">(e<sup>x</sup> − 1)/x → 1</span></li>
-  <li><span class="m">ln(1+x) ≈ x</span> → <span class="m">ln(1+x)/x → 1</span></li>
-</ul>
-
-<h4>L'Hôpital</h4>
-<p><span class="m">f/g → f'/g'</span> cuando da 0/0 o ∞/∞. Es un teorema, no un atajo. <b>Solo aplica con esas formas.</b></p>
-
-<h3>Ejemplo trabajado · Parcial 28/04/2025 ej 2 (∞ − ∞)</h3>
-<p>Calcular <span class="m">lim<sub>x→+∞</sub> √(x² + 12x) − √(x² + 13)</span>.</p>
-
-<p><b>Reconocer:</b> ∞ − ∞ con raíces → conjugado.</p>
-
-<div class="formula">
-  = lim [(x² + 12x) − (x² + 13)] / [√(x² + 12x) + √(x² + 13)]<br>
-  = lim (12x − 13) / [√(x² + 12x) + √(x² + 13)]
-</div>
-
-<p>Ahora ∞/∞. Sacar <span class="m">x</span> factor común:</p>
-<div class="formula">
-  = lim x(12 − 13/x) / [x(√(1 + 12/x) + √(1 + 13/x²))]<br>
-  = lim (12 − 13/x) / [√(1 + 12/x) + √(1 + 13/x²)]<br>
-  = 12 / (1 + 1) = <b>6</b>
-</div>
-
-<h3>Ejemplo trabajado · Parcial 12/11/2024 ej 5 (con tangente!)</h3>
-<p>Tangente a <span class="m">f</span> en <span class="m">x = 1</span> es <span class="m">y = 3x + 2</span>. Calcular <span class="m">lim<sub>x→1</sub> [f(4x − 3) − 5]/(x² − 1)</span>.</p>
-
-<p><b>Datos gratis:</b> <span class="m">f'(1) = 3</span>, <span class="m">f(1) = 5</span>.</p>
-
-<p><b>Reemplazar:</b> <span class="m">[f(1) − 5]/(1 − 1) = 0/0</span> ✓.</p>
-
-<p><b>L'Hôpital</b> (cadena en numerador):</p>
-<div class="formula">
-  = lim 4·f'(4x − 3) / (2x)
-</div>
-
-<p><b>Reemplazar en x = 1:</b> argumento <span class="m">4·1 − 3 = 1</span> → cierra con <span class="m">f'(1) = 3</span>.</p>
-
-<div class="formula">= 4·3 / 2 = <b>6</b></div>
-
-<h3>Ejemplo trabajado · Parcial 02/05/2023 ej 2 (0/0 con raíces)</h3>
-<p><span class="m">lim<sub>x→3</sub> (2x − 6)/(4√(x+1) − 8)</span>.</p>
-
-<p>Da 0/0. Conjugado <span class="m">(4√(x+1) + 8)</span>:</p>
-<div class="formula">
-  = lim (2x − 6)(4√(x+1) + 8) / [16(x+1) − 64]<br>
-  = lim (2x − 6)(4√(x+1) + 8) / [16x − 48]<br>
-  = lim 2(x − 3)(4√(x+1) + 8) / [16(x − 3)]<br>
-  = lim (4√(x+1) + 8) / 8 = (4·2 + 8)/8 = <b>2</b>
-</div>
-
-<div class="trap"><div class="tr-t">Trampa típica de L'Hôpital</div>
-<span class="m">lim<sub>x→+∞</sub> (x + sen x)/x</span>. Si aplicás L'Hôpital sale <span class="m">(1 + cos x)/1</span>, que oscila → no existe.<br>
-Pero el límite original SÍ existe. Reescribís: <span class="m">1 + sen(x)/x → 1 + 0 = 1</span>.<br>
-<b>Moraleja:</b> a veces L'Hôpital no es la mejor herramienta. Probá factorizar, separar o notables.
-</div>
-
-<div class="quiz-wrap" data-qz="5" data-subject="analisis-parcial"></div>
+<div class="reveal-wrap" data-rv="5" data-subject="analisis-parcial"></div>
 <a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 6 · TIPO 5 MAX/MIN ABSOLUTOS ============ -->
-<details id="ap-s6">
-<summary><span class="num">6</span> TIPO 5 · Máx/mín absolutos en intervalo cerrado <span class="sec-score" id="ss-analisis-parcial-6"></span></summary>
+<div class="partial-header">Rectas tangentes y derivadas</div>
+
+<details id="analisis-parcial-s6">
+<summary><span class="num">6</span> Recta tangente y derivadas <span class="sec-score" id="ss-analisis-parcial-6"></span></summary>
 <div class="content">
 
-<h3>Aparece en ~44% de los parciales</h3>
+<h3>Qué piden</h3>
+<p>La <b>pendiente</b> o la <b>ecuación de la recta tangente</b> a una función en un punto (17 de los 20 exámenes), a veces con un parámetro, a veces pidiendo dos rectas paralelas o derivando una función definida de forma implícita.</p>
 
-<h3>Las señales</h3>
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Recta tangente</div>
+<p>La recta tangente al gráfico de <span class="tex">f</span> en <span class="tex">x=a</span> es
+<div class="tex">y=f(a)+f'(a)\,(x-a).</div>
+La pendiente es <span class="tex">m=f'(a)</span> y pasa por el punto <span class="tex">(a,f(a))</span>.</p></div>
+<p>Reglas que se usan siempre: producto <span class="tex">(uv)'=u'v+uv'</span>, cociente <span class="tex">\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}</span>, cadena <span class="tex">\big(f(g(x))\big)'=f'(g(x))\,g'(x)</span>. Derivadas: <span class="tex">(e^{u})'=u'e^{u}</span>, <span class="tex">(\ln u)'=\frac{u'}{u}</span>, <span class="tex">(\operatorname{sen}u)'=u'\cos u</span>, <span class="tex">(\cos u)'=-u'\operatorname{sen}u</span>.</p>
+
+<h3>Cómo se resuelve, paso a paso</h3>
+<ol>
+<li>Calculá <span class="tex">f(a)</span>: es la altura del punto.</li>
+<li>Derivá <span class="tex">f</span> con las reglas (si la función es partida y <span class="tex">a</span> no es el punto de empalme, derivás la fórmula que corresponde).</li>
+<li>Reemplazá en <span class="tex">a</span>: <span class="tex">m=f'(a)</span>.</li>
+<li>Armá <span class="tex">y=f(a)+m(x-a)</span> y dejala en la forma <span class="tex">y=mx+n</span>.</li>
+<li><b>Rectas paralelas:</b> iguales pendientes, o sea <span class="tex">f'(x_0)=g'(x_0)</span>.</li>
+<li><b>Con parámetro:</b> la recta dada te da la pendiente (el número que multiplica a <span class="tex">x</span>) y el punto: igualás con <span class="tex">f'(a)</span> y con <span class="tex">f(a)</span>.</li>
+<li><b>Derivada implícita:</b> derivás los dos lados respecto de <span class="tex">x</span> y tratás a <span class="tex">g(x)</span> como función (<span class="tex">(\cos g(x))'=-\operatorname{sen}(g(x))\,g'(x)</span>); después despejás <span class="tex">g'(x)</span>.</li>
+</ol>
+
+<div class="trap"><div class="tr-t">Errores típicos</div>
 <ul>
-  <li>Intervalo <b>cerrado y acotado</b> <span class="m">[a, b]</span>.</li>
-  <li>"Máximo absoluto" / "mínimo absoluto" en el enunciado.</li>
-  <li>Función continua (casi siempre lo es).</li>
-</ul>
+<li>Olvidarte de la regla de la cadena: <span class="tex">(\ln(2x-1))'=\frac{2}{2x-1}</span>, no <span class="tex">\frac{1}{2x-1}</span>; <span class="tex">(\operatorname{sen}(1-x))'=-\cos(1-x)</span>.</li>
+<li>Dejar la respuesta como <span class="tex">y-2=-5(x-1)</span> cuando piden <span class="tex">y=mx+n</span> (conviene escribirla despejada).</li>
+<li>Reemplazar en <span class="tex">f</span> en lugar de en <span class="tex">f'</span> para la pendiente, o al revés para el punto.</li>
+<li>En rectas paralelas, igualar las funciones <span class="tex">f=g</span> en vez de las derivadas.</li>
+</ul></div>
 
-<h3>La lógica de Weierstrass</h3>
-<p>Si la función es continua en un intervalo cerrado, los extremos absolutos <b>EXISTEN</b>. Tu trabajo es solo encontrarlos. Y solo hay 3 lugares posibles:</p>
-<ol>
-  <li>El borde izquierdo <span class="m">x = a</span>.</li>
-  <li>El borde derecho <span class="m">x = b</span>.</li>
-  <li>Un crítico interior (donde <span class="m">f'(x) = 0</span> o <span class="m">f'</span> no existe), <b>y que esté en (a, b)</b>.</li>
-</ol>
-
-<h3>La receta</h3>
-<ol>
-  <li>Calcular <span class="m">f'(x)</span>.</li>
-  <li>Resolver <span class="m">f'(x) = 0</span>.</li>
-  <li>Filtrar: solo los críticos en <span class="m">(a, b)</span> cuentan.</li>
-  <li>Evaluar <span class="m">f</span> en TODOS los candidatos: <span class="m">a</span>, <span class="m">b</span>, y los críticos válidos.</li>
-  <li>El mayor valor es el máximo absoluto, el menor el mínimo.</li>
-</ol>
-
-<h3>Ejemplo trabajado · Parcial 28/04/2025 ej 1</h3>
-<p><span class="m">f(x) = 2x² − 9·ln(x)</span> en <span class="m">[1, e]</span>.</p>
-
-<p><b>Derivada:</b> <span class="m">f'(x) = 4x − 9/x</span>.</p>
-
-<p><b>Críticos:</b> <span class="m">4x = 9/x → 4x² = 9 → x = ±3/2</span>. Descarto <span class="m">−3/2</span> (no en dominio de ln). <span class="m">x = 3/2</span> está en <span class="m">(1, e)</span> ✓ (<span class="m">e ≈ 2,72</span>).</p>
-
-<p><b>Evaluar:</b></p>
+<h3>Plantillas que se repiten</h3>
 <table class="tbl">
-  <tr><th>x</th><th>f(x)</th></tr>
-  <tr><td class="c">1</td><td class="c">2</td></tr>
-  <tr><td class="c">3/2</td><td class="c">≈ 0,85</td></tr>
-  <tr><td class="c">e</td><td class="c">≈ 5,78</td></tr>
+<tr><th>Plantilla</th><th>Veces</th><th>Exámenes</th></tr>
+<tr><td><span class="tex">e^{x-1}+\operatorname{sen}(1-x)-c\,x\ln(2x-1)</span> en <span class="tex">x=1</span>: pendiente y ecuación</td><td>2</td><td>07/05/2024, temas 1 (<span class="tex">-10</span>) y 2 (<span class="tex">-5</span>)</td></tr>
+<tr><td><span class="tex">e^{x^2-4}+c\cos(x-2)</span> en <span class="tex">x=2</span> (pendiente 4)</td><td>2</td><td>23/09/2024, temas 3 y 4</td></tr>
+<tr><td>Dos funciones <span class="tex">6x^2\ln\frac{x}{c}</span> y <span class="tex">3x^2</span> con tangentes paralelas</td><td>2</td><td>23/09/2024, temas 3 y 4</td></tr>
+<tr><td>Derivación implícita de <span class="tex">\cos(g(x))=2x-\sqrt{x^2+5x+4}</span></td><td>2</td><td>23/09/2024, temas 5 y 6</td></tr>
+<tr><td><span class="tex">(ax+2)e^{ax}</span> con tangente <span class="tex">y=6x+2</span> en 0: hallar <span class="tex">a</span></td><td>2</td><td>12/11/2024, temas 7 y 8</td></tr>
+<tr><td>Pendiente en otro punto de la función partida (regla del cociente)</td><td>9</td><td>14/06/2024 y 27/04/2026, los 8 temas (inciso 3c)</td></tr>
 </table>
 
-<p><b>Conclusión:</b> mínimo en <span class="m">x = 3/2</span>, <b>máximo en x = e</b> (en el borde, no en el crítico).</p>
-
-<h3>Ejemplo trabajado · Parcial 23/09/2024 Tema 5 ej 4</h3>
-<p><span class="m">f(x) = 15x + 80/x³</span> en <span class="m">[1, 3]</span>.</p>
-
-<p><b>Derivada:</b> <span class="m">f'(x) = 15 − 240/x⁴</span>.</p>
-
-<p><b>Críticos:</b> <span class="m">15 = 240/x⁴ → x⁴ = 16 → x = ±2</span>. Solo <span class="m">x = 2</span> en <span class="m">(1, 3)</span>.</p>
-
-<p><b>Evaluar:</b></p>
-<ul>
-  <li><span class="m">f(1) = 15 + 80 = 95</span></li>
-  <li><span class="m">f(2) = 30 + 10 = 40</span></li>
-  <li><span class="m">f(3) = 45 + 80/27 ≈ 47,96</span></li>
-</ul>
-
-<p><b>Conclusión:</b> máximo en <span class="m">x = 1</span>, mínimo en <span class="m">x = 2</span>.</p>
-
-<div class="trap"><div class="tr-t">Trampa principal</div>
-Olvidarse de evaluar en los <b>bordes</b>. En 28/04/2025 el máximo NO está en el crítico, está en el borde <span class="m">x = e</span>. <b>Siempre evaluá en los 3 puntos.</b>
-</div>
-
-<div class="quiz-wrap" data-qz="6" data-subject="analisis-parcial"></div>
+<div class="reveal-wrap" data-rv="6" data-subject="analisis-parcial"></div>
 <a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 7 · TIPO 6 + 7 ============ -->
-<details id="ap-s7">
-<summary><span class="num">7</span> TIPO 6 + 7 · Forma del e y cociente incremental <span class="sec-score" id="ss-analisis-parcial-7"></span></summary>
+<details id="analisis-parcial-s7">
+<summary><span class="num">7</span> Derivadas y tangentes con datos de f <span class="sec-score" id="ss-analisis-parcial-7"></span></summary>
 <div class="content">
 
-<h3>TIPO 6 · Forma del número e</h3>
+<h3>Qué piden</h3>
+<p>No te dan la fórmula de <span class="tex">f</span>: te dan <b>la recta tangente a <span class="tex">f</span> en un punto</b> (o los valores <span class="tex">f(a)</span> y <span class="tex">f'(a)</span>) y te piden derivar una función armada con <span class="tex">f</span>, por ejemplo <span class="tex">g(x)=[f(x^3)]^2</span> o <span class="tex">h(x)=\ln(f(x))+\cdots</span>. Aparece en 13 de los 20 exámenes, y en 2026 está en <b>todos</b> los temas (ejercicio 4).</p>
 
-<h4>Las señales</h4>
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Qué dice la recta tangente</div>
+<p>Si la recta tangente a <span class="tex">f</span> en <span class="tex">x=a</span> es <span class="tex">y=mx+n</span>, entonces
+<div class="tex">f'(a)=m\qquad\text{y}\qquad f(a)=m\,a+n.</div>
+La pendiente es la derivada, y el valor de la función es la altura de la recta en <span class="tex">x=a</span> (no es <span class="tex">n</span>, salvo que <span class="tex">a=0</span>).</p></div>
+<p>Con esos dos números alcanza: derivás la función armada con <span class="tex">f</span> <b>sin conocer <span class="tex">f</span></b>, dejando <span class="tex">f</span> y <span class="tex">f'</span> escritas, y recién al final reemplazás.</p>
+
+<h3>Cómo se resuelve, paso a paso</h3>
+<ol>
+<li>Sacá de la recta los dos datos: <span class="tex">f(a)</span> y <span class="tex">f'(a)</span>.</li>
+<li>Escribí la derivada de la función nueva con las reglas (cadena, producto, cociente), dejando <span class="tex">f</span> y <span class="tex">f'</span> sin evaluar. Cuidado con que en una composición <span class="tex">f(\text{algo})</span> la derivada es <span class="tex">f'(\text{algo})\cdot(\text{algo})'</span>.</li>
+<li>Reemplazá en el punto pedido. Fijate qué valor toma "algo" ahí: puede ser que <span class="tex">f'</span> se evalúe en el mismo <span class="tex">a</span> (como en <span class="tex">x^3</span> con <span class="tex">x=1</span>) y otras veces no.</li>
+<li>Para la <b>ecuación de la tangente a la nueva función</b>, calculá también su valor en el punto y armá <span class="tex">y=g(a)+g'(a)(x-a)</span>.</li>
+</ol>
+
+<div class="trap"><div class="tr-t">Errores típicos</div>
 <ul>
-  <li>Límite con <b>base que tiende a 1</b> y <b>exponente que tiende a infinito</b>.</li>
-  <li>Resultado típico es <span class="m">e<sup>k</sup></span> (a veces te dan el resultado y piden hallar un parámetro).</li>
-</ul>
+<li>Tomar <span class="tex">f(a)=n</span> (la ordenada al origen de la recta). El valor es la recta evaluada en <span class="tex">a</span>.</li>
+<li>Olvidarte de la cadena: la derivada de <span class="tex">[f(x^3)]^2</span> es <span class="tex">2f(x^3)\cdot f'(x^3)\cdot3x^2</span>, con tres factores.</li>
+<li>Derivar <span class="tex">f\circ f</span> como <span class="tex">f'\cdot f'</span> sin evaluar: es <span class="tex">f'(f(x))\cdot f'(x)</span>.</li>
+<li>En el cociente <span class="tex">\frac{f(x)}{x^2}</span>, derivar <span class="tex">x^2</span> y olvidarte del signo menos en el numerador.</li>
+</ul></div>
 
-<h4>La fórmula maestra</h4>
-<div class="formula">
-  lim (1 + α(x))<sup>β(x)</sup> = e<sup>lim α(x)·β(x)</sup><br>
-  &nbsp; cuando α → 0, β → ∞
-</div>
+<h3>Plantillas que se repiten</h3>
+<table class="tbl">
+<tr><th>Función armada con <span class="tex">f</span></th><th>Exámenes</th></tr>
+<tr><td><span class="tex">h(x)=\ln(f(x))+e^{\operatorname{sen}(x-1)}</span>, pedir <span class="tex">h'(1)</span> (resultados 5 y 3)</td><td>23/09/2024, temas 2 y 1</td></tr>
+<tr><td><span class="tex">\lim\frac{f(4x-3)-5}{x^2-1}</span> (sección 2)</td><td>12/11/2024, temas 7 y 8</td></tr>
+<tr><td><span class="tex">h(x)=3+f(7x+e^x)</span> (recta tangente a <span class="tex">h</span> en 0)</td><td>28/04/2025 (simulacro)</td></tr>
+<tr><td><span class="tex">g(x)=[f(x^3)]^2</span> (<span class="tex">-12</span>)</td><td>27/04/2026, temas 1 y 2</td></tr>
+<tr><td><span class="tex">g(x)=f(x)\,e^{f(x)+1}</span> (pendiente 0)</td><td>27/04/2026, temas 3 y 4</td></tr>
+<tr><td><span class="tex">g(x)=\frac{f(x)}{x^2}</span> (<span class="tex">-\frac43</span> y <span class="tex">-\frac89</span>)</td><td>27/04/2026, temas 5 y 6</td></tr>
+<tr><td><span class="tex">g=f\circ f</span> (pendiente 25)</td><td>27/04/2026, temas 7 y 8</td></tr>
+</table>
 
-<h4>La receta</h4>
-<ol>
-  <li>Reescribir la base como <span class="m">1 + α(x)</span>, donde <span class="m">α → 0</span>.</li>
-  <li>Identificar <span class="m">α(x)</span> y <span class="m">β(x)</span>.</li>
-  <li>Calcular <span class="m">lim α·β</span> (suele ser cociente de polinomios).</li>
-  <li>Resultado: <span class="m">e</span> elevado a ese límite.</li>
-</ol>
-
-<h4>Truco para reescribir la base</h4>
-<p>Si tenés <span class="m">(x²+a)/(x²−b)</span>, restás y sumás <span class="m">b</span> en el numerador:</p>
-<div class="formula">
-  (x²+a)/(x²−b) = (x²−b + b+a)/(x²−b) = 1 + (a+b)/(x²−b)
-</div>
-
-<h4>Ejemplo trabajado · Parcial 23/09/2024 Tema 5 ej 1</h4>
-<p>Hallar <span class="m">a</span> tal que <span class="m">lim<sub>x→+∞</sub> [(x²+a)/(x²−6)]<sup>2x²+1</sup> = e<sup>6</sup></span>.</p>
-
-<p><b>Reescribir:</b> <span class="m">(x²+a)/(x²−6) = 1 + (a+6)/(x²−6)</span>.</p>
-
-<p><b>Identificar:</b> <span class="m">α = (a+6)/(x²−6) → 0</span>, <span class="m">β = 2x²+1 → ∞</span>.</p>
-
-<p><b>Calcular α·β:</b> <span class="m">(a+6)(2x²+1)/(x²−6)</span>. Grados iguales (cuadráticos): tiende a <span class="m">2(a+6)</span>.</p>
-
-<p><b>Igualar:</b> <span class="m">e<sup>2(a+6)</sup> = e<sup>6</sup> → 2(a+6) = 6 → <b>a = −3</b></span>.</p>
-
-<h4>Ejemplo trabajado · Parcial 07/05/2024 Tema 2 ej 2</h4>
-<p>Calcular <span class="m">lim<sub>x→+∞</sub> [(x²−1)/(x²−5)]<sup>2x²+1</sup></span>.</p>
-
-<p><b>Reescribir:</b> <span class="m">(x²−1)/(x²−5) = 1 + 4/(x²−5)</span>.</p>
-
-<p><b>α·β:</b> <span class="m">4(2x²+1)/(x²−5) → 8</span>.</p>
-
-<p><b>Resultado:</b> <span class="m">e<sup>8</sup></span>.</p>
-
-<hr>
-
-<h3>TIPO 7 · Cociente incremental</h3>
-
-<h4>Variante 1: calcular f'(x<sub>0</sub>) por definición</h4>
-<p>Cuando la función está partida en <span class="m">x<sub>0</sub></span> y no se puede usar la regla normal:</p>
-<div class="formula">
-  f'(x<sub>0</sub>) = lim<sub>h→0</sub> [f(x<sub>0</sub> + h) − f(x<sub>0</sub>)]/h
-</div>
-
-<h4>Variante 2: hallar parámetro para que sea derivable</h4>
-<ol>
-  <li>Calcular cociente incremental por izquierda: <span class="m">lim<sub>h→0<sup>−</sup></sub></span>.</li>
-  <li>Calcular cociente incremental por derecha: <span class="m">lim<sub>h→0<sup>+</sup></sub></span>.</li>
-  <li>Igualar (los laterales deben coincidir).</li>
-  <li>Despejar el parámetro.</li>
-</ol>
-
-<h4>Ejemplo trabajado · Parcial 23/09/2024 Tema 1 ej 4</h4>
-<p><span class="m">f(x) = sen²(x)/(2x)</span> si <span class="m">x ≠ 0</span>; <span class="m">f(0) = 0</span>. Hallar <span class="m">f'(0)</span>.</p>
-
-<div class="formula">
-  f'(0) = lim<sub>h→0</sub> [sen²(h)/(2h) − 0]/h = lim sen²(h)/(2h²)<br>
-  = (1/2) · lim (sen h / h)² = 1/2 · 1² = <b>1/2</b>
-</div>
-
-<h4>Ejemplo trabajado · Parcial 12/11/2024 ej 1</h4>
-<p><span class="m">f(x) = (cos(6x) − 1)/x</span> si <span class="m">x &gt; 0</span>; <span class="m">f(x) = kx</span> si <span class="m">x ≤ 0</span>. Hallar <span class="m">k</span> para que sea derivable en todo ℝ.</p>
-
-<p><b>Por derecha:</b></p>
-<div class="formula">
-  lim<sub>h→0<sup>+</sup></sub> [(cos(6h) − 1)/h] / h = lim (cos(6h) − 1)/h² = −18
-</div>
-<p>(Notable: <span class="m">−(1 − cos(6h))/(6h)² · 36 → −1/2 · 36 = −18</span>.)</p>
-
-<p><b>Por izquierda:</b> <span class="m">lim<sub>h→0<sup>−</sup></sub> kh/h = k</span>.</p>
-
-<p><b>Igualar:</b> <span class="m">k = −18</span>.</p>
-
+<div class="reveal-wrap" data-rv="7" data-subject="analisis-parcial"></div>
 <div class="quiz-wrap" data-qz="7" data-subject="analisis-parcial"></div>
 <a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 8 · TIPO 8 + 9 ============ -->
-<details id="ap-s8">
-<summary><span class="num">8</span> TIPO 8 + 9 · Asíntotas y derivada implícita <span class="sec-score" id="ss-analisis-parcial-8"></span></summary>
+<div class="partial-header">Asíntotas</div>
+
+<details id="analisis-parcial-s8">
+<summary><span class="num">8</span> Asíntotas de funciones dadas <span class="sec-score" id="ss-analisis-parcial-8"></span></summary>
 <div class="content">
 
-<h3>TIPO 8 · Asíntotas como ejercicio aparte</h3>
+<h3>Qué piden</h3>
+<p>Las ecuaciones de las asíntotas (verticales, horizontales u oblicuas) de una función dada, o elegir la afirmación correcta sobre ellas. Apareció en 19 de los 20 exámenes. En 2024 son funciones concretas (esta sección); en 2026 son con parámetros (sección 9).</p>
 
-<h4>Receta rápida</h4>
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Las tres asíntotas</div>
+<ul>
+<li><b>Vertical <span class="tex">x=a</span>:</b> si <span class="tex">\lim_{x\to a^{+}}f(x)</span> o <span class="tex">\lim_{x\to a^{-}}f(x)</span> es <span class="tex">\pm\infty</span>. Los candidatos son los puntos donde el denominador se anula y los bordes del dominio (por un logaritmo o una raíz).</li>
+<li><b>Horizontal <span class="tex">y=L</span>:</b> si <span class="tex">\lim_{x\to+\infty}f(x)=L</span> o <span class="tex">\lim_{x\to-\infty}f(x)=L</span>. Puede haber una distinta de cada lado.</li>
+<li><b>Oblicua <span class="tex">y=mx+n</span>:</b> si <span class="tex">m=\lim_{x\to\pm\infty}\frac{f(x)}{x}</span> es un número no nulo y <span class="tex">n=\lim_{x\to\pm\infty}\big(f(x)-mx\big)</span> es finito.</li>
+</ul></div>
+<p>Atajos para racionales <span class="tex">\frac{P(x)}{Q(x)}</span>: si el grado de <span class="tex">P</span> es menor que el de <span class="tex">Q</span>, hay asíntota horizontal <span class="tex">y=0</span>; si son iguales, <span class="tex">y=</span> cociente de los coeficientes principales; si el de <span class="tex">P</span> es uno más que el de <span class="tex">Q</span>, hay oblicua (se obtiene dividiendo); si es dos o más, no hay ni horizontal ni oblicua. Del lado donde hay horizontal no hay oblicua.</p>
+
+<h3>Cómo se resuelve, paso a paso</h3>
+<ol>
+<li>Hallá el <b>dominio</b>.</li>
+<li><b>Verticales:</b> en cada punto sospechoso, calculá el límite. Si el numerador también se anula, factorizá y simplificá: si el factor se cancela (límite finito), es un "agujero" y no una asíntota.</li>
+<li><b>Horizontales:</b> <span class="tex">\lim_{x\to+\infty}f</span> y <span class="tex">\lim_{x\to-\infty}f</span>. Con exponenciales: <span class="tex">e^{-x^2}\to0</span>, <span class="tex">e^{x}\to0</span> cuando <span class="tex">x\to-\infty</span>, y la exponencial le gana a cualquier polinomio.</li>
+<li><b>Oblicuas</b> (sólo si no hay horizontal de ese lado): <span class="tex">m=\lim\frac fx</span> y después <span class="tex">n=\lim(f-mx)</span>.</li>
+</ol>
+
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Declarar vertical a todo cero del denominador sin factorizar: <span class="tex">\frac{x^2(x+3)}{(x-3)(x+3)}</span> no tiene asíntota en <span class="tex">x=-3</span>.</li>
+<li>Decir "<span class="tex">x=0</span> es asíntota horizontal": las horizontales son de la forma <span class="tex">y=L</span>.</li>
+<li>Olvidarte de mirar el límite en <span class="tex">-\infty</span> (en <span class="tex">(x^2-24)e^{x+7}</span> la horizontal sólo está en <span class="tex">-\infty</span>).</li>
+<li>Confundir un cero del numerador con una vertical: si <span class="tex">f</span> es continua en <span class="tex">a</span>, no hay asíntota.</li>
+<li>Suponer oblicua porque la función "crece": <span class="tex">x^2+\frac2x</span> crece más rápido que cualquier recta.</li>
+</ul></div>
+
+<h3>Plantillas que se repiten</h3>
 <table class="tbl">
-  <tr><th>Tipo</th><th>Cómo encontrarla</th></tr>
-  <tr><td><b>AV</b></td><td>Puntos fuera del dominio. Si el límite es ±∞ → AV.</td></tr>
-  <tr><td><b>AH</b></td><td><span class="m">lim<sub>x→±∞</sub> f(x) = L</span> finito → <span class="m">y = L</span> es AH.</td></tr>
-  <tr><td><b>AO</b> (cuando NO hay AH)</td><td><span class="m">m = lim f/x</span>, <span class="m">b = lim [f − mx]</span>.</td></tr>
+<tr><th>Función</th><th>Qué se pide</th><th>Exámenes</th></tr>
+<tr><td><span class="tex">x^2+\frac2x</span></td><td>AV <span class="tex">x=0</span>, sin AH ni AO</td><td>07/05/2024, temas 1 y 2</td></tr>
+<tr><td><span class="tex">\frac{\ln(x-2)}{x-3}</span> y <span class="tex">-e^{-2(x-3)^2}+2</span></td><td>AV <span class="tex">x=2</span> (no <span class="tex">x=3</span>); AH <span class="tex">y=2</span></td><td>14/06/2024, tema 7</td></tr>
+<tr><td><span class="tex">\frac{5x^3+15x^2}{x^2-9}</span>, <span class="tex">\frac{6x^3+18x^2}{x^2-9}</span></td><td>AV <span class="tex">x=3</span> (no <span class="tex">x=-3</span>) y AO</td><td>23/09/2024, temas 1 y 2</td></tr>
+<tr><td><span class="tex">\frac{6x}{16x^2+1}</span>, <span class="tex">\sqrt{x}\,e^{-36x^2+2}</span>, <span class="tex">(x^2-24)e^{x+7}</span></td><td>AH <span class="tex">y=0</span> (la última, sólo en <span class="tex">-\infty</span>)</td><td>23/09/2024, todos los temas</td></tr>
+<tr><td><span class="tex">\frac{\ln(x^2-3x+2)}{x+1}</span></td><td>AV en <span class="tex">x=-1</span>, <span class="tex">1</span> y <span class="tex">2</span></td><td>12/11/2024, temas 7 y 8</td></tr>
 </table>
+<p>Los demás temas de cada fecha traen las mismas funciones con las opciones en otro orden o con otros números, y la respuesta correcta es la misma.</p>
 
-<h4>Ejemplo trabajado · Parcial 23/09/2024 Tema 1 ej 1</h4>
-<p><span class="m">f(x) = (5x³ + 15x²)/(x² − 9)</span>. Asíntotas.</p>
-
-<p><b>Factorizar:</b> <span class="m">5x³ + 15x² = 5x²(x+3)</span>, <span class="m">x² − 9 = (x−3)(x+3)</span>.</p>
-<div class="formula">f(x) = 5x²(x+3)/[(x−3)(x+3)] = 5x²/(x−3) (cuando x ≠ −3)</div>
-
-<p><b>AV candidatos:</b> <span class="m">x = ±3</span>.</p>
-<ul>
-  <li><span class="m">x = 3</span>: <span class="m">lim = 5·9/0 = ±∞</span> → <b>AV en x = 3</b>.</li>
-  <li><span class="m">x = −3</span>: usando la simplificada, <span class="m">5·9/(−6) = −15/2</span> finito → <b>NO es AV</b> (es agujero).</li>
-</ul>
-
-<p><b>AH:</b> <span class="m">lim<sub>x→+∞</sub> 5x²/(x−3) = +∞</span> (y en <span class="m">−∞</span> da <span class="m">−∞</span>). <b>No hay AH</b> en ninguno de los dos lados.</p>
-
-<p><b>AO:</b></p>
-<div class="formula">
-  m = lim (5x³ + 15x²)/[(x²−9)x] = 5<br>
-  b = lim [(5x³+15x²)/(x²−9) − 5x] = lim (15x² + 45x)/(x²−9) = 15
-</div>
-<p><b>AO: y = 5x + 15.</b></p>
-
-<hr>
-
-<h3>TIPO 9 · Derivada implícita</h3>
-
-<h4>La regla mágica</h4>
-<p>Cuando derivás algo con <span class="m">y</span>, recordás que <span class="m">y</span> depende de <span class="m">x</span> y aplicás cadena. <b>Aparece multiplicado por y'</b>.</p>
-
-<table class="tbl">
-  <tr><th>Original</th><th>Derivada</th></tr>
-  <tr><td class="c"><span class="m">y²</span></td><td class="c"><span class="m">2y · y'</span></td></tr>
-  <tr><td class="c"><span class="m">sen(y)</span></td><td class="c"><span class="m">cos(y) · y'</span></td></tr>
-  <tr><td class="c"><span class="m">e<sup>y</sup></span></td><td class="c"><span class="m">e<sup>y</sup> · y'</span></td></tr>
-  <tr><td class="c"><span class="m">ln(y)</span></td><td class="c"><span class="m">y'/y</span></td></tr>
-  <tr><td class="c"><span class="m">x · y</span></td><td class="c"><span class="m">y + x · y'</span> (regla del producto)</td></tr>
-</table>
-
-<h4>Ejemplo trabajado · Parcial 23/09/2024 Tema 5 ej 3</h4>
-<p><span class="m">g(0) = π/3</span>, <span class="m">cos(g(x)) = x + √(x² − x + 1)/2</span>. Hallar <span class="m">g'(0)</span>.</p>
-
-<div class="key"><div class="ky-t">Chequeo de consistencia primero</div>
-Antes de derivar, verificá que el dato cierra en <span class="m">x = 0</span>: el lado derecho da <span class="m">0 + √1/2 = 1/2</span>, y <span class="m">cos(π/3) = 1/2</span> ✓. Si no coincidiera, el enunciado sería imposible (cos siempre vive en [−1, 1]).
-</div>
-
-<p><b>Derivar ambos lados:</b></p>
-<ul>
-  <li>Lado izq (cadena): <span class="m">−sen(g(x)) · g'(x)</span>.</li>
-  <li>Lado der: <span class="m">1 + (2x − 1)/[4√(x² − x + 1)]</span>.</li>
-</ul>
-
-<p><b>Evaluar en x = 0:</b></p>
-<ul>
-  <li>Izq: <span class="m">−sen(π/3) · g'(0) = −(√3/2)·g'(0)</span>.</li>
-  <li>Der: <span class="m">1 + (−1)/(4·1) = 1 − 1/4 = 3/4</span>.</li>
-</ul>
-
-<p><b>Despejar:</b> <span class="m">g'(0) = (3/4) · (−2/√3) = −√3/2</span>.</p>
-
+<div class="reveal-wrap" data-rv="8" data-subject="analisis-parcial"></div>
 <div class="quiz-wrap" data-qz="8" data-subject="analisis-parcial"></div>
 <a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
 </div>
 </details>
 
-<!-- ============ UNIDAD 9 · PRACTICA INTEGRADORA ============ -->
-<details id="ap-s9">
-<summary><span class="num">9</span> Práctica integradora · 6 ejercicios <span class="sec-score" id="ss-analisis-parcial-9"></span></summary>
+<details id="analisis-parcial-s9">
+<summary><span class="num">9</span> Asíntotas con parámetros <span class="sec-score" id="ss-analisis-parcial-9"></span></summary>
 <div class="content">
 
-<h3>El día del parcial: checklist mental</h3>
+<h3>Qué piden</h3>
+<p>En 2026 el ejercicio 5 dejó de ser "hallá las asíntotas de esta función" y pasó a ser <b>asíntotas con parámetros</b>: te dan una condición sobre las asíntotas y tenés que hallar las letras de la fórmula. Aparece en los 8 temas de 2026, siempre en pares con los mismos ejercicios.</p>
+
+<h3>Teoría mínima</h3>
+<p>Se usan las mismas definiciones de la sección 8. Lo nuevo es que el parámetro queda en el cálculo del límite y después se <b>iguala</b> al dato.</p>
+<div class="key"><div class="ky-t">Cuatro situaciones</div>
+<ul>
+<li><b>Sin asíntotas verticales</b> en <span class="tex">\frac{P}{Q}</span>: el denominador no puede anularse. Con <span class="tex">x^2+kx+4</span> se pide discriminante negativo, <span class="tex">k^2-16&lt;0</span>. (Si se anulara, el numerador tendría que cancelar el factor completo.)</li>
+<li><b>Oblicua con pendiente dada:</b> <span class="tex">m=\lim\frac{f(x)}{x}</span> depende de los parámetros; se iguala al <span class="tex">m</span> del enunciado. Si además la gráfica pasa por un punto, se reemplaza el punto en <span class="tex">f</span>.</li>
+<li><b>Oblicua <span class="tex">y=mx+n</span> dada como recta:</b> se calculan <span class="tex">m=\lim\frac fx</span> y <span class="tex">n=\lim(f-mx)</span> en función de los parámetros y se igualan a los de la recta.</li>
+<li><b>Horizontal en <span class="tex">-\infty</span> con una exponencial:</b> <span class="tex">e^{x}\to0</span> cuando <span class="tex">x\to-\infty</span>, así que sólo queda el cociente de los términos de mayor grado.</li>
+</ul></div>
+
+<h3>Cómo se resuelve, paso a paso</h3>
 <ol>
-  <li><b>Antes de empezar</b>: escribí en una hoja los 4 notables, la fórmula del e y la fórmula de la tangente.</li>
-  <li><b>Para cada ejercicio:</b>
-    <ul>
-      <li><b>5 segundos</b>: identificá el TIPO con las palabras clave.</li>
-      <li><b>30 segundos</b>: anotá la información gratis (datos de la tangente, dominio del enunciado, etc.).</li>
-      <li><b>30 segundos</b>: identificá el "ruido" (la indeterminación, el parámetro, el punto crítico).</li>
-      <li><b>Después</b>: ejecutá la receta del tipo.</li>
-    </ul>
-  </li>
+<li>Traducí la condición a un límite o a una ecuación sobre el denominador.</li>
+<li>Calculá el límite con las letras puestas.</li>
+<li>Igualá al dato del enunciado y despejá. Con dos incógnitas, usá las dos condiciones (pendiente y punto, o pendiente y ordenada).</li>
+<li>Verificá reemplazando las letras en la fórmula.</li>
 </ol>
 
-<h3>Errores que NO podés cometer</h3>
+<div class="trap"><div class="tr-t">Errores típicos</div>
 <ul>
-  <li>Calcular un crítico fuera del dominio y tratarlo como válido.</li>
-  <li>Olvidar evaluar en los bordes en máx/mín absolutos.</li>
-  <li>Aplicar L'Hôpital a algo que NO es indeterminación.</li>
-  <li>En la tangente, olvidar el término independiente <span class="m">h(0)</span>.</li>
-  <li>Confundir imagen con dominio.</li>
-</ul>
+<li>Pedir <span class="tex">\Delta\leq0</span> en vez de <span class="tex">\Delta&lt;0</span>: con <span class="tex">\Delta=0</span> hay una raíz doble y sigue habiendo asíntota (el numerador cancela sólo un factor).</li>
+<li>Confundir el valor <span class="tex">y=2</span> de la asíntota con el parámetro <span class="tex">a</span>: primero se calcula el límite (<span class="tex">\frac a4</span>) y recién después se iguala.</li>
+<li>Usar el punto <span class="tex">(2,10)</span> como si fuera de la recta asíntota: el punto es de la <b>gráfica</b> de <span class="tex">f</span>.</li>
+<li>Calcular <span class="tex">n</span> con <span class="tex">f(x)-x</span> en lugar de <span class="tex">f(x)-mx</span>.</li>
+</ul></div>
 
-<h3>Práctica · 6 ejercicios cada uno mapeado a un tipo</h3>
-<p>Resolvelos a mano en orden. Después marcá la respuesta en el quiz para verificar.</p>
+<h3>Plantillas que se repiten</h3>
+<table class="tbl">
+<tr><th>Función</th><th>Condición</th><th>Exámenes (27/04/2026)</th></tr>
+<tr><td><span class="tex">\frac{x^2-4}{x^2+kx+4}</span></td><td>sin AV: <span class="tex">k\in(-4,4)</span>; con <span class="tex">k=5</span>: AV <span class="tex">x=-4</span> y <span class="tex">x=-1</span></td><td>temas 1 y 2</td></tr>
+<tr><td><span class="tex">\frac{ax^2+bx}{2x-1}</span></td><td>AO con pendiente <span class="tex">m</span> y pasa por <span class="tex">(2,10)</span></td><td>temas 3 y 4</td></tr>
+<tr><td><span class="tex">\frac{ax^2+e^x}{4x^2-1}</span></td><td>AH <span class="tex">y=2</span> en <span class="tex">-\infty</span> y pasa por <span class="tex">(0,b)</span></td><td>temas 5 y 6</td></tr>
+<tr><td><span class="tex">\frac{ax^2+1}{x+b}</span></td><td><span class="tex">y=2x-4</span> (o <span class="tex">y=3x+9</span>) es AO</td><td>temas 7 y 8</td></tr>
+</table>
 
-<div class="key"><div class="ky-t">Mapping de los 6 ejercicios</div>
-1. Forma del e con parámetro (TIPO 6)<br>
-2. Continuidad con parámetro (TIPO 2)<br>
-3. Máx/mín absolutos (TIPO 5)<br>
-4. Tangente con cadena (TIPO 3)<br>
-5. Estudio de función (TIPO 1), el hueso<br>
-6. Estudio con asíntotas no triviales (TIPO 1 + 8)
-</div>
-
-<h3>Ejercicio 1 (TIPO 6)</h3>
-<p>Hallar <span class="m">a</span> tal que <span class="m">lim<sub>x→+∞</sub> [(x²+a)/(x²−6)]<sup>2x²+1</sup> = e<sup>4</sup></span>.</p>
-
-<h3>Ejercicio 2 (TIPO 2)</h3>
-<p><span class="m">f(x) = (1 − cos(2x))/x²</span> si <span class="m">x ≠ 0</span>; <span class="m">f(0) = k</span>. Hallar <span class="m">k</span>.</p>
-
-<h3>Ejercicio 3 (TIPO 5)</h3>
-<p><span class="m">f(x) = 15x + 80/x³</span> en <span class="m">[1, 3]</span>. ¿Dónde están el máximo y mínimo absolutos?</p>
-
-<h3>Ejercicio 4 (TIPO 3)</h3>
-<p>Tangente a <span class="m">f</span> en <span class="m">x<sub>0</sub> = 1</span> es <span class="m">y = 8x − 6</span>. <span class="m">h(x) = ln(f(x)) + e<sup>sen(x−1)</sup></span>. Hallar <span class="m">h'(1)</span>.</p>
-
-<h3>Ejercicio 5 (TIPO 1)</h3>
-<p><span class="m">f(x) = x² + 2/x</span>. Calcular: dominio, asíntotas, intervalos de crecimiento/decrecimiento, extremos, imagen.</p>
-
-<h3>Ejercicio 6 (TIPO 1 + 8)</h3>
-<p><span class="m">f(x) = e<sup>2x</sup>/(9x² + 2)</span>. Estudio completo.</p>
-
-<div class="example">
-  <div class="ex-t">Solución resumida ejercicio 5</div>
-  Dom = ℝ − {0}. AV en <span class="m">x = 0</span>. <span class="m">f'(x) = 2x − 2/x² = (2x³ − 2)/x²</span>. Crítico: <span class="m">x = 1</span>. Decrece en <span class="m">(−∞, 0)</span> y <span class="m">(0, 1)</span>; crece en <span class="m">(1, +∞)</span>. <span class="m">x = 1</span> es mínimo relativo (no absoluto). <b>Imagen = ℝ</b>.
-</div>
-
-<div class="example">
-  <div class="ex-t">Solución resumida ejercicio 6</div>
-  Dom = ℝ. AH <span class="m">y = 0</span> en <span class="m">−∞</span>. <span class="m">f'(x) = 2e<sup>2x</sup>(9x² − 9x + 2)/(9x²+2)²</span>. Críticos: <span class="m">x = 1/3</span> (máx) y <span class="m">x = 2/3</span> (mín). Crece en <span class="m">(−∞, 1/3)</span> y <span class="m">(2/3, +∞)</span>; decrece en <span class="m">(1/3, 2/3)</span>. <b>Imagen = (0, +∞)</b>.
-</div>
-
+<div class="reveal-wrap" data-rv="9" data-subject="analisis-parcial"></div>
 <div class="quiz-wrap" data-qz="9" data-subject="analisis-parcial"></div>
+<a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
+</div>
+</details>
+
+<div class="partial-header">Estudio de función</div>
+
+<details id="analisis-parcial-s10">
+<summary><span class="num">10</span> Estudio de función: crecimiento, extremos e imagen <span class="sec-score" id="ss-analisis-parcial-10"></span></summary>
+<div class="content">
+
+<h3>Qué piden</h3>
+<p>Una función <span class="tex">f</span> y tres o cuatro ítems sobre ella, casi siempre en este orden: <b>intervalos de crecimiento y decrecimiento</b>, <b>extremos relativos</b> e <b>imagen</b> (a veces antes, las asíntotas de la sección 8). Apareció en 12 de los 20 exámenes, todos de 2024 y 2025; en 2026 no hay. Como los cuatro ítems usan la misma <span class="tex">f'</span>, conviene hacer el estudio una sola vez.</p>
+
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Qué dice el signo de la derivada</div>
+<ul>
+<li>Si <span class="tex">f'(x)&gt;0</span> en un intervalo, <span class="tex">f</span> <b>crece</b> ahí. Si <span class="tex">f'(x)&lt;0</span>, <b>decrece</b>.</li>
+<li>Un <b>punto crítico</b> es un <span class="tex">x</span> del dominio donde <span class="tex">f'(x)=0</span> (o donde <span class="tex">f'</span> no existe pero <span class="tex">f</span> sí).</li>
+<li>Si <span class="tex">f'</span> pasa de <span class="tex">+</span> a <span class="tex">-</span> en <span class="tex">x_0</span>, hay un <b>máximo relativo</b>. Si pasa de <span class="tex">-</span> a <span class="tex">+</span>, un <b>mínimo relativo</b>.</li>
+<li>La <b>imagen</b> son todos los valores que toma <span class="tex">f</span>. Se arma con los valores en los extremos y los límites en los bordes del dominio y en el infinito, y con la continuidad en cada tramo (si <span class="tex">f</span> es continua en un intervalo y pasa de <span class="tex">A</span> a <span class="tex">B</span>, toma todos los valores intermedios).</li>
+</ul></div>
+
+<h3>Cómo se resuelve, paso a paso</h3>
+<ol>
+<li><b>Dominio.</b></li>
+<li><b>Derivada</b>, y dejala <b>factorizada</b> (así se ve el signo).</li>
+<li><b>Puntos críticos:</b> resolvé <span class="tex">f'(x)=0</span> y descartá los que no están en el dominio.</li>
+<li><b>Tabla de signos:</b> los puntos críticos (y los puntos que no son del dominio) cortan el eje en intervalos; probá un valor en cada uno.</li>
+<li><b>Extremos:</b> mirá cómo cambia el signo en cada crítico.</li>
+<li><b>Imagen:</b> calculá <span class="tex">f</span> en los extremos y los límites en los bordes y en <span class="tex">\pm\infty</span>; decidí qué valores se alcanzan y cuáles sólo se acercan (intervalo abierto).</li>
+</ol>
+
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Unir intervalos a través de un punto que no es del dominio: en <span class="tex">x^2+\frac2x</span>, "decrece en <span class="tex">(-\infty;1)</span>" es falso porque <span class="tex">x=0</span> no pertenece al dominio.</li>
+<li>Proponer como extremo un <span class="tex">x</span> que no es punto crítico, o que no está en el dominio.</li>
+<li>Confundir el <span class="tex">x</span> donde está el extremo con el valor de la función ahí: la imagen se expresa con valores de <span class="tex">f</span>, por ejemplo <span class="tex">[f(4);+\infty)</span>.</li>
+<li>Decir que un mínimo relativo es el mínimo de la imagen sin mirar los límites: la función puede bajar más lejos.</li>
+</ul></div>
+<p>La resolución oficial del 07/05/2024 escribe "máximo" en <span class="tex">x=1</span> para <span class="tex">x^2+\frac2x</span>, pero su propio estudio de signos (decrece y después crece) da un <b>mínimo</b>, y la opción correcta del examen es la del mínimo.</p>
+
+<h3>Plantillas que se repiten</h3>
+<table class="tbl">
+<tr><th>Función</th><th>Resultado</th><th>Exámenes</th></tr>
+<tr><td><span class="tex">x^2+\frac{2}{x}</span></td><td>decrece en <span class="tex">(-\infty;0)</span> y <span class="tex">(0;1)</span>, crece en <span class="tex">(1;+\infty)</span>; mínimo en <span class="tex">x=1</span>; imagen <span class="tex">\mathbb{R}</span></td><td>07/05/2024, temas 1 y 2</td></tr>
+<tr><td><span class="tex">\frac{6x}{16x^2+1}</span></td><td>decrece en <span class="tex">(-\infty;-\frac14)</span> y <span class="tex">(\frac14;+\infty)</span>; mínimo en <span class="tex">-\frac14</span>, máximo en <span class="tex">\frac14</span>; imagen <span class="tex">[f(-\frac14);f(\frac14)]</span></td><td>23/09/2024, temas 3 y 4</td></tr>
+<tr><td><span class="tex">\frac{e^{2x}}{9x^2+2}</span></td><td>decrece en <span class="tex">(\frac13;\frac23)</span>; mínimo en <span class="tex">\frac23</span>; imagen <span class="tex">(0;+\infty)</span></td><td>12/11/2024, temas 7 y 8</td></tr>
+</table>
+<p>Las funciones con exponenciales (gaussiana, <span class="tex">\sqrt{x}\,e^{-36x^2+2}</span>, <span class="tex">(x^2-24)e^{x+7}</span>) siguen en la sección 11, y el estudio de 2025 está en el simulacro (sección 14).</p>
+
+<div class="reveal-wrap" data-rv="10" data-subject="analisis-parcial"></div>
+<div class="quiz-wrap" data-qz="10" data-subject="analisis-parcial"></div>
+<a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
+</div>
+</details>
+
+<details id="analisis-parcial-s11">
+<summary><span class="num">11</span> Estudio de función con exponenciales <span class="sec-score" id="ss-analisis-parcial-11"></span></summary>
+<div class="content">
+
+<h3>Qué piden</h3>
+<p>Lo mismo que en la sección 10 (crecimiento, extremos, imagen), pero con funciones que llevan una <b>exponencial</b>. Son tres funciones de los exámenes de 2024: la gaussiana desplazada, <span class="tex">\sqrt{x}\,e^{-36x^2+2}</span> y <span class="tex">(x^2-24)e^{x+7}</span>. En todas la derivada tiene el factor <span class="tex">e^{(\cdots)}</span>, que <b>siempre es positivo</b>, y el signo de <span class="tex">f'</span> lo decide el otro factor.</p>
+
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Qué hay que recordar</div>
+<ul>
+<li><span class="tex">\big(e^{u}\big)'=u'\,e^{u}</span> y <span class="tex">e^{u}&gt;0</span> siempre: no afecta el signo ni crea puntos críticos.</li>
+<li>Con producto: <span class="tex">\big(p\,e^{u}\big)'=e^{u}\,(p'+p\,u')</span>. Sacar <span class="tex">e^{u}</span> de factor común deja un polinomio, fácil de factorizar.</li>
+<li>Límites con exponenciales: <span class="tex">e^{-x^2}\to0</span> y <span class="tex">e^{x}\to0</span> si <span class="tex">x\to-\infty</span>; la exponencial le gana a cualquier polinomio o raíz.</li>
+</ul></div>
+<p>El método es el de la sección 10: dominio, derivada factorizada, puntos críticos, tabla de signos, extremos, imagen.</p>
+
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Olvidar el factor <span class="tex">u'</span> al derivar <span class="tex">e^{u}</span>: <span class="tex">(e^{-2(x-3)^2})'=-4(x-3)\,e^{-2(x-3)^2}</span>.</li>
+<li>Confundir el signo de la derivada por el signo menos de afuera: en <span class="tex">-e^{-2(x-3)^2}+2</span> el menos se mantiene al derivar.</li>
+<li>Con raíces: tomar como punto crítico un <span class="tex">x</span> fuera del dominio (<span class="tex">x=-\frac1{12}</span> no pertenece al dominio <span class="tex">[0;+\infty)</span>).</li>
+<li>Imagen: escribir <span class="tex">(f(3);+\infty)</span> cuando la función está acotada. Mirá siempre el límite en el infinito.</li>
+</ul></div>
+
+<h3>Plantillas que se repiten</h3>
+<table class="tbl">
+<tr><th>Función</th><th>Resultado</th><th>Exámenes</th></tr>
+<tr><td><span class="tex">-e^{-2(x-3)^2}+2</span></td><td>decrece en <span class="tex">(-\infty;3)</span>, crece en <span class="tex">(3;+\infty)</span>; mínimo en 3; imagen <span class="tex">[1;2)</span></td><td>14/06/2024, tema 7</td></tr>
+<tr><td><span class="tex">\sqrt{x}\,e^{-36x^2+2}</span></td><td>crece en <span class="tex">(0;\frac1{12})</span>, decrece en <span class="tex">(\frac1{12};+\infty)</span>; máximo absoluto en <span class="tex">\frac1{12}</span>; imagen <span class="tex">[0;f(\frac1{12})]</span></td><td>23/09/2024, temas 5 y 6</td></tr>
+<tr><td><span class="tex">(x^2-24)e^{x+7}</span></td><td>crece en <span class="tex">(-\infty;-6)</span> y <span class="tex">(4;+\infty)</span>, decrece en <span class="tex">(-6;4)</span>; máximo en <span class="tex">-6</span>, mínimo en <span class="tex">4</span>; imagen <span class="tex">[f(4);+\infty)</span></td><td>23/09/2024, temas 1 y 2</td></tr>
+</table>
+
+<div class="reveal-wrap" data-rv="11" data-subject="analisis-parcial"></div>
+<div class="quiz-wrap" data-qz="11" data-subject="analisis-parcial"></div>
+<a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
+</div>
+</details>
+
+<details id="analisis-parcial-s12">
+<summary><span class="num">12</span> Extremos absolutos en un intervalo cerrado <span class="sec-score" id="ss-analisis-parcial-12"></span></summary>
+<div class="content">
+
+<h3>Qué piden</h3>
+<p>Dónde se alcanzan el <b>máximo y el mínimo absolutos</b> de una función en un intervalo cerrado <span class="tex">[a;b]</span>. Apareció en 3 de los 20 exámenes (23/09/2024, temas 5 y 6, y 28/04/2025). A diferencia de la sección 10, acá no hace falta la tabla de signos: alcanza con comparar valores.</p>
+
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Extremos absolutos en <span class="tex">[a;b]</span></div>
+<p>Si <span class="tex">f</span> es continua en <span class="tex">[a;b]</span>, alcanza su máximo y su mínimo absolutos. Sólo pueden estar en:</p>
+<ol><li>los <b>extremos</b> del intervalo, <span class="tex">x=a</span> y <span class="tex">x=b</span>, o</li><li>los <b>puntos críticos</b> que están <b>dentro</b> del intervalo (<span class="tex">f'(x)=0</span>).</li></ol>
+<p>Se evalúa <span class="tex">f</span> en todos esos candidatos y se compara: el valor más grande es el máximo absoluto y el más chico el mínimo absoluto.</p></div>
+
+<h3>Cómo se resuelve, paso a paso</h3>
+<ol>
+<li>Derivá <span class="tex">f</span> y resolvé <span class="tex">f'(x)=0</span>.</li>
+<li><b>Descartá</b> las soluciones que no están en el intervalo.</li>
+<li>Armá la lista: los dos extremos del intervalo y los críticos que quedaron.</li>
+<li>Calculá <span class="tex">f</span> en cada uno de la lista y compará.</li>
+<li>Respondé con el <b><span class="tex">x</span></b> donde se alcanza (el ejercicio pide dónde, no cuánto vale).</li>
+</ol>
+
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Incluir un punto crítico fuera del intervalo (<span class="tex">x=-2</span> en <span class="tex">[1;3]</span>, o <span class="tex">x=-\frac32</span> en <span class="tex">[1;e]</span>).</li>
+<li>Olvidarte de evaluar en los extremos del intervalo: muchas veces el máximo o el mínimo está ahí.</li>
+<li>Contestar el valor <span class="tex">f(x_0)</span> cuando preguntan el punto <span class="tex">x_0</span>.</li>
+<li>Pensar que el punto crítico es siempre el mínimo.</li>
+</ul></div>
+
+<h3>Plantillas que se repiten</h3>
+<table class="tbl">
+<tr><th>Función e intervalo</th><th>Resultado</th><th>Exámenes</th></tr>
+<tr><td><span class="tex">15x+\frac{80}{x^3}</span> en <span class="tex">[1;3]</span></td><td>máximo en <span class="tex">x=1</span>, mínimo en <span class="tex">x=2</span></td><td>23/09/2024, temas 5 y 6</td></tr>
+<tr><td><span class="tex">2x^2-9\ln x</span> en <span class="tex">[1;e]</span></td><td>máximo en <span class="tex">x=e</span>, mínimo en <span class="tex">x=\frac32</span></td><td>28/04/2025 (simulacro, sección 14)</td></tr>
+</table>
+
+<div class="reveal-wrap" data-rv="12" data-subject="analisis-parcial"></div>
+<a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
+</div>
+</details>
+
+<details id="analisis-parcial-s13">
+<summary><span class="num">13</span> Dominio, composición y ceros <span class="sec-score" id="ss-analisis-parcial-13"></span></summary>
+<div class="content">
+
+<h3>Qué piden</h3>
+<p>Un tema nuevo de 2026 (aparece en los 8 temas del 27/04/2026, ejercicio 2): trabajar con la <b>composición de dos funciones</b>. Te dan <span class="tex">f</span> y <span class="tex">g</span> y piden el <b>dominio</b> de <span class="tex">g\circ f</span>, sus <b>ceros</b> o un <b>límite lateral</b> de la composición.</p>
+
+<h3>Teoría mínima</h3>
+<div class="key"><div class="ky-t">Composición y dominio</div>
+<p><span class="tex">(g\circ f)(x)=g(f(x))</span>: primero se aplica <span class="tex">f</span> y después <span class="tex">g</span>. Su dominio es
+<div class="tex">\operatorname{Dom}(g\circ f)=\{x\in\operatorname{Dom}f:\ f(x)\in\operatorname{Dom}g\}.</div>
+Se piden las dos condiciones a la vez: que <span class="tex">x</span> sirva para <span class="tex">f</span> y que el resultado <span class="tex">f(x)</span> sirva para <span class="tex">g</span>.</p></div>
+<p>Restricciones habituales: <span class="tex">\ln(u)</span> pide <span class="tex">u&gt;0</span>; <span class="tex">\sqrt{u}</span> pide <span class="tex">u\geq0</span>; un cociente pide denominador distinto de <span class="tex">0</span>.</p>
+
+<h3>Cómo se resuelve, paso a paso</h3>
+<ol>
+<li>Escribí la composición reemplazando: <span class="tex">g(f(x))</span>. Por ejemplo, con <span class="tex">g=\ln</span> y <span class="tex">f=-x^3+7x^2-10x</span> queda <span class="tex">\ln(-x^3+7x^2-10x)</span>.</li>
+<li>Planteá cada restricción: del interior primero, después la del exterior aplicada al interior.</li>
+<li>Resolvé las desigualdades (factorizá y estudiá signos) y <b>intersectá</b> las soluciones.</li>
+<li><b>Ceros:</b> igualá a <span class="tex">0</span> la composición, resolvé y chequeá que la solución esté en el dominio.</li>
+<li><b>Límite lateral:</b> armá la composición y mirá hacia dónde tiende el interior (por qué lado) antes de aplicar la exterior.</li>
+</ol>
+
+<div class="trap"><div class="tr-t">Errores típicos</div>
+<ul>
+<li>Invertir el orden: <span class="tex">(g\circ f)(x)=g(f(x))</span>, no <span class="tex">f(g(x))</span>.</li>
+<li>Al resolver <span class="tex">-x(x-2)(x-5)&gt;0</span>, olvidarse del signo menos y quedarse con la región contraria.</li>
+<li>Con raíces anidadas, pedir sólo una de las dos condiciones.</li>
+<li>Decir que el logaritmo es válido en <span class="tex">u\geq0</span>: tiene que ser <span class="tex">u&gt;0</span>.</li>
+<li>En el límite lateral, mirar sólo el valor y no el signo del interior cuando <span class="tex">x\to-5^-</span>.</li>
+</ul></div>
+
+<h3>Plantillas que se repiten</h3>
+<table class="tbl">
+<tr><th>Ejercicio</th><th>Resultado</th><th>Exámenes (27/04/2026)</th></tr>
+<tr><td>Dominio de <span class="tex">\ln(-x^3+7x^2-10x)</span></td><td><span class="tex">(-\infty,0)\cup(2,5)</span></td><td>temas 1 y 2</td></tr>
+<tr><td><span class="tex">\lim_{x\to-5^-}(f\circ g)(x)</span> con <span class="tex">f=\ln(x-4)</span>, <span class="tex">g=x^2-21</span></td><td><span class="tex">-\infty</span></td><td>temas 3 y 4</td></tr>
+<tr><td>Ceros de <span class="tex">g\circ f</span> con <span class="tex">f=\ln x</span> y <span class="tex">g=\frac{2x+4}{x+10}</span></td><td><span class="tex">x=e^{-2}</span></td><td>temas 5 y 6</td></tr>
+<tr><td>Dominio de <span class="tex">\sqrt{4-\sqrt{x-1}}</span></td><td><span class="tex">[1,17]</span></td><td>temas 7 y 8</td></tr>
+</table>
+
+<div class="reveal-wrap" data-rv="13" data-subject="analisis-parcial"></div>
+<div class="quiz-wrap" data-qz="13" data-subject="analisis-parcial"></div>
+<a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
+</div>
+</details>
+
+<div class="partial-header">Simulacros</div>
+
+<details id="analisis-parcial-s14">
+<summary><span class="num">14</span> Simulacros <span class="sec-score" id="ss-analisis-parcial-14"></span></summary>
+<div class="content">
+
+<h3>Cómo usar los simulacros</h3>
+<p>Son dos exámenes reales completos, con todos sus ítems en el orden en que aparecen. Resolvelos con lápiz y papel, sin mirar la teoría, y recién después abrí la resolución de cada ítem. Cada uno suma 10 puntos.</p>
+<ul>
+<li><b>Simulacro 1:</b> 1er parcial del 27/04/2026, tema 1 (los primeros 9 ítems de abajo). El ejercicio 1 vale 2 puntos y los demás ítems valen 1 punto.</li>
+<li><b>Simulacro 2:</b> 1er parcial del 28/04/2025, tema 1 (los últimos 9 ítems). El ejercicio 2 vale 2 puntos y los demás ítems valen 1 punto.</li>
+</ul>
+<p>Los ítems de opción múltiple se muestran con sus opciones y la resolución explica por qué la correcta es esa y por qué las demás no. Para el tema 1 de 2026, los temas gemelos (2, 4, 6 y 8) son los de las secciones anteriores.</p>
+
+<div class="key"><div class="ky-t">Qué conviene cubrir en cada simulacro</div>
+<table class="tbl">
+<tr><th>Simulacro</th><th>Temas que toca</th></tr>
+<tr><td>2026, tema 1</td><td>Límite con parámetro y conjugado (sección 3), dominio de una composición (13), función partida: continuidad, derivada por definición y tangente (4, 5 y 6), tangente con datos de <span class="tex">f</span> (7), asíntotas con parámetros (9)</td></tr>
+<tr><td>2025, tema 1</td><td>Extremos absolutos (12), límite con conjugado (3), tangente con datos de <span class="tex">f</span> (7), continuidad con L'Hôpital (4), estudio de función con logaritmo (10)</td></tr>
+</table></div>
+
+<div class="reveal-wrap" data-rv="14" data-subject="analisis-parcial"></div>
 <a class="back" href="#subject-analisis-parcial">↑ Volver al índice</a>
 </div>
 </details>
